@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>turco.land — Türkiye'yi bir strateji haritasında keşfedin</title>
+  <!-- Social cards. Crawlers need absolute URLs (og:url, og:image, canonical): the site is https://turco.land/.
+       og-image.png is the home view at 1200 × 630, made with web/dev/og.html. -->
+  <link rel="canonical" href="https://turco.land/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="turco.land">
+  <meta property="og:title" content="Türkiye'yi bir strateji oyunu haritasında keşfedin">
+  <meta property="og:description" content="Türkiye'nin coğrafyasını, şehirlerini ve ekonomisini gerçek verilere dayanan bir strateji haritasında keşfedin.">
+  <meta property="og:url" content="https://turco.land/">
+  <meta property="og:image" content="https://turco.land/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Türkiye'nin altıgen araziler, il plaka kodları ve şehir sancaklarıyla gösterildiği strateji haritası">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://turco.land/og-image.png">
+  <meta name="twitter:title" content="Türkiye'yi bir strateji oyunu haritasında keşfedin">
+  <meta name="twitter:description" content="Türkiye'nin coğrafyasını ve ekonomisini gerçek verilere dayanan bir strateji haritasında keşfedin.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="Türkiye"><span class="brand-emblem" aria-hidden="true">◆</span><span class="brand-text">Türkiye</span></div>
+    <div id="yields" class="yields" aria-label="Ülke verimleri"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Şehir veya il ara" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Şehir veya il ara (/ ya da Ctrl + K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Bu görünümü paylaş" title="Paylaş: bağlantıyı kopyala ya da görsel indir"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Klavye ve fare kontrolleri" title="Yardım (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Almanak'ı aç" title="Her sayının anlamı ve kaynağı"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="Türkiye'nin altıgen haritası"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Ayrıntılar"></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Mercek seç"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Harita anahtarı"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Harita mercekleri">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Karolardaki kaynaklar (R)" title="Altıgenlerdeki kaynakları göster ya da gizle (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Küçük harita: konuma gitmek için tıklayın" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Küçük haritayı göster"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Arama sonuçları" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Paylaş" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Türkiye raporu" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Almanak">
+      <button class="close icon-btn" data-close aria-label="Almanak'ı kapat">✕</button>
+      <nav id="pedia-nav" aria-label="Almanak sayfaları"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">Arazi ölçülüyor…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

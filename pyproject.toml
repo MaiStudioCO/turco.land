@@ -1,0 +1,9 @@
+[project]
+name = "turco-land"
+version = "0.1.0"
+description = "Gerçek Türkiye'yi kamu verileriyle bir strateji haritası olarak çizen görselleştirici"
+requires-python = ">=3.11"
+dependencies = []  # standard library only, on purpose
+
+[tool.uv]
+package = false

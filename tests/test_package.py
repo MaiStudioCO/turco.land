@@ -1,0 +1,83 @@
+"""The deploy package (pipeline/package.py), the README and the share image."""
+
+import hashlib
+import re
+import struct
+import unittest
+from pathlib import Path
+
+from copy_scan import english_hits
+from pipeline.package import site_files, source_files
+from pipeline.core.paths import ROOT, WEB
+
+
+class PackageTest(unittest.TestCase):
+    def test_source_zip_contents(self):
+        names = {f.relative_to(ROOT).as_posix() for f in source_files()}
+        for want in ("README.md", "LICENSE", "docs/MANUAL_DATA.md", "docs/SOZLUK.md", "pipeline/package.py"):
+            self.assertIn(want, names)
+        self.assertFalse([n for n in names if n.endswith(("military.json", "views/military.js"))])
+        self.assertFalse([n for n in names if "__pycache__" in n or n.endswith(".pyc")])
+
+    def test_site_has_no_dev_pages(self):
+        rel = [f.relative_to(WEB).as_posix() for f in site_files()]
+        self.assertIn("index.html", rel)
+        self.assertFalse([r for r in rel if r.startswith("dev/")])
+
+    def test_license_keeps_both_copyright_lines(self):
+        text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("Copyright (c) 2026 Andrej Karpathy", text)
+        self.assertIn("Copyright (c) 2026 turco.land contributors", text)
+
+    def test_readme_is_turkish(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        heading = next(l for l in text.splitlines() if l.startswith("# "))
+        self.assertEqual(english_hits(heading[2:]), [], heading)
+        for word in ("Çalıştırma", "uv run python -m pipeline all", "docs/MANUAL_DATA.md", "MIT", "usaciv"):
+            self.assertIn(word, text)
+        links = re.findall(r"https?://[^\s)\]]+", text)
+        # karpathy.ai only as the credit: the author's homepage and the usaciv project
+        self.assertFalse([u for u in links if "karpathy.ai" in u and "usaciv" not in u and u.rstrip("/") != "https://karpathy.ai"], links)
+
+
+class CreditTest(unittest.TestCase):
+    """The original project and its author are credited, with a link, wherever the site or the repo introduces itself."""
+    URL = "https://karpathy.ai/usaciv"
+
+    def test_readme_credits_usaciv_and_its_author(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Andrej Karpathy", text.split("## ")[0])  # in the introduction, not only under Lisans
+        self.assertIn(self.URL, text)
+        self.assertIn("usaciv-source.zip", text)
+
+    def test_site_links_the_original(self):
+        tr = (WEB / "js" / "i18n" / "tr.js").read_text(encoding="utf-8")
+        for key in ("help.foot", "almanac.aboutCredit"):
+            line = next(l for l in tr.splitlines() if l.strip().startswith(f'"{key}"'))
+            self.assertIn("Andrej Karpathy", line, key)
+            self.assertIn(self.URL, line, key)
+
+
+class ContractsTest(unittest.TestCase):
+    def test_contracts_describe_turkiye(self):
+        text = (ROOT / "docs" / "DATA_CONTRACTS.md").read_text(encoding="utf-8")
+        for want in ("TUR", "plate", '"migration"', "household_size", "universities", "gdp_per_capita", "earthquakes.json",
+                     "national", "univ-selcuk-universitesi", "kişi"):
+            self.assertIn(want, text)
+        low = text.lower()
+        for gone in ("military", "garrison", "acs 1-year", "bea ", "cbsa delineation", "lower 48", "naics"):
+            self.assertNotIn(gone, low)
+
+
+class ShareImageTest(unittest.TestCase):
+    def test_og_image_is_1200_by_630_and_our_own(self):
+        png = (WEB / "og-image.png").read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
+        theirs = ROOT.parent / "usaciv" / "web" / "og-image.png"
+        if theirs.exists():
+            self.assertNotEqual(hashlib.sha256(png).hexdigest(), hashlib.sha256(theirs.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    unittest.main()

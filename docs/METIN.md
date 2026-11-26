@@ -1,0 +1,2332 @@
+# Arayüz metinleri
+
+Bu dosya `uv run python -m pipeline metin` ile üretilir; elle düzenlemeyin. Bir metni değiştirmek için yanındaki kaynağa gidin: `tr.js:anahtar` → `web/js/i18n/tr.js`; `dosya.json:yol` → o dosyayı üreten `pipeline/build/` ya da `pipeline/sources/` modülü; `dosya.js:satır` → o satır; `index.html:…` → `web/index.html`. Terimler `docs/SOZLUK.md`'dedir.
+
+Toplam 2261 metin.
+
+## Sayfa (index.html)
+
+- `index.html:title`: turco.land — Türkiye'yi bir strateji haritasında keşfedin
+- `index.html:meta[og:title]`: Türkiye'yi bir strateji oyunu haritasında keşfedin
+- `index.html:meta[og:description]`: Türkiye'nin coğrafyasını, şehirlerini ve ekonomisini gerçek verilere dayanan bir strateji haritasında keşfedin.
+- `index.html:meta[og:image:alt]`: Türkiye'nin altıgen araziler, il plaka kodları ve şehir sancaklarıyla gösterildiği strateji haritası
+- `index.html:meta[twitter:title]`: Türkiye'yi bir strateji oyunu haritasında keşfedin
+- `index.html:meta[twitter:description]`: Türkiye'nin coğrafyasını ve ekonomisini gerçek verilere dayanan bir strateji haritasında keşfedin.
+- `index.html:div[title]`: Türkiye
+- `index.html:span`: Türkiye
+- `index.html:div#yields[aria-label]`: Ülke verimleri
+- `index.html:input#search-input[aria-label]`: Şehir veya il ara (/ ya da Ctrl + K)
+- `index.html:input#search-input[placeholder]`: Şehir veya il ara
+- `index.html:button#btn-share[title]`: Paylaş: bağlantıyı kopyala ya da görsel indir
+- `index.html:button#btn-share[aria-label]`: Bu görünümü paylaş
+- `index.html:button#btn-help[title]`: Yardım (?)
+- `index.html:button#btn-help[aria-label]`: Klavye ve fare kontrolleri
+- `index.html:button#btn-pedia[title]`: Her sayının anlamı ve kaynağı
+- `index.html:button#btn-pedia[aria-label]`: Almanak'ı aç
+- `index.html:canvas#map[aria-label]`: Türkiye'nin altıgen haritası
+- `index.html:aside#city-panel[aria-label]`: Ayrıntılar
+- `index.html:div#lens-picker[aria-label]`: Mercek seç
+- `index.html:div#legend[aria-label]`: Harita anahtarı
+- `index.html:div#lens-dock[aria-label]`: Harita mercekleri
+- `index.html:button#btn-res[title]`: Altıgenlerdeki kaynakları göster ya da gizle (R)
+- `index.html:button#btn-res[aria-label]`: Karolardaki kaynaklar (R)
+- `index.html:canvas#minimap[aria-label]`: Küçük harita: konuma gitmek için tıklayın
+- `index.html:button#btn-minimap[aria-label]`: Küçük haritayı göster
+- `index.html:div#search-results[aria-label]`: Arama sonuçları
+- `index.html:div#share-pop[aria-label]`: Paylaş
+- `index.html:div#yield-report[aria-label]`: Türkiye raporu
+- `index.html:div[aria-label]`: Almanak
+- `index.html:button[aria-label]`: Almanak'ı kapat
+- `index.html:nav#pedia-nav[aria-label]`: Almanak sayfaları
+- `index.html:div#loading`: Arazi ölçülüyor…
+
+## Kabuk
+
+- `tr.js:map.ariaLabel`: Türkiye'nin altıgen haritası
+- `tr.js:main.ariaLens`: {name} merceğiyle renklendirilmiş
+- `tr.js:main.ariaTerrain`: arazi gösteriliyor
+- `tr.js:main.province`: İl
+- `tr.js:main.selected`: {name} seçildi
+- `tr.js:main.selectedFull`: {name} seçildi. {full}
+- `tr.js:main.closed`: Seçim kaldırıldı.
+- `tr.js:main.share`: Paylaş
+- `tr.js:main.searchKbd`: Aramak için / ya da Ctrl + K tuşuna basın
+- `tr.js:main.resources`: Kaynaklar
+- `tr.js:main.minimapHide`: Küçük haritayı gizle
+- `tr.js:main.minimapShow`: Küçük haritayı göster
+- `tr.js:main.loadFailed`: Harita verileri yüklenemedi ({err}). "{cmd}" çalıştırın ve web/ klasörünü HTTP ile sunun.
+- `tr.js:api.layers`: Harita
+- `tr.js:api.layersHead`: Harita katmanları
+- `tr.js:api.layersTitle`: Harita katmanları: yollar, demir yolları, simge yerler ve daha fazlası
+- `tr.js:api.layersAria`: Harita katmanları ({all} katmandan {on} tanesi açık)
+- `tr.js:topbar.tip`: {name}: {desc} Rapor için tıklayın.
+- `tr.js:topbar.aria`: {name}: {value}. Raporu aç
+- `tr.js:topbar.turn`: Tur
+- `tr.js:tip.depth`: {m} m derinlik
+- `tr.js:tip.water`: Su
+- `tr.js:tip.land`: Kara
+- `tr.js:tip.foreign`: Sınırların ötesi (haritalanmadı)
+- `tr.js:tip.more`: ve {n} tane daha
+- `tr.js:tip.openCity`: Şehri açmak için tıklayın
+- `tr.js:tip.open`: {name} ilini açmak için tıklayın
+- `tr.js:share.kindIl`: İl
+- `tr.js:share.kindCity`: Şehir
+- `tr.js:help.title`: Kontroller
+- `tr.js:help.close`: Yardımı kapat
+- `tr.js:help.move`: Hareket
+- `tr.js:help.explore`: Keşif
+- `tr.js:help.panels`: Paneller
+- `tr.js:help.key.drag`: Sürükle
+- `tr.js:help.key.scroll`: Fare tekerleği
+- `tr.js:help.key.doubleClick`: Çift tık
+- `tr.js:help.key.twoFingers`: İki parmak
+- `tr.js:help.key.minimap`: Küçük harita
+- `tr.js:help.key.clickCity`: Şehre tıkla
+- `tr.js:help.key.clickLand`: Karaya tıkla
+- `tr.js:help.key.legend`: Harita anahtarı
+- `tr.js:help.pan`: Haritayı kaydır
+- `tr.js:help.zoom`: Yakınlaştır veya uzaklaştır
+- `tr.js:help.zoomSpot`: Bir noktaya yakınlaş
+- `tr.js:help.touch`: İki parmağınızla yakınlaştırın veya uzaklaştırın; haritayı kaydırmak için sürükleyin.
+- `tr.js:help.minimap`: Atlamak için tıkla ya da sürükle
+- `tr.js:help.openCity`: Şehir panelini aç
+- `tr.js:help.openProvince`: O ili aç
+- `tr.js:help.search`: Şehir ve il ara
+- `tr.js:help.lens`: Sonraki / önceki mercek
+- `tr.js:help.resources`: Kaynakları göster ya da gizle
+- `tr.js:help.thisHelp`: Yardımı aç
+- `tr.js:help.escape`: Sırasıyla yardımı, aramayı, Almanak'ı, sonra paneli kapat
+- `tr.js:help.foot`: Haritadaki göstergeler erişilebilir kaynak verilerine dayanır. Kaynaklar ve hesaplama yöntemleri için <b>Almanak</b>'ı açın. Adres çubuğundaki bağlantı bu görünümü yeniden açar. Bu site Andrej Karpathy'nin <a href="https://karpathy.ai/usaciv" target="_blank" rel="noopener">usaciv</a> projesinden uyarlanmıştır (MIT). Kaynak kodu: <a href="turco-land-source.zip" download>turco-land-source.zip</a> (MIT; uv ile çalıştırın, README dosyasına bakın).
+- `tr.js:share.title`: Bu görünümü paylaş
+- `tr.js:share.copy`: Bağlantıyı kopyala
+- `tr.js:share.image`: Görsel indir
+- `tr.js:share.linkAria`: Bu görünümün bağlantısı
+- `tr.js:share.copied`: Bağlantı panoya kopyalandı
+- `tr.js:share.copiedToast`: Bağlantı kopyalandı
+- `tr.js:share.copyThis`: Bu bağlantıyı kopyalayın:
+- `tr.js:share.drawing`: Görsel hazırlanıyor…
+- `tr.js:share.saved`: Kaydedildi: {file}
+- `tr.js:share.failed`: Bu tarayıcıda görsel oluşturulamadı.
+- `tr.js:share.tagline`: Gerçek ekonominin strateji haritası
+- `tr.js:share.lensTitle`: {name} merceği
+- `tr.js:share.terrainLine`: Arazi örtüsü, yükselti, akarsular ve kaynaklar
+- `tr.js:share.credit`: Veri: TÜİK, SGK, HGM, YÖK, DHMİ, UAB, AFAD, USGS, ESA WorldCover, Natural Earth
+- `tr.js:search.placeholder`: Şehir ve il ara
+- `tr.js:search.placeholderShort`: Ara
+- `tr.js:search.province`: İl
+- `tr.js:search.empty`: “{q}” ile eşleşen şehir ya da il yok
+
+## Paneller
+
+- `tr.js:panel.kindState`: İl
+- `tr.js:panel.kindCity`: Şehir
+- `tr.js:panel.kindTown`: İlçe merkezi
+- `tr.js:panel.close`: Kapat (Esc)
+- `tr.js:panel.closeAria`: Paneli kapat (Esc)
+- `tr.js:panel.plate`: Plaka {plate}
+- `tr.js:panel.capital`: Başkent
+- `tr.js:panel.openProvince`: {name} ilini aç
+- `tr.js:panel.gdp`: GSYH
+- `tr.js:panel.gdpPc`: Kişi başına GSYH
+- `tr.js:panel.employed`: Sigortalı çalışan
+- `tr.js:panel.employedNote`: il geneli, SGK 4/1-a
+- `tr.js:panel.employedShort`: sigortalı çalışan
+- `tr.js:panel.medianAge`: Ortanca yaş
+- `tr.js:panel.migration`: Net göç hızı
+- `tr.js:panel.perMille`: binde
+- `tr.js:panel.household`: Hanehalkı büyüklüğü
+- `tr.js:panel.persons`: kişi
+- `tr.js:panel.people`: kişi
+- `tr.js:panel.provinceWide`: il geneli
+- `tr.js:panel.tr`: Türkiye
+- `tr.js:panel.rankTip`: {n} il arasında sıra (1 = en büyük)
+- `tr.js:panel.lqTip`: Çalışan payı Türkiye payının {x} katı
+- `tr.js:panel.noIndustry`: Sektör verisi yok.
+- `tr.js:panel.growthTr`: (Türkiye {g})
+- `tr.js:panel.growthTip`: Nüfus değişimi {a}–{b}, ADNKS: {g}{tr}
+- `tr.js:panel.growthTipNoYears`: Nüfus değişimi, ADNKS: {g}{tr}
+- `tr.js:panel.since`: {y} yılından beri
+- `tr.js:panel.yieldsRank`: Verimler · {n} il arasında sıra
+- `tr.js:panel.yieldsProvince`: Verimler · il geneli
+- `tr.js:panel.indicators`: Göstergeler
+- `tr.js:panel.sectors`: Sektörler · sigortalı çalışanlar (il geneli)
+- `tr.js:panel.cities`: Şehir ve ilçe merkezleri
+- `tr.js:panel.noCities`: Bu il için gösterilecek şehir veya ilçe merkezi bulunmuyor.
+- `tr.js:panel.data`: Veri
+- `tr.js:panel.noStates`: İl istatistikleri bu derlemede yok (states.json eksik).
+- `tr.js:panel.townTitle`: İlçe merkezi
+- `tr.js:panel.townNote`: {province} iline bağlı bir ilçe merkezi. Ekonomi verileri il düzeyinde yayımlandığı için burada yalnızca nüfus gösterilir.
+- `tr.js:panel.footState`: Kaynak: {src}; GSYH: {gdp}. Sıralar {n} il arasındadır (1 = en büyük).
+- `tr.js:panel.footCity`: Kaynak: {src}; GSYH: {gdp}. Şehrin verimleri ve göstergeleri il genelinindir. Yeşil ×N: bu sektörün çalışan payı Türkiye payının N katı.
+- `tr.js:panel.footTown`: Kaynak: {src}.
+- `tr.js:report.kind`: Türkiye raporu
+- `tr.js:report.closeAria`: Raporu kapat (Esc)
+- `tr.js:report.population`: Nüfus
+- `tr.js:report.populationDef`: Yerleşik nüfus (TÜİK ADNKS).
+- `tr.js:report.goldName`: {label} (GSYH)
+- `tr.js:report.government`: Kamu
+- `tr.js:report.provinces`: İller
+- `tr.js:report.towns`: İlçe merkezleri
+- `tr.js:report.provincesLower`: iller
+- `tr.js:report.townsLower`: ilçe merkezleri
+- `tr.js:report.growth`: Nüfus değişimi {g} (ADNKS)
+- `tr.js:report.growthSince`: {y} yılından beri {g} (ADNKS)
+- `tr.js:report.employedCtx`: {n} sigortalı çalışan (SGK 4/1-a); nüfusa oranı {p}
+- `tr.js:report.fastest`: En hızlı büyüyen {what}
+- `tr.js:report.shrinking`: Nüfusu azalan {what}
+- `tr.js:report.slowest`: En yavaş büyüyen {what}
+- `tr.js:report.popChange`: Nüfus değişimi
+- `tr.js:report.popChangeYears`: Nüfus değişimi {a}–{b}
+- `tr.js:report.largest`: En kalabalık
+- `tr.js:report.fastestGrowing`: En hızlı büyüyen
+- `tr.js:report.gdpYears`: {g} GSYH ÷ {p} nüfusu
+- `tr.js:report.gdpPop`: GSYH ÷ nüfus
+- `tr.js:report.perPerson`: Kişi başına {v} ({years})
+- `tr.js:report.gdpYear`: Yıl {y}, cari fiyatlarla
+- `tr.js:report.gdpByIndustry`: Faaliyet kollarına göre GSYH
+- `tr.js:report.largestGdp`: En büyük GSYH
+- `tr.js:report.perPersonLabel`: Kişi başına
+- `tr.js:report.perPersonHint`: İl GSYH'si ÷ aynı yılın il nüfusu.
+- `tr.js:report.shareOfEmployed`: Toplam {n} sigortalı çalışan içinde payı {p}
+- `tr.js:report.per1000`: Bin kişide {n}
+- `tr.js:report.gdpShare`: Bu sektörlerin GSYH katkısı: {v} ({p}, {y})
+- `tr.js:report.sourceBoth`: {w} (çalışanlar); {g} (GSYH)
+- `tr.js:report.ofAllJobs`: tüm çalışanların {p} kadarı
+- `tr.js:report.ofJobs`: çalışanların {p} kadarı
+- `tr.js:report.workersByIndustry`: Sektörlere göre çalışanlar
+- `tr.js:report.workersNote`: SGK 4/1-a sigortalı çalışanlar, iş yerinin bulunduğu ile göre.
+- `tr.js:report.mostWorkers`: En çok çalışan
+- `tr.js:report.specialisation`: Uzmanlaşma
+- `tr.js:report.specHint`: İldeki çalışanların içinde {what} payı ÷ Türkiye payı ({p}).
+- `tr.js:report.fewer`: Daha az göster
+- `tr.js:report.all`: Tümünü göster ({n})
+- `tr.js:report.noData`: Veri yok.
+- `tr.js:report.openRow`: Aç: {name}
+- `tr.js:report.source`: Kaynak: {src}
+- `tr.js:report.boards`: Sıralamalar
+- `tr.js:report.areas`: Alanlar
+- `tr.js:report.ranking`: Sıralama
+- `tr.js:report.related`: İlgili bir ölçü, bu toplamın kendisi değil: {what}.
+- `tr.js:report.relatedBtn`: İlgili harita: {name} merceği
+- `tr.js:report.advisorTip`: {name} danışmanını aç: grafikler, tablolar ve bağlantılı harita
+- `tr.js:report.advisorBtn`: Danışmanı aç: {name}
+
+## Almanak
+
+- `tr.js:almanac.name`: Almanak
+- `tr.js:almanac.about`: Bu harita hakkında
+- `tr.js:almanac.yields`: Verimler
+- `tr.js:almanac.lenses`: Mercekler
+- `tr.js:almanac.layers`: Harita katmanları
+- `tr.js:almanac.cities`: Şehirler ve semtler
+- `tr.js:almanac.terrain`: Arazi
+- `tr.js:almanac.sources`: Veri kaynakları
+- `tr.js:almanac.aboutIntro`: Türkiye’yi bir strateji oyununun dünyası gibi keşfedin. Haritadaki şehirler, coğrafi özellikler ve ekonomik göstergeler gerçek verilere dayanır. Bazı görünümler bu verilerden hesaplanan tahminler ve temsilî çizimler içerir. Kaynaklar <i>Veri kaynakları</i> sayfasında açıklanır. Eksik veriler sıfır kabul edilmez.
+- `tr.js:almanac.howBuilt`: Nasıl hazırlandı?
+- `tr.js:almanac.aboutGrid`: Türkiye eşit alanlı bir Albers izdüşümüyle çizilir ve {cols}×{rows} altıgene bölünür; her altıgen köşeden köşeye {km} km'dir. Her altıgen, merkezinin düştüğü ile ve ilçeye aittir. Arazi, altıgen içindeki yükseklik örneklerinden hesaplanır.
+- `tr.js:almanac.aboutCities`: Şehirler 81 il merkezini temel alır. Sancak il merkezinde yer alır; verimler ve göstergeler il geneline aittir (TÜİK ve SGK). Nüfusu 100.000 ve üzeri olup hiçbir oyun içi şehrin parçası olmayan ilçeler de gösterilir; bunlar için yalnızca ad ve nüfus sunulur.
+- `tr.js:almanac.aboutForeign`: Komşu ülkelerin toprakları ve adalar bağlam için adsız ve hafif bir sisin altında çizilir; ayrıntılı haritalanmaz, adlandırılmaz.
+- `tr.js:almanac.controls`: Kontroller
+- `tr.js:almanac.aboutControls`: Kaydırmak için sürükleyin ya da ok tuşları / WASD · yakınlaşmak için tekerlek, +/– ya da çift tık · açmak için bir şehre ya da ile tıklayın · aramak için / ya da Ctrl + K · L ile mercekler arasında geçin · R kaynakları gösterir ya da gizler · ? bütün kısayollar · Esc kapatır.
+- `tr.js:almanac.aboutLink`: Adres çubuğu her zaman baktığınız şeyin bağlantısını tutar (mercek, seçim ve görünüm); kopyalamak ya da görsel indirmek için Paylaş'ı kullanın.
+- `tr.js:almanac.aboutCredit`: Bu site Andrej Karpathy'nin <a href="https://karpathy.ai/usaciv" target="_blank" rel="noopener">usaciv</a> projesinden (MIT lisanslı) Türkiye için uyarlanmıştır.
+- `tr.js:almanac.yieldsIntro`: Oyunun verimleri gerçek ölçülere bağlanır. Gıda, Üretim, Bilim ve Kültür, SGK'ya 4/1-a ile bildirilen sigortalı çalışanları sayar (iş yerinin bulunduğu ile göre). Altın, il gayrisafi yurt içi hasılasıdır (GSYH): bir yılda üretilen değer.
+- `tr.js:almanac.yieldsCaveat`: Çiftçilerin ve esnafın çoğu 4/1-b, memurlar 4/1-c ile sigortalıdır ve bu tabloda yoktur; bu yüzden özellikle Gıda (tarım) olduğundan düşük görünür. Verimler oyun içi göstergelerdir, istatistiklerin birebir karşılığı değildir.
+- `tr.js:almanac.lensesIntro`: Mercekler haritayı tek bir ölçüyle boyar ({vintage}). İlçe merceklerinde (nüfus yoğunluğu, nüfus artışı) her altıgen yedi noktadan örneklenir ve içindeki ilçelerin değerleri alan ya da nüfus ağırlığıyla birleştirilir. İl merceklerinde ilin bütün altıgenleri aynı değeri gösterir. Arazi mercekleri ESA WorldCover örneklerinden hesaplanır.
+- `tr.js:almanac.lensesLegend`: Harita anahtarı her değerde kaç altıgen olduğunu gösterir. Yalnızca bir aralığı görmek için ölçeğin üzerine gelin ya da sürükleyin.
+- `tr.js:almanac.lensScale`: Ölçek: {scale}, {a}–{b} {unit}
+- `tr.js:almanac.scaleLog`: logaritmik
+- `tr.js:almanac.scaleLinear`: doğrusal
+- `tr.js:almanac.higherGood`: yüksek değer iyi
+- `tr.js:almanac.higherBad`: yüksek değer kötü
+- `tr.js:almanac.layersIntro`: Harita katmanları Harita menüsünden açılıp kapanır. Her katman yayımlanmış bir kurala göre seçilir; kurallar aşağıdadır.
+- `tr.js:almanac.roads`: Yollar
+- `tr.js:almanac.rail`: Demir yolları
+- `tr.js:almanac.ports`: Limanlar
+- `tr.js:almanac.airports`: Havalimanları
+- `tr.js:almanac.migration`: Göç akışları
+- `tr.js:almanac.quakes`: Depremler
+- `tr.js:almanac.quakesRecent`: Son depremler
+- `tr.js:almanac.quakesNotable`: Büyük depremler
+- `tr.js:almanac.wonders`: Simge yerler
+- `tr.js:almanac.resources`: Kaynaklar (santraller)
+- `tr.js:almanac.resourcesIntro`: Kaynaklar, en büyük santralleri bulundukları altıgende gösterir. Yalnızca anlamlı büyüklükteki tesisler sayılır; her türün eşiği açıklamasındadır. R tuşu kaynakları gösterir ya da gizler.
+- `tr.js:almanac.resType`: Tür
+- `tr.js:almanac.resRule`: Dâhil edilme ölçütü
+- `tr.js:almanac.resSites`: Yer
+- `tr.js:almanac.resUnit`: değer: {unit}
+- `tr.js:almanac.cityRule`: Şehirler
+- `tr.js:almanac.townRule`: İlçe merkezleri
+- `tr.js:almanac.provinceNote`: Bir ilin sayıları il toplamlarıdır (TÜİK, SGK), şehirlerinin toplamı değil; kırsal alanlar da sayılır. Sıralar 81 il arasındadır (1 = en büyük).
+- `tr.js:almanac.semts`: Semtler
+- `tr.js:almanac.badges`: Şehir rozetleri
+- `tr.js:almanac.badgesNote`: Rozetler resmî unvan değildir; yukarıdaki kurala göre SGK verisinden atanır.
+- `tr.js:almanac.terrainIntro`: Her altıgen içindeki ETOPO1 yükseklik örneklerinin ortalamasını alır. Engebe, bu örneklerin ortalama yüksekliğinden ve dağılımından gelir; gölgeleme komşu altıgenlerle yükseklik farkından hesaplanır ve kuzeybatıdan aydınlatılır.
+- `tr.js:almanac.cover`: Arazi örtüsü
+- `tr.js:almanac.coverIntro`: Her altıgenin temel rengi baskın arazi örtüsü grubudur (ESA WorldCover). Küçük simgeler karışımı gösterir: ağaçlar orman payıyla büyür; tarlalar, sazlar, çalılar ve otlar tarım alanını, sulak alanı, makiyi ve bozkırı işaretler.
+- `tr.js:almanac.noCover`: Bu derlemede arazi örtüsü katmanı yok; kara yüksekliğe göre renklendirilir.
+- `tr.js:almanac.relief`: Engebe
+- `tr.js:almanac.water`: Su
+- `tr.js:almanac.beyond`: Sınırların ötesi
+- `tr.js:almanac.sourcesIntro`: Her dosya indirildiği adres, tarih ve boyutuyla listelenir. Kamu kurumu olmayan kaynaklar açıklamalarında belirtilir.
+- `tr.js:almanac.homepage`: ana sayfa
+
+## Şehir görünümü
+
+- `tr.js:cv.trShare`: Türkiye payı
+- `tr.js:cv.townNote`: {name} bir ilçe merkezi: GSYH, sigortalı çalışanlar ve benzer şehirlerle karşılaştırma yalnızca il düzeyinde yayımlanır. Bunlar için {il} il merkezini açın.
+- `tr.js:cv.dockLabel`: Şehir görünümü: {name}
+- `tr.js:cv.open`: Şehir görünümünü aç
+- `tr.js:cv.openTitle`: {name} şehir görünümünü aç: haritada şehir, şehir halkı, ekonomi, çalışanlar, kaynaklar ve benzer şehirler
+- `tr.js:cv.plink`: Bunlar ilin sigortalı çalışanlarının sektörleridir (SGK). İlin uzmanlaştığı semtler şehir görünümündedir.
+- `tr.js:cv.keyAria`: Haritada {name}
+- `tr.js:cv.nHex`: {n} altıgen
+- `tr.js:cv.key`: Harita anahtarı
+- `tr.js:cv.keySchematic`: Semtlerin yerleri temsilîdir
+- `tr.js:cv.keyResidents`: altıgen başına tahminî nüfus
+- `tr.js:cv.keyResidentsSub`: (yoğunluk × alan)
+- `tr.js:cv.keyLand`: baskın arazi örtüsü
+- `tr.js:cv.keySemts`: semtler: gerçek uzmanlıklar
+- `tr.js:cv.keyNote`: Semtler ilde öne çıkan sektörleri temsil eder. Haritadaki konumları temsilîdir; iş yerlerinin gerçek konumlarını göstermez.
+- `tr.js:cv.keyHide`: Harita anahtarını gizle
+- `tr.js:cv.keyShow`: Harita anahtarını göster
+- `tr.js:cv.tipOpen`: Şehir görünümünü açmak için tıklayın
+- `tr.js:cv.noSeries`: Yıllara göre nüfus verisi bulunmuyor.
+- `tr.js:cv.tabCitizens`: Şehir halkı
+- `tr.js:cv.tabSemts`: Semtler
+- `tr.js:cv.tabEconomy`: Ekonomi
+- `tr.js:cv.tabWorkforce`: Çalışanlar
+- `tr.js:cv.tabResources`: Kaynaklar
+- `tr.js:cv.tabCompare`: Karşılaştır
+- `tr.js:cv.tabsAria`: Şehir görünümü bölümleri
+- `tr.js:cv.kindCity`: Şehir görünümü · il merkezi (sayılar il geneli)
+- `tr.js:cv.kindTown`: Şehir görünümü · ilçe merkezi
+- `tr.js:cv.close`: Haritaya dön (Esc)
+- `tr.js:cv.closeAria`: Şehir görünümünü kapat (Esc)
+- `tr.js:cv.rankTip`: {label}: {of} yer arasında #{rank} (1 = en yüksek)
+- `tr.js:cv.ranksAria`: {n} şehir ve ilçe merkezi arasında sıralar
+- `tr.js:cv.growthRankTip`: Büyüme: {of} yer arasında #{rank} (1 = en hızlı büyüyen)
+- `tr.js:cv.growthTip`: Nüfus değişimi {a}–{b}, ADNKS. Türkiye: {tr}
+- `tr.js:cv.perPerson`: kişi başına {v}
+- `tr.js:cv.gdpPerPerson`: Kişi başına GSYH
+- `tr.js:cv.growth`: Büyüme
+- `tr.js:cv.empShare`: nüfusun {p} kadarı · Türkiye {tr}
+- `tr.js:cv.empRate`: Sigortalı çalışan / nüfus
+- `tr.js:cv.tilesNote`: Haritada şehrin her altıgeni ≈ nüfusu (ilçe nüfus yoğunluğu × altıgen alanı, bir tahmin) ve baskın arazi örtüsünı gösterir. {n} altıgende bu tahminle yaklaşık {people} kişi yaşar.
+- `tr.js:cv.oneHex`: Bu şehir tek bir altıgene sığar (yaklaşık {km} km²) ve şehriyle birlikte gösterilir.
+- `tr.js:cv.popByYear`: {name} nüfusu, yıllara göre
+- `tr.js:cv.popNote`: TÜİK ADNKS, yıl sonu nüfusu, bugünkü il sınırlarıyla (il geneli).
+- `tr.js:cv.popNoteTown`: TÜİK ADNKS, yıl sonu nüfusu (ilçe merkezi).
+- `tr.js:cv.memberDistricts`: İlçeler
+- `tr.js:cv.loadingDistricts`: İlçeler yükleniyor…
+- `tr.js:cv.noDistrictTable`: İlçe verisi bulunmuyor.
+- `tr.js:cv.noDistrictRows`: Bu şehir için ilçe kaydı bulunmuyor.
+- `tr.js:cv.colDistrict`: İlçe
+- `tr.js:cv.colDensity`: Yoğunluk
+- `tr.js:cv.andMore`: ve {n} ilçe daha.
+- `tr.js:cv.provinceWideNote`: Şehrin ekonomi sayıları il genelinindir: TÜİK ve SGK il düzeyinde yayımlar.
+- `tr.js:cv.shareOfTr`: Türkiye GSYH payı
+- `tr.js:cv.ofPeople`: nüfusun {p} kadarı
+- `tr.js:cv.tickTr`: çentik = Türkiye payı
+- `tr.js:cv.gdpRowTip`: {label}: {v} (ilin GSYH'sinin {p} kadarı; Türkiye {tr})
+- `tr.js:cv.noGdpBreakdown`: Bu şehir için faaliyet kolu ayrımı yok.
+- `tr.js:cv.gdpNote`: {src}; paylar ilin toplam GSYH'sinedir. ×N = faaliyet kolunun GSYH payının Türkiye payına oranı.
+- `tr.js:cv.workerTip`: {label}: {n} sigortalı çalışan ({p}; Türkiye {tr})
+- `tr.js:cv.workforceLead`: İldeki {n} sigortalı çalışanın sektörlere göre dağılımı (SGK 4/1-a, iş yerinin bulunduğu il). <span class="cv-lq hi">×N</span>, sektörün çalışan payını Türkiye payıyla karşılaştırır.
+- `tr.js:cv.workforceNote`: {src}. Semtler aynı veriden seçilir.
+- `tr.js:cv.flyTo`: {name} konumuna git
+- `tr.js:cv.sitesLead`: Haritada {n} kaynak · kurulu güç {mw}. Gitmek için birine tıklayın.
+- `tr.js:cv.noSites`: Bu şehirde haritada kaynak yok. Yalnızca büyük tesisler gösterilir (her türün bir eşiği var).
+- `tr.js:cv.sitesNote`: Altıgen merkezi şehrin ilçelerinden birinde olan tesisler; ilin toplam kapasitesi değildir.
+- `tr.js:cv.peersAria`: {name} ve benzerleri
+- `tr.js:cv.openPeer`: {name} şehir görünümünü aç
+- `tr.js:cv.compareLead`: Nüfusça en yakın {n} şehir. Açmak için birine tıklayın. Bütün sayılar il genelinindir.
+- `tr.js:cv.metrics`: Göstergeler
+- `tr.js:cv.setSize`: Büyüklük ve refah
+- `tr.js:cv.setPeople`: Nüfus yapısı
+- `tr.js:cv.foot`: Kaynaklar: {src}; GSYH: {gdp}; TÜİK NIP; WRI santral listesi. Sıralar haritadaki {n} şehir ve ilçe merkezi arasındadır.
+- `tr.js:cv.diversified`: Çok yönlü
+- `tr.js:cv.diversifiedText`: Semt oluşturma ölçütlerini karşılayan belirgin bir sektör grubu yok.
+- `tr.js:cv.badgeTip`: Şehir rozeti: {text} (SGK {year})
+- `tr.js:cv.lqTip`: Uzmanlaşma katsayısı: Türkiye'deki çalışan payının {x} katı
+- `tr.js:cv.lqSemtTip`: Uzmanlaşma katsayısı: ilde bu sektörlerdeki çalışan payı Türkiye payının {x} katı.
+- `tr.js:cv.jobs`: Çalışan
+- `tr.js:cv.ofProvince`: ilin {p} kadarı
+- `tr.js:cv.aboveNorm`: Ortalamanın üstünde
+- `tr.js:cv.aboveNormTip`: Türkiye ortalamasının üstündeki çalışan: çalışan − çalışan ÷ katsayı (semtlerin sıralama ölçüsü)
+- `tr.js:cv.workers`: çalışan
+- `tr.js:cv.nWorkers`: {n} çalışan
+- `tr.js:cv.qualifiesThrough`: Ölçütü karşılayan uzmanlık
+- `tr.js:cv.strongestSpec`: En güçlü uzmanlık
+- `tr.js:cv.specOnly`: Semtin sektörleri bir bütün olarak Türkiye payının {x} katı; kuralı yalnızca bu uzmanlık geçiyor.
+- `tr.js:cv.topTitle`: En çok uzmanlaşılan sektörler
+- `tr.js:cv.topSub`: uzmanlaşma katsayısına göre
+- `tr.js:cv.colSector`: Sektör
+- `tr.js:cv.colWorkers`: Çalışan
+- `tr.js:cv.loadingSemts`: Semtler yükleniyor…
+- `tr.js:cv.noSemtData`: Semt verisi yok.
+- `tr.js:cv.noSemts`: SGK {name} için sektör verisi yayımlamıyor; burada semt yok.
+- `tr.js:cv.townNoSemts`: {name} bir ilçe merkezi: SGK verisi il düzeyinde olduğu için semtleri ilin şehrinde gösterilir.
+- `tr.js:cv.jobsCounted`: {n} sigortalı çalışan (il geneli, SGK 4/1-a).
+- `tr.js:cv.noneQualify`: Semt oluşturma ölçütlerini karşılayan sektör grubu yok: ildeki çalışan dağılımı Türkiye geneline benziyor.
+- `tr.js:cv.schematic`: <b>◆ Haritada</b> her semt, şehrin yakınındaki bir altıgende bir levha olarak durur. Yerleri temsilîdir: işlerin nerede olduğunu değil, ilin neyde uzmanlaştığını gösterir.
+- `tr.js:cv.semtRuleTitle`: Semtler nasıl seçilir
+- `tr.js:cv.semtSgkNote`: SGK, çalışanları iş yerinin bulunduğu ile göre sayar. 4/1-a tablosunda memurlar (4/1-c), esnaf ve çiftçiler (4/1-b) yoktur.
+- `tr.js:cv.semtFoot`: {src}, SGK 4/1-a sigortalı çalışanlar. ×N = uzmanlaşma katsayısı (ilin payı ÷ Türkiye payı).
+- `tr.js:cz.workforce`: Çalışanlar
+- `tr.js:cz.workforceSub`: sigortalı çalışanlar, iş yerinin faaliyetine göre (SGK 4/1-a)
+- `tr.js:cz.age`: Kuşaklar
+- `tr.js:cz.ageSub`: yaşa göre
+- `tr.js:cz.education`: Eğitim
+- `tr.js:cz.educationSub`: 15 yaş ve üstü, bitirilen okula göre
+- `tr.js:cz.nativity`: Nüfusa kayıtlı olunan il
+- `tr.js:cz.nativitySub`: nüfus kütüğünün bulunduğu il (doğum yeri değildir)
+- `tr.js:cz.none`: hiç kimse
+- `tr.js:cz.fewer`: binde birden az kişi
+- `tr.js:cz.nearlyAll`: neredeyse herkes
+- `tr.js:cz.kIn10`: her 10 {abl} {k} kişi
+- `tr.js:cz.oneIn`: her {n} {abl} 1 kişi
+- `tr.js:cz.inGroup`: bu grupta
+- `tr.js:cz.sentence`: {city}: {a} {what}
+- `tr.js:cz.sentenceTr`: {city}: {a} {what} (Türkiye: {tr})
+- `tr.js:cz.loading`: Nüfus verileri yükleniyor…
+- `tr.js:cz.unavailable`: Nüfus verisi bulunmuyor.
+- `tr.js:cz.noneForPlace`: TÜİK {name} için şehir halkı tablolarını yayımlamıyor; burada figür yok.
+- `tr.js:cz.standout`: Öne çıkan nüfus özellikleri
+- `tr.js:cz.standoutText`: Burada {here}, Türkiye'de {tr}: Türkiye payının {x} katı.
+- `tr.js:cz.rowMissing`: Bu tablo {name} için yayımlanmadığından bu satır gösterilmez.
+- `tr.js:cz.noCounts`: Bu satır için sayı yok.
+- `tr.js:cz.xTr`: Türkiye payının {x} katı
+- `tr.js:cz.noFigure`: . Yuvarlama nedeniyle simgeyle gösterilemiyor.
+- `tr.js:cz.trMix`: Türkiye'nin dağılımı, aynı sırayla
+- `tr.js:cz.trShare`: {k}: Türkiye'de {p}
+- `tr.js:cz.caption`: Her figür ≈ {per} {noun} · toplam {all}
+- `tr.js:cz.roundedHere`: · burada yuvarlandı
+- `tr.js:cz.medianAge`: · ortanca yaş {v}
+- `tr.js:cz.figAria`: {k}: {n} figürden {a}
+- `tr.js:cz.unreliable`: Bu il için tahminlerin hassasiyeti düşüktür; değerleri yaklaşık olarak değerlendirin.
+- `tr.js:cz.chipAge`: ortanca yaş
+- `tr.js:cz.chipAgeTip`: İl nüfusunun ortanca yaşı (TÜİK)
+- `tr.js:cz.chipUni`: yükseköğretim mezunu
+- `tr.js:cz.chipUniTip`: 15 yaş ve üstü nüfusta ön lisans, lisans ya da lisansüstü mezunlarının payı (TÜİK)
+- `tr.js:cz.chipOther`: başka ile kayıtlı
+- `tr.js:cz.chipOtherTip`: Nüfus kütüğü başka bir ilde olanların payı (TÜİK ADNKS); doğum yeri değildir
+- `tr.js:cz.note`: {src}. Figürler her satırın toplamı tutsun diye yuvarlanır (en büyük kalan yöntemi); payı görmek için bir figürün üzerine gelin ya da dokunun. ▲▼ = Türkiye payının en az 1,5 ya da en çok 0,67 katı.
+- `tr.js:cz.here`: burada {p}
+- `tr.js:cz.inTr`: Türkiye'de {p}
+- `tr.js:cz.people`: ≈{n} kişi
+
+## Danışmanlar (ortak)
+
+- `tr.js:adv.button`: Danışmanlar
+- `tr.js:adv.buttonTitle`: Danışmanlar: haritanın arkasındaki verileri inceleyin
+- `tr.js:adv.allTitle`: Bütün danışmanlar
+- `tr.js:adv.council`: Meclis
+- `tr.js:adv.councilKind`: Danışmanlar meclisi
+- `tr.js:adv.councilIntro`: Her danışman gerçek ekonominin bir yönünü bir panoda açar. Bir şeyin üzerine gelince haritada görünür; haritada gezinince grafiklerde bulunur; ayrıntı için tıklayın.
+- `tr.js:adv.closeAria`: Danışmanları kapat (Esc)
+- `tr.js:adv.loading`: {role} verileri derliyor…
+- `tr.js:adv.loadFailed`: Bu danışman yüklenemedi ({err}).
+- `tr.js:adv.drawFailed`: Danışman görünümü oluşturulamadı.
+- `tr.js:adv.lensShowing`: {name} merceği gösteriliyor
+- `tr.js:adv.lensShow`: {name} merceğini haritada göster
+- `tr.js:adv.frame`: Haritada vurgula
+- `tr.js:adv.frameTitle`: Haritada seçilen konumu göster
+- `tr.js:adv.caveats`: Verileri yorumlarken
+- `tr.js:adv.allSources`: Almanak'ta bütün kaynaklar, dosyalar ve sağlama toplamları
+- `tr.js:adv.dataTable`: Veri tablosu
+- `tr.js:adv.sortBy`: {label} sütununa göre sırala
+- `tr.js:adv.tableKeys`: {caption}: satırlar arasında ok tuşlarıyla gezinin, açmak için Enter'a basın
+- `tr.js:adv.histogram`: Histogram
+- `tr.js:adv.scatterAria`: {n} noktalı saçılım grafiği: {y} ile {x}
+- `tr.js:adv.scatterHint`: {n} nokta · seçmek için sürükleyin
+- `tr.js:adv.growthByProvince`: İllere göre nüfus artışı
+- `tr.js:adv.growthByCity`: Şehirlere göre nüfus artışı
+- `tr.js:adv.popChange`: nüfus değişimi
+- `tr.js:adv.growthByProvinceDesc`: İllere göre nüfus değişimi {yrs} (TÜİK ADNKS).
+- `tr.js:adv.growthByCityDesc`: Şehirlere göre nüfus değişimi {yrs} (TÜİK ADNKS; il merkezlerinde il geneli). Gri altıgenler şehirlerin dışındadır.
+- `tr.js:adv.scienceJobs`: Bilim çalışanları
+- `tr.js:adv.ofEmployed`: sigortalı çalışanların payı
+- `tr.js:adv.scienceJobsDesc`: {label} sektörlerindeki sigortalı çalışanların payı, şehirlere göre (SGK 4/1-a, il geneli). Gri altıgenler şehirlerin dışındadır.
+- `tr.js:adv.offScreen`: {label} (ekran dışında)
+- `tr.js:adv.noRows`: Gösterilecek kayıt yok.
+- `tr.js:adv.noData`: Veri yok.
+- `tr.js:adv.countOf`: {n} / {all}
+- `tr.js:adv.mapColour`: {label} rengi
+- `tr.js:adv.clear`: Temizle
+- `tr.js:adv.colIl`: İl
+- `tr.js:adv.rankBy`: Sırala
+- `tr.js:adv.searchIl`: İl ara
+- `tr.js:adv.close`: Kapat
+- `tr.js:adv.sourcesNote`: Veriler kamuya açık kaynaklardan derlenir: TÜİK (ADNKS, il GSYH, NIP, eğitim, iç göç), SGK, YÖK, DHMİ, UAB, AFAD, DKMP, USGS, WRI, UNESCO, ESA WorldCover ve Natural Earth. Her panelin kaynakları ve yöntem notları alt bölümde yer alır.
+
+## Danışman: Enerji ve kaynaklar
+
+- `tr.js:en.sec.mix`: Santraller türe göre
+- `tr.js:en.sec.filter`: Haritayı filtrele
+- `tr.js:en.sec.sites`: Santraller
+- `tr.js:en.sec.iller`: İllere göre kurulu güç
+- `tr.js:en.sec.symbols`: Simgeler ne anlatıyor
+- `tr.js:en.groupThermal`: Termik santraller
+- `tr.js:en.groupHydro`: Hidroelektrik
+- `tr.js:en.groupRenew`: Rüzgâr ve güneş
+- `tr.js:en.groupOther`: Diğer
+- `tr.js:en.none`: resources.json oluşturulmamış: gösterecek bir şey yok.
+- `tr.js:en.tileMw`: Haritadaki kurulu güç
+- `tr.js:en.tileMwSub`: eşiğin üstündeki santraller
+- `tr.js:en.tileSites`: Santral
+- `tr.js:en.tileSitesSub`: {n} türde
+- `tr.js:en.tileBiggest`: En büyük santral
+- `tr.js:en.mixKicker`: Eşiğin üstündeki santraller
+- `tr.js:en.mixNote`: Haritadaki santrallerin türe göre kurulu gücü. Küçük santraller haritada yoktur; bu yüzden bu, Türkiye'nin toplam kurulu gücü <b>değildir</b>: büyük santrallerin nerede olduğunu ve neyle çalıştığını gösterir.
+- `tr.js:en.nSites`: {n} santral
+- `tr.js:en.filterNote`: Türleri açıp kapatın (yalnızca birini göstermek için Alt ile tıklayın). Harita araziyi soldurur ve her santrali kurulu gücüyle orantılı bir daire olarak çizer.
+- `tr.js:en.types`: Santral türleri
+- `tr.js:en.minSize`: Asgari kurulu güç
+- `tr.js:en.minAria`: En küçük santral gücü, MW
+- `tr.js:en.anySize`: Her büyüklük
+- `tr.js:en.sitesNote`: Filtrelerden geçen her santral. Haritada bulmak için üzerine gelin; o konuma gitmek için tıklayın.
+- `tr.js:en.search`: Santral, il ya da işletmeci ara
+- `tr.js:en.colSite`: Santral
+- `tr.js:en.colMw`: Güç
+- `tr.js:en.illerNote`: Her ilin haritadaki santrallerinin türe göre gücü. Bir ile tıklayın: her şey o ile süzülür; yeniden tıklayın: filtre kalkar.
+- `tr.js:en.noPower`: {n} ilde haritada santral yok.
+- `tr.js:en.symbolsNote`: Her santral türü, haritaya girmek için geçmesi gereken eşik ve verinin kaynağı.
+- `tr.js:en.explainSub`: haritada {n} · {mw}
+- `tr.js:en.source`: Kaynak: {src}
+- `tr.js:en.circleArea`: Daire alanı = kurulu güç
+- `tr.js:en.ilChip`: İl: {name} · {n} santral
+- `tr.js:en.clearIl`: İl süzgecini kaldır
+- `tr.js:en.cavWri`: Santraller WRI Global Power Plant Database'in 2021 sürümündendir ve Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar; o tarihten sonra açılanlar yoktur.
+- `tr.js:en.cavThreshold`: Her türün bir büyüklük eşiği vardır (ör. barajlı hidroelektrik 300 MW ve üstü): toplamlar il ya da ülke kurulu gücü değildir.
+- `tr.js:en.cavCapacity`: Kurulu güç (MW) bir santralin ne kadar elektrik ürettiğini söylemez: 1.000 MW'lık bir güneş santrali bir yılda 1.000 MW'lık bir termik santralden çok daha az üretir.
+
+## Danışman: Ekonomi
+
+- `tr.js:eco.sec.gdp`: Sektörlere göre GSYH
+- `tr.js:eco.sec.map`: İl ekonomileri haritada
+- `tr.js:eco.sec.leaders`: Öne çıkan iller
+- `tr.js:eco.sec.spec`: İllerin uzmanlık alanları
+- `tr.js:eco.sec.scatter`: Büyüme ve üretim
+- `tr.js:eco.tileGdp`: GSYH {year}
+- `tr.js:eco.tileGdpSub`: cari fiyatlarla
+- `tr.js:eco.tileEmployed`: Sigortalı çalışan
+- `tr.js:eco.tileEmployedSub`: SGK 4/1-a, {year}
+- `tr.js:eco.tilePc`: Kişi başına GSYH
+- `tr.js:eco.tilePcSub`: GSYH ÷ {year} nüfusu
+- `tr.js:eco.gdpNote`: Her sektörün yarattığı katma değer, işin yapıldığı ilde sayılır. Bir sektörün üzerine gelin: ekonomisinde o sektörün payı en yüksek 8 il haritada vurgulanır; tıklayın: o sektörde uzmanlaşan iller aşağıda sıralanır.
+- `tr.js:eco.mapNote`: Her daire bir il, il merkezine çizilir: alanı ilin GSYH'si, rengi kişi başına GSYH'dir. Sayılar için dairenin üzerine gelin; ili açmak için tıklayın.
+- `tr.js:eco.bubbleTip`: <b>{name}</b><br>GSYH <b>{gdp}</b> · kişi başına <b>{pc}</b><br>{pop} kişi
+- `tr.js:eco.showCircles`: GSYH dairelerini göster
+- `tr.js:eco.circleArea`: Daire alanı = GSYH (açılış yakınlığında)
+- `tr.js:eco.leadersNote`: 81 ilin tamamı. Kişi başına GSYH, il GSYH’sinin aynı yılın il nüfusuna bölünmesiyle hesaplanır; nüfus değişimi 2020–2025 dönemine aittir.
+- `tr.js:eco.rankGdp`: En büyük GSYH
+- `tr.js:eco.rankPc`: Kişi başına GSYH
+- `tr.js:eco.rankGrowth`: En hızlı büyüyen
+- `tr.js:eco.colPc`: Kişi başına
+- `tr.js:eco.colGrowth`: Nüfus artışı
+- `tr.js:eco.leadersCaption`: GSYH'ye göre iller
+- `tr.js:eco.specNote`: Uzmanlaşma katsayısı: ilin sigortalı çalışanlarında sektörün payı ÷ Türkiye payı. ×2, sektörün ilde ülke geneline göre iki kat yoğun olduğu demektir. En uzman 10 il haritada çerçevelenir. Son sütun, ilin en güçlü bölümüdür (SGK, iki haneli NACE).
+- `tr.js:eco.sector`: Sektör
+- `tr.js:eco.colShare`: Çalışan payı
+- `tr.js:eco.colLq`: Katsayı
+- `tr.js:eco.colWorkers`: Çalışan
+- `tr.js:eco.colDivision`: Öne çıkan alt sektör
+- `tr.js:eco.specCaption`: Uzmanlaşmanın en yüksek olduğu iller
+- `tr.js:eco.specInfo`: Türkiye: sigortalı çalışanların {share} kadarı ({n} kişi) {sector} sektöründe.
+- `tr.js:eco.scatterNote`: Her nokta bir il: yatayda kişi başına GSYH, dikeyde nüfus artışı, boyut nüfus. İlleri seçip haritada çerçevelemek için bir dikdörtgen sürükleyin.
+- `tr.js:eco.colourLq`: Uzmanlaşma (seçili sektör)
+- `tr.js:eco.colourAge`: Ortanca yaş
+- `tr.js:eco.lqIn`: Uzmanlaşma: {sector}
+- `tr.js:eco.population`: Nüfus
+- `tr.js:eco.refTr`: Türkiye {v}
+- `tr.js:eco.brush`: {n} il seçili · {pop} kişi · {gdp} GSYH (Türkiye'nin {share} kadarı)
+- `tr.js:eco.cavWhere`: GSYH ve sigortalı çalışanlar işin yapıldığı ilde sayılır: başka ilde çalışan biri çalıştığı ile yazılır.
+- `tr.js:eco.cavYears`: GSYH: {gdp}; nüfus: {pop}. Kişi başına GSYH, TÜİK'in aynı yıla ait il rakamıdır.
+- `tr.js:eco.cavSgk`: SGK 4/1-a yalnızca zorunlu sigortalıları kapsar: memurlar (4/1-c), esnaf ve çiftçiler (4/1-b) yoktur; tarım ve kamu yönetimi bu yüzden küçük görünür.
+
+## Danışman: Nüfus
+
+- `tr.js:pop.sec.growth`: Nüfus nasıl değişiyor?
+- `tr.js:pop.sec.density`: Nüfus yoğunluğu
+- `tr.js:pop.sec.age`: Yaş
+- `tr.js:pop.sec.migration`: Göç
+- `tr.js:pop.sec.registered`: Başka ile kayıtlı olanlar
+- `tr.js:pop.tilePop`: Nüfus {year}
+- `tr.js:pop.tileAnnual`: Yıllık artış
+- `tr.js:pop.tileAnnualSub`: {yrs} ortalaması
+- `tr.js:pop.tileAge`: Ortanca yaş
+- `tr.js:pop.tileAgeSub`: en genç ve en yaşlı il
+- `tr.js:pop.lensGrowth`: Artış
+- `tr.js:pop.lensDensity`: Yoğunluk
+- `tr.js:pop.lensAge`: Yaş
+- `tr.js:pop.lensMigration`: Göç
+- `tr.js:pop.lensRegistered`: Başka ile kayıtlı
+- `tr.js:pop.lensTerrain`: Arazi
+- `tr.js:pop.areas`: Düzey
+- `tr.js:pop.growthNote`: İller: {yrs} nüfus değişimi (TÜİK ADNKS, bugünkü sınırlarla). İlçeler: son bir yılın değişimi, {min}+ nüfuslu ilçeler.
+- `tr.js:pop.fastest`: En hızlı büyüyenler
+- `tr.js:pop.shrinking`: Nüfusu azalanlar
+- `tr.js:pop.slowest`: En yavaş büyüyenler
+- `tr.js:pop.ilceYear`: İlçe rakamları tek bir yılın değişimidir: il rakamlarıyla doğrudan karşılaştırılamaz.
+- `tr.js:pop.densityNote`: İlçeler, km² başına nüfusa göre (logaritmik ölçek). Her ilçeyi nüfusuyla tartmak için Kişi seçeneğine geçin: nüfusun çoğu yoğun uçta yaşar. Bir sütunun üzerine gelin: o ilçeler haritada görünür; tıklayın: çerçevede kalır.
+- `tr.js:pop.count`: Sayım birimi
+- `tr.js:pop.people`: Kişi
+- `tr.js:pop.densityLens`: Haritayı yoğunluğa göre renklendir
+- `tr.js:pop.ilceUnit`: ilçe
+- `tr.js:pop.nPeople`: {n} kişi
+- `tr.js:pop.histLabel`: İlçe nüfus yoğunluğu histogramı
+- `tr.js:pop.trAverage`: Türkiye ortalaması
+- `tr.js:pop.binInfo`: km² başına {a}–{b} kişilik {n} ilçe · {pop} kişi
+- `tr.js:pop.ageNote`: İllerin ortanca yaşı (TÜİK NIP): nüfusun yarısı bu yaşın altında, yarısı üstündedir. Satırın altında çocukların (0-14) ve 65 yaş üstünün payı.
+- `tr.js:pop.ageLens`: Haritayı yaşa göre renklendir
+- `tr.js:pop.ageSub`: çocuk {child} · 65+ {elder}
+- `tr.js:pop.oldest`: En yaşlı iller
+- `tr.js:pop.youngest`: En genç iller
+- `tr.js:pop.migrationNote`: Net göç hızı: ilin iç göçle aldığı ve verdiği nüfusun farkı, il nüfusunun binde kaçı (TÜİK NIP, son yıl). Dış göç dâhil değildir.
+- `tr.js:pop.migrationLens`: Haritayı göçe göre renklendir
+- `tr.js:pop.gaining`: En çok göç alanlar
+- `tr.js:pop.losing`: En çok göç verenler
+- `tr.js:pop.registeredNote`: Nüfus kütüğüne başka bir ilde kayıtlı olanların payı (TÜİK ADNKS). Kayıt yeri doğum yeri değildir: çoğu zaman ailenin memleketidir, bu yüzden geçmiş göçlerin izini taşır.
+- `tr.js:pop.registeredLens`: Haritayı kayıt iline göre renklendir
+- `tr.js:pop.registeredTr`: Türkiye genelinde nüfusun {share} kadarı yaşadığı ilden başka bir ile kayıtlıdır.
+- `tr.js:pop.mostRegistered`: En yüksek pay
+- `tr.js:pop.leastRegistered`: En düşük pay
+- `tr.js:pop.cavGrowth`: İl nüfus artışı {yrs} değişimidir; ilçe artışı tek bir yılın değişimidir.
+- `tr.js:pop.cavMedian`: Bir grup ilin ortanca yaşı, illerin ortanca yaşlarının ortalaması değildir; Türkiye ortanca yaşı bu verilerde yoktur.
+- `tr.js:pop.cavRegistered`: Kayıtlı olunan il oranı Türk vatandaşlarını kapsar; yabancılar yoktur.
+
+## Danışman: Refah
+
+- `tr.js:ref.sec.scatter`: Kişi başına GSYH ve sigortalı çalışanların nüfusa oranı
+- `tr.js:ref.sec.table`: İllere göre refah
+- `tr.js:ref.sec.household`: Hanehalkı büyüklüğü
+- `tr.js:ref.tileTr`: Türkiye, {year}
+- `tr.js:ref.tileRange`: İller arasında
+- `tr.js:ref.tileEmp`: Sigortalı çalışan / nüfus
+- `tr.js:ref.tileEmpSub`: SGK 4/1-a sigortalıları
+- `tr.js:ref.household`: Hanehalkı büyüklüğü
+- `tr.js:ref.householdLegend`: Ortalama hanehalkı büyüklüğü (kişi)
+- `tr.js:ref.scatterNote`: Her nokta bir il: yatayda kişi başına GSYH, dikeyde sigortalı çalışanların nüfusa oranı, boyut nüfus, renk ortalama hanehalkı büyüklüğü. İlleri seçmek için bir dikdörtgen sürükleyin.
+- `tr.js:ref.empRate`: Sigortalı çalışan / nüfus
+- `tr.js:ref.brush`: {n} il seçili · {pop} kişi
+- `tr.js:ref.tableNote`: Kişi başına GSYH (TÜİK, aynı yılın nüfusuyla), sigortalı çalışanların nüfusa oranı (SGK 4/1-a) ve ortalama hanehalkı büyüklüğü (TÜİK NIP). Herhangi bir sütuna göre sıralayın.
+- `tr.js:ref.colEmp`: Sigortalı çalışan
+- `tr.js:ref.colHousehold`: Hanehalkı
+- `tr.js:ref.householdNote`: Bir hanede yaşayan ortalama kişi sayısı (TÜİK NIP, son yıl). Genç nüfuslu illerde haneler kalabalıktır.
+- `tr.js:ref.largest`: En kalabalık haneler
+- `tr.js:ref.smallest`: En küçük haneler
+- `tr.js:ref.persons`: {n} kişi
+- `tr.js:ref.cavMissing`: Gelir, yoksulluk, kira ve konut değeri kaynaklarımızda il düzeyinde yayımlanmadığı için burada yoktur; kişi başına GSYH bir gelir ölçüsü değildir.
+- `tr.js:ref.cavPc`: Kişi başına GSYH, ilin GSYH'sinin aynı yılın il nüfusuna bölünmesidir; işin yapıldığı ilde sayılır.
+- `tr.js:ref.cavEmp`: Sigortalı çalışanlar yalnızca SGK 4/1-a zorunlu sigortalılarıdır ve iş yerinin bulunduğu ile yazılır: memurlar, esnaf ve çiftçilerin çoğu yoktur.
+
+## Danışman: Bilim ve eğitim
+
+- `tr.js:kn.sec.degrees`: Yükseköğretim
+- `tr.js:kn.sec.universities`: Üniversiteler
+- `tr.js:kn.sec.students`: En çok öğrencisi olan iller
+- `tr.js:kn.sec.science`: Bilim verimi
+- `tr.js:kn.tileDegree`: Yükseköğretim mezunu
+- `tr.js:kn.tileDegreeSub`: 15 yaş ve üzeri, yüksekokul ve üstü
+- `tr.js:kn.tileUnis`: Üniversite
+- `tr.js:kn.tileUnisSub`: devlet ve vakıf (YÖK)
+- `tr.js:kn.tileStudents`: Örgün öğretim öğrencisi
+- `tr.js:kn.tileStudentsSub`: açık ve uzaktan dâhil {all}
+- `tr.js:kn.lensDegree`: Yükseköğretim
+- `tr.js:kn.lensScience`: Bilim verimi
+- `tr.js:kn.degreeNote`: 15 yaş ve üzeri nüfusta yüksekokul, fakülte ya da lisansüstü bitirmiş olanların payı (TÜİK).
+- `tr.js:kn.mostDegrees`: En yüksek pay
+- `tr.js:kn.fewestDegrees`: En düşük pay
+- `tr.js:kn.unisNote`: Örgün öğretim öğrencisi sayısına göre en büyük {n} üniversite: haritada simge yerler arasında gösterilenler. Üzerine gelin: konumu haritada vurgulanır; tıklayın: ili açılır.
+- `tr.js:kn.colUni`: Üniversite
+- `tr.js:kn.colType`: Tür
+- `tr.js:kn.colStudents`: Örgün
+- `tr.js:kn.colAll`: Toplam
+- `tr.js:kn.studentsNote`: İllerdeki üniversitelerin örgün (birinci ve ikinci öğretim) öğrencileri, YÖK. Açık ve uzaktan öğretim öğrencileri bir kampüste okumadığı için sayılmaz.
+- `tr.js:kn.rankAbs`: Öğrenci sayısı
+- `tr.js:kn.rankShare`: Nüfusa oranı
+- `tr.js:kn.nUnis`: {n} üniversite
+- `tr.js:kn.rankWorkers`: Çalışan sayısı
+- `tr.js:kn.scienceMap`: Haritayı bilim verimine göre renklendir
+- `tr.js:kn.vsTr`: Türkiye'nin {k} katı
+- `tr.js:kn.cavDegree`: Eğitim düzeyi 15 yaş ve üzeri nüfus içindir; okul bilgisi bilinmeyenler paydaya katılmaz.
+- `tr.js:kn.cavStudents`: Öğrenciler üniversitenin bulunduğu ile yazılır; bir üniversitenin başka ildeki kampüsleri ayrı sayılmaz.
+- `tr.js:kn.cavScience`: Bilim verimi sektörün bütün sigortalılarını sayar (bilgi ve iletişim, mesleki, bilimsel ve teknik faaliyetler, eğitim): bir yazılım şirketinin muhasebecisi de dâhildir. İş yerinin bulunduğu ile yazılır.
+
+## Danışman: Coğrafya
+
+- `tr.js:land.sec.cover`: Türkiye’nin arazi örtüsü
+- `tr.js:land.sec.relief`: Yer şekilleri
+- `tr.js:land.sec.iller`: İllerin arazisi
+- `tr.js:land.sec.food`: Tarımda çalışanlar
+- `tr.js:land.noCover`: world.json içinde arazi örtüsü payları yok.
+- `tr.js:land.ofLand`: arazinin
+- `tr.js:land.coverNote`: Arazinin örtü türlerine göre payı (ESA WorldCover 2021, her altıgenin ortalaması). Bir türün üzerine gelin: en büyük örtünün o tür olduğu altıgenler vurgulanır; tıklayın: vurgulu kalır.
+- `tr.js:land.other`: Diğer (çıplak kaya, kum, kar ve buz, su)
+- `tr.js:land.pinInfo`: {label}, {n} altıgende en büyük örtüdür (kara altıgenlerinin {hexShare} kadarı) ve tüm arazinin {share} kadarını kaplar.
+- `tr.js:land.reliefNote`: Kara altıgenlerinin yükselti sınıfına göre payı (ETOPO 2022). Bir sınıfın üzerine gelin: o altıgenler vurgulanır; tıklayın: çerçevede kalır.
+- `tr.js:land.illerNote`: Her ilin arazisi örtü türlerine göre. Herhangi bir örtüye göre sıralayın; ili çerçevelemek için üzerine gelin, açmak için tıklayın.
+- `tr.js:land.leaders`: En ormanlık il {forest} ({fv}), tarım arazisi payı en yüksek il {crop} ({cv}).
+- `tr.js:land.colLand`: Arazi
+- `tr.js:land.colLargest`: Baskın örtü türü
+- `tr.js:land.showAs`: Göster
+- `tr.js:land.grid`: Izgara
+- `tr.js:land.tableCaption`: İllere göre arazi örtüsü
+- `tr.js:land.foodRank`: Çalışanlar içindeki paya göre sıralı.
+- `tr.js:land.nWorkers`: {n} çalışan
+- `tr.js:land.cavCover`: Arazi örtüsü 10 m çözünürlüklü WorldCover'ın yaklaşık 2 km'lik altıgenlere ortalamasıdır: küçük ayrıntılar (dar vadi tarlaları, küçük kasabalar) çevrelerine karışır.
+- `tr.js:land.cavRelief`: Yer şekli sınıfları altıgen içindeki yükselti farkından hesaplanır; kurallar yukarıda yazılıdır.
+- `tr.js:land.cavFood`: Tarım çalışanları yalnızca SGK 4/1-a sigortalılarıdır: çiftçilerin çoğu (4/1-b) yoktur.
+
+## Danışman: Ulaşım ve göç
+
+- `tr.js:com.sec.routes`: Göç akışları
+- `tr.js:com.sec.ports`: Limanlar
+- `tr.js:com.sec.airports`: Havalimanları
+- `tr.js:com.sec.map`: Haritada
+- `tr.js:com.sec.network`: Yollar ve demir yolları
+- `tr.js:com.none`: trade.json ve infrastructure.json oluşturulmamış: bu danışmanın gösterecek bir şeyi yok.
+- `tr.js:com.tilePax`: Havalimanı yolcusu
+- `tr.js:com.tilePaxSub`: DHMİ {year}, gelen ve giden
+- `tr.js:com.tileTons`: Elleçlenen yük
+- `tr.js:com.tileTonsSub`: UAB {year}, bütün limanlar
+- `tr.js:com.tileMoves`: İller arası göç
+- `tr.js:com.tileMovesSub`: TÜİK {year}, il değiştiren kişi
+- `tr.js:com.tons`: {n} ton
+- `tr.js:com.widthNote`: Çizgi kalınlığı göç eden kişi sayısıyla orantılıdır.
+- `tr.js:com.moved`: Göç eden
+- `tr.js:com.bothWays`: iki yönde
+- `tr.js:com.net`: Net göç
+- `tr.js:com.netTo`: {name} yönünde net göç
+- `tr.js:com.distance`: Uzaklık
+- `tr.js:com.distanceSub`: iki şehir arasında kuş uçuşu
+- `tr.js:com.portsSplit`: Çubuklar her bölgenin yükünü dış ticaret, kabotaj ve transit olarak böler.
+- `tr.js:com.intl`: Dış ticaret
+- `tr.js:com.cabotage`: Kabotaj
+- `tr.js:com.transit`: Transit
+- `tr.js:com.portsTop`: {n} liman başkanlığı bölgesinden en büyük 15'i.
+- `tr.js:com.passengers`: Yolcu
+- `tr.js:com.cargo`: Kargo
+- `tr.js:com.vsYear`: {year} yılına göre {ch}
+- `tr.js:com.paxNote`: Yıl içindeki gelen ve giden yolcular (DHMİ); önceki yıla göre değişim.
+- `tr.js:com.cargoNote`: Yıl içinde elleçlenen kargo, ton (DHMİ).
+- `tr.js:com.showBoth`: Limanlar ve havalimanları
+- `tr.js:com.showRoutes`: Yalnızca göç akışları
+- `tr.js:com.portTip`: <b>{name}</b><br>Liman · <b>{tons} ton</b> ({year}) · {rank}. sırada<br><span class="sub">dış ticaret {intl} · kabotaj {cab} · transit {tr}</span>
+- `tr.js:com.airTip`: <b>{name} Havalimanı</b><br>{hub} · <b>{pax}</b> yolcu
+- `tr.js:com.portsLegend`: Limanlar (mavi): elleçlenen yük
+- `tr.js:com.airLegend`: Havalimanları (altın): yolcu, 0,5 milyon ve üstü
+- `tr.js:com.hexLinks`: {n} altıgen bağlantısı
+- `tr.js:com.mapMenu`: Yol, demir yolu ve simge yer çizimlerini Kaynaklar'ın yanındaki Harita menüsünden açıp kapatabilirsiniz.
+- `tr.js:com.cavArcs`: Göç akışları iki il merkezi arasında bir çizim yardımıdır: TÜİK kimin nereden nereye taşındığını kaydeder, hangi yolu kullandığını değil.
+- `tr.js:com.cavMoves`: İller arası göç, yıl içinde ikamet ilini değiştiren herkesi sayar; il içindeki taşınmalar ve dış göç dâhil değildir.
+- `tr.js:com.cavPorts`: Limanlar UAB liman başkanlığı bölgeleridir, tek tek limanlar değil: konumları bölgenin kıyısındaki bir altıgendir.
+- `tr.js:com.cavRoads`: Natural Earth yolları ve demir yolları istatistik değil, harita çizimidir: sadeleştirilmiş, eski bir hat düzeni.
+
+## Danışman: Kültür
+
+- `tr.js:cul.sec.wonders`: Simge yerler
+- `tr.js:cul.sec.yield`: Kültür verimi
+- `tr.js:cul.sec.semts`: Sanat ve eğlence semtleri
+- `tr.js:cul.ruleUnesco`: UNESCO Dünya Mirası alanları
+- `tr.js:cul.ruleParks`: Millî parklar
+- `tr.js:cul.ruleUnis`: Üniversiteler
+- `tr.js:cul.tileUnesco`: UNESCO Dünya Mirası
+- `tr.js:cul.tileUnescoSub`: alanların tamamı haritada
+- `tr.js:cul.tileParks`: Millî park
+- `tr.js:cul.tileParksSub`: toplam {ha} hektar (DKMP)
+- `tr.js:cul.tileCulture`: Kültür verimi
+- `tr.js:cul.tileCultureSub`: sigortalı çalışanların {share} kadarı
+- `tr.js:cul.byRule`: Her biri yayımlanmış bir kurala göre
+- `tr.js:cul.wondersNote`: Bir simge yerin üzerine gelin: haritada bulunur; tıklayın: harita o konuma gider. Her grubun kuralı başlığının altında yazılıdır.
+- `tr.js:cul.kind`: Tür
+- `tr.js:cul.all`: Hepsi
+- `tr.js:cul.markers`: Harita işaretleri:
+- `tr.js:cul.noWonders`: wonders.json oluşturulmamış.
+- `tr.js:cul.hectares`: {n} hektar
+- `tr.js:cul.students`: {n} örgün öğretim öğrencisi
+- `tr.js:cul.semtsNote`: SGK'ya göre sanat ve eğlence ya da konaklama ve turizm çalışanları ülke ortalamasının belirgin üstünde olan şehirler: uzmanlaşma katsayısına göre sıralı. Semt kuralı Almanak'ta yazılıdır.
+- `tr.js:cul.nCities`: {n} şehir
+- `tr.js:cul.noSemt`: Bu semt hiçbir şehirde yok.
+- `tr.js:cul.semtSub`: {n} çalışan · istihdamın {share} kadarı
+- `tr.js:cul.cavRules`: Simge yerler elle seçilmez: UNESCO listesinin tamamı, yüzölçümü en büyük millî parklar ve örgün öğretim öğrenci sayısı en yüksek üniversiteler, her biri kendi kuralıyla.
+- `tr.js:cul.cavYield`: Kültür verimi SGK 4/1-a sigortalılarıdır ve iş yerinin bulunduğu ile yazılır; serbest çalışan sanatçılar ve memurlar yoktur.
+- `tr.js:cul.cavSemts`: Semtler resmî bir unvan değildir: SGK çalışan sayılarından türetilen işaretlerdir.
+
+## Danışman: Deprem
+
+- `tr.js:dep.sec.notable`: Büyük depremler
+- `tr.js:dep.sec.iller`: İllere göre
+- `tr.js:dep.sec.recent`: Son depremler
+- `tr.js:dep.none`: earthquakes.json oluşturulmamış.
+- `tr.js:dep.tileM5`: 5 ve üzeri deprem
+- `tr.js:dep.tileM7`: 7 ve üzeri deprem
+- `tr.js:dep.tileSince`: 1900'den bu yana (USGS)
+- `tr.js:dep.tileRecent`: Son on gün
+- `tr.js:dep.tileRecentSub`: AFAD, 3 ve üzeri
+- `tr.js:dep.tileLatest`: AFAD, 3 ve üzeri · son: {t}
+- `tr.js:dep.illerNote`: 1900'den bu yana merkez üssü ilde ya da kıyısına yakın denizde olan depremler (USGS, 5 ve üzeri). Sütunlara göre sıralayın; ili çerçevelemek için üzerine gelin, açmak için tıklayın.
+- `tr.js:dep.colMax`: En büyük
+- `tr.js:dep.colLast`: Son 5+
+- `tr.js:dep.noQuake`: {n} ilde bu dönemde merkez üssü 4 ve üzeri bir deprem kaydı yok.
+- `tr.js:dep.colTime`: Zaman
+- `tr.js:dep.colMag`: Büyüklük
+- `tr.js:dep.colDepth`: Derinlik
+- `tr.js:dep.noRecent`: AFAD son on günde 3 ve üzeri bir deprem yayımlamamış.
+- `tr.js:dep.cavHazard`: Bu sayılar geçmişteki merkez üslerini gösterir, deprem tehlikesini değil: resmî tehlike için AFAD Türkiye Deprem Tehlike Haritası'na bakın.
+- `tr.js:dep.cavMag`: USGS büyüklükleri farklı türlerdendir (Mw, Ms, mb): eski depremlerde aynı ölçek kullanılmamıştır.
+- `tr.js:dep.cavEpicentre`: Her deprem merkez üssünün en yakın olduğu ile yazılır; sarsıntı çok daha geniş bir alanı etkiler.
+- `tr.js:dep.cavForeign`: Merkez üssü başka bir ülkenin karasında olan depremler gösterilmez.
+
+## Danışman: Veri kâşifi
+
+- `tr.js:ex.preset1m`: 1 mn+ kişi
+- `tr.js:ex.preset250k`: 250 bin+
+- `tr.js:ex.preset100k`: 100 bin+ kişi
+- `tr.js:ex.title`: Verileri inceleyin
+- `tr.js:ex.note`: Neyi karşılaştıracağınızı seçin, süzün, tabloyu sıralayın ve herhangi iki sütunu grafiğe dökün. Haritada görmek için bir satırın ya da noktanın üzerine gelin; bir grubu seçmek için grafikte sürükleyin.
+- `tr.js:ex.level`: Düzey
+- `tr.js:ex.table`: Tablo
+- `tr.js:ex.chart`: Grafik
+- `tr.js:ex.none`: Yok
+- `tr.js:ex.columns`: Sütunlar ({n})
+- `tr.js:ex.filter`: Filtre
+- `tr.js:ex.comparison`: Karşılaştırma
+- `tr.js:ex.value`: Değer
+- `tr.js:ex.add`: Ekle
+- `tr.js:ex.phNum`: ör. 1,5 mn
+- `tr.js:ex.phPct`: ör. %25
+- `tr.js:ex.phTry`: ör. ₺500 bin
+- `tr.js:ex.phText`: metin
+- `tr.js:ex.notNumber`: Sayı değil
+- `tr.js:ex.removeFilter`: Süzgeci kaldır: {f}
+- `tr.js:ex.clearAll`: Hepsini temizle
+- `tr.js:ex.name`: Ad
+- `tr.js:ex.colTitle`: {label}{unit}. Sıralamak için tıklayın.
+- `tr.js:ex.tableCaption`: {level} tablosu
+- `tr.js:ex.search`: Ara: {level}
+- `tr.js:ex.size`: Boyut
+- `tr.js:ex.colour`: Renk
+- `tr.js:ex.showAsLens`: {label} değerini haritada mercek olarak göster
+- `tr.js:ex.noLens`: Bu sütunlar için harita merceği yok: yerleri haritada görmek için üzerine gelin ya da sürükleyin.
+- `tr.js:ex.cavProvince`: Şehirlerin sayıları il genelinindir; ilçe sütunlarından gelen değerler (≈) alan ağırlıklı ortalamalardır.
+- `tr.js:ex.cavVintage`: İl ve şehir verileri: {a}; ilçe verileri: {b}. GSYH TÜİK'in, çalışanlar SGK'nın (iş yerinin bulunduğu il).
+- `tr.js:ex.cavOffMap`: {n} küçük ilçe bir altıgenden küçüktür: tabloda ve grafikte yer alır ama haritada çizilemez.
+- `tr.js:ex.selected`: Grafikte {n} öğe seçili
+- `tr.js:ex.clearSel`: Seçimi temizle
+- `tr.js:ex.onlySel`: Yalnızca seçimi göster
+- `tr.js:ex.tip`: İpucu: bir grubu seçmek için aşağıdaki grafikte sürükleyin.
+- `tr.js:ex.summary`: {all} {level} içinden {n} · {pop} kişi
+- `tr.js:ex.summarySel`: {n} seçili
+
+## Mercekler
+
+- `tr.js:lens.noData`: veri yok
+- `tr.js:lens.years`: yaş
+- `tr.js:lens.terrain`: Arazi
+- `tr.js:lens.quickTitle`: {name} merceği
+- `tr.js:lens.quickTitleNone`: {name} (mercek yok)
+- `tr.js:lens.more`: Mercekler
+- `tr.js:lens.moreTitle`: Bütün mercekler (L ile sırayla geçilir)
+- `tr.js:lens.otherGroup`: Diğer
+- `tr.js:lens.pickerTitle`: Bir mercek seçin
+- `tr.js:lens.pickerClose`: Mercek seçiciyi kapat
+- `tr.js:lens.baseMap`: Temel harita
+- `tr.js:lens.catTitle`: {name} ({n} altıgen)
+- `tr.js:lens.catGroup`: {name} kategorileri: yalnızca birini göstermek için tıklayın
+- `tr.js:lens.catHint`: Yalnızca bir kategoriyi göstermek için üzerine tıklayın
+- `tr.js:lens.showingOnly`: Yalnızca {what} gösteriliyor
+- `tr.js:lens.higherGood`: ▲ Yüksek değer iyi
+- `tr.js:lens.higherBad`: ▲ Yüksek değer kötü
+- `tr.js:lens.scaleAria`: {name} için bir değer aralığını vurgulayın. Üzerine gelin ya da sürükleyin; ok tuşları vurguyu kaydırır, Esc temizler.
+- `tr.js:lens.scaleHint`: Yalnızca o aralığı görmek için ölçeğin üzerine gelin ya da sürükleyin
+- `tr.js:lens.allValues`: bütün değerler
+- `tr.js:lens.legendMore`: Harita anahtarının tamamını göster
+- `tr.js:lens.details`: Ayrıntılar
+- `tr.js:lens.offAria`: Merceği kapat (araziye dön)
+- `tr.js:lens.off`: Araziye dön
+- `lenses.json:groups[0].name`: Nüfus
+- `lenses.json:groups[1].name`: Refah
+- `lenses.json:groups[2].name`: Bilim ve eğitim
+- `lenses.json:groups[3].name`: Coğrafya
+- `lenses.json:groups[4].name`: Deprem
+- `lenses.json:lenses[0].group`: nufus
+- `lenses.json:lenses[0].name`: Nüfus yoğunluğu
+- `lenses.json:lenses[0].unit`: kişi / km²
+- `lenses.json:lenses[0].format`: int
+- `lenses.json:lenses[0].scale`: log
+- `lenses.json:lenses[0].ramp[0]`: #1b1035
+- `lenses.json:lenses[0].ramp[1]`: #4b2377
+- `lenses.json:lenses[0].ramp[2]`: #9a3b8a
+- `lenses.json:lenses[0].ramp[3]`: #e0645e
+- `lenses.json:lenses[0].ramp[4]`: #f9b24a
+- `lenses.json:lenses[0].ramp[5]`: #fff3a8
+- `lenses.json:lenses[0].higher_is`: neutral
+- `lenses.json:lenses[0].description`: Km² başına nüfus: her ilçenin 2025 ADNKS nüfusu, HDX sınırlarından eşit alanlı izdüşümde ölçülen ilçe alanına bölünür; altıgen, içindeki ilçelerin alan ağırlıklı ortalamasını gösterir. Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[1].group`: nufus
+- `lenses.json:lenses[1].name`: Nüfus artışı
+- `lenses.json:lenses[1].unit`: 2024–2025 yıllık değişim
+- `lenses.json:lenses[1].format`: pct
+- `lenses.json:lenses[1].scale`: linear
+- `lenses.json:lenses[1].ramp[0]`: #2b5c8a
+- `lenses.json:lenses[1].ramp[1]`: #6f9fc8
+- `lenses.json:lenses[1].ramp[2]`: #c9dbe8
+- `lenses.json:lenses[1].ramp[3]`: #f3d9c4
+- `lenses.json:lenses[1].ramp[4]`: #d9805a
+- `lenses.json:lenses[1].ramp[5]`: #9a3324
+- `lenses.json:lenses[1].higher_is`: neutral
+- `lenses.json:lenses[1].description`: İlçe nüfusunun 2024'ten 2025'e yüzde değişimi (ADNKS); altıgende nüfus ağırlıklı. Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[2].group`: nufus
+- `lenses.json:lenses[2].name`: Ortanca yaş
+- `lenses.json:lenses[2].unit`: yıl
+- `lenses.json:lenses[2].format`: years
+- `lenses.json:lenses[2].scale`: linear
+- `lenses.json:lenses[2].ramp[0]`: #00224e
+- `lenses.json:lenses[2].ramp[1]`: #35456c
+- `lenses.json:lenses[2].ramp[3]`: #948e77
+- `lenses.json:lenses[2].ramp[4]`: #c8b866
+- `lenses.json:lenses[2].ramp[5]`: #fee838
+- `lenses.json:lenses[2].higher_is`: neutral
+- `lenses.json:lenses[2].description`: İl nüfusunun ortanca yaşı (TÜİK NIP). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[2].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[3].group`: nufus
+- `lenses.json:lenses[3].name`: 65 yaş ve üstü
+- `lenses.json:lenses[3].unit`: nüfus içindeki payı
+- `lenses.json:lenses[3].format`: pct
+- `lenses.json:lenses[3].scale`: linear
+- `lenses.json:lenses[3].ramp[0]`: #1c1028
+- `lenses.json:lenses[3].ramp[1]`: #3e2457
+- `lenses.json:lenses[3].ramp[2]`: #6b3f7f
+- `lenses.json:lenses[3].ramp[3]`: #a06496
+- `lenses.json:lenses[3].ramp[4]`: #d295a7
+- `lenses.json:lenses[3].ramp[5]`: #f6d5cf
+- `lenses.json:lenses[3].higher_is`: neutral
+- `lenses.json:lenses[3].description`: 65 yaş ve üstündekilerin il nüfusu içindeki payı (ADNKS). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[3].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[4].group`: nufus
+- `lenses.json:lenses[4].name`: Hanehalkı büyüklüğü
+- `lenses.json:lenses[4].unit`: kişi
+- `lenses.json:lenses[4].format`: float
+- `lenses.json:lenses[4].scale`: linear
+- `lenses.json:lenses[4].ramp[0]`: #1c1a05
+- `lenses.json:lenses[4].ramp[1]`: #45410f
+- `lenses.json:lenses[4].ramp[2]`: #76701d
+- `lenses.json:lenses[4].ramp[3]`: #a8a033
+- `lenses.json:lenses[4].ramp[4]`: #d4ce62
+- `lenses.json:lenses[4].ramp[5]`: #f8f6c4
+- `lenses.json:lenses[4].higher_is`: neutral
+- `lenses.json:lenses[4].description`: Hanehalkı başına ortalama kişi sayısı (TÜİK NIP). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[4].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[5].group`: nufus
+- `lenses.json:lenses[5].name`: Başka ile kayıtlı
+- `lenses.json:lenses[5].unit`: nüfus içindeki payı
+- `lenses.json:lenses[5].format`: pct
+- `lenses.json:lenses[5].scale`: linear
+- `lenses.json:lenses[5].ramp[0]`: #0b0405
+- `lenses.json:lenses[5].ramp[1]`: #382a54
+- `lenses.json:lenses[5].ramp[2]`: #395d9c
+- `lenses.json:lenses[5].ramp[3]`: #3497a9
+- `lenses.json:lenses[5].ramp[4]`: #60ceac
+- `lenses.json:lenses[5].ramp[5]`: #def5e5
+- `lenses.json:lenses[5].higher_is`: neutral
+- `lenses.json:lenses[5].description`: Nüfus kütüğü başka bir ilde olan il sakinlerinin payı (ADNKS). Kütük ili doğum yeri değildir: çoğu zaman baba tarafının memleketidir. Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[5].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[6].group`: nufus
+- `lenses.json:lenses[6].name`: Net göç hızı
+- `lenses.json:lenses[6].format`: float
+- `lenses.json:lenses[6].scale`: linear
+- `lenses.json:lenses[6].ramp[0]`: #2b5c8a
+- `lenses.json:lenses[6].ramp[1]`: #6f9fc8
+- `lenses.json:lenses[6].ramp[2]`: #c9dbe8
+- `lenses.json:lenses[6].ramp[3]`: #f3d9c4
+- `lenses.json:lenses[6].ramp[4]`: #d9805a
+- `lenses.json:lenses[6].ramp[5]`: #9a3324
+- `lenses.json:lenses[6].higher_is`: neutral
+- `lenses.json:lenses[6].description`: İlin aldığı ve verdiği iç göç farkının nüfusa oranı, binde (TÜİK NIP). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[6].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[7].group`: refah
+- `lenses.json:lenses[7].name`: Kişi başına GSYH
+- `lenses.json:lenses[7].unit`: ₺ / kişi
+- `lenses.json:lenses[7].format`: try
+- `lenses.json:lenses[7].scale`: log
+- `lenses.json:lenses[7].ramp[0]`: #3a1c0b
+- `lenses.json:lenses[7].ramp[1]`: #7a4413
+- `lenses.json:lenses[7].ramp[2]`: #b8781f
+- `lenses.json:lenses[7].ramp[3]`: #e3b23c
+- `lenses.json:lenses[7].ramp[4]`: #f6e27f
+- `lenses.json:lenses[7].ramp[5]`: #fffbe0
+- `lenses.json:lenses[7].higher_is`: good
+- `lenses.json:lenses[7].description`: İl GSYH'si (2024, cari fiyatlarla) ÷ aynı yılın il nüfusu. Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[7].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir. Nüfus, ADNKS'nin yıl sonu (31 Aralık) nüfusudur; TÜİK'in yayımladığı kişi başına GSYH yıllık ortalama nüfusu kullandığı için rakamlar biraz farklıdır.
+- `lenses.json:lenses[8].group`: bilgi
+- `lenses.json:lenses[8].name`: Yükseköğretim
+- `lenses.json:lenses[8].unit`: yetişkinlerin payı
+- `lenses.json:lenses[8].format`: pct
+- `lenses.json:lenses[8].scale`: linear
+- `lenses.json:lenses[8].ramp[0]`: #08203e
+- `lenses.json:lenses[8].ramp[1]`: #0f4c81
+- `lenses.json:lenses[8].ramp[2]`: #2a7fc1
+- `lenses.json:lenses[8].ramp[3]`: #5fa8e0
+- `lenses.json:lenses[8].ramp[4]`: #a6d1f2
+- `lenses.json:lenses[8].ramp[5]`: #eaf5ff
+- `lenses.json:lenses[8].higher_is`: good
+- `lenses.json:lenses[8].description`: 15 yaş ve üstü nüfusta yükseköğretim (ön lisans ve üstü) mezunlarının payı. Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[8].note`: İl düzeyinde: ilin her altıgeni aynı değeri gösterir.
+- `lenses.json:lenses[9].group`: cografya
+- `lenses.json:lenses[9].name`: Orman
+- `lenses.json:lenses[9].unit`: arazinin payı
+- `lenses.json:lenses[9].format`: pct
+- `lenses.json:lenses[9].scale`: linear
+- `lenses.json:lenses[9].ramp[0]`: #0b1f0f
+- `lenses.json:lenses[9].ramp[1]`: #14401c
+- `lenses.json:lenses[9].ramp[2]`: #1f6b2b
+- `lenses.json:lenses[9].ramp[3]`: #3a9443
+- `lenses.json:lenses[9].ramp[4]`: #7fc07a
+- `lenses.json:lenses[9].ramp[5]`: #d5efcd
+- `lenses.json:lenses[9].higher_is`: neutral
+- `lenses.json:lenses[9].description`: Altıgenin ağaçlarla kaplı arazi payı (ESA WorldCover). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[10].group`: cografya
+- `lenses.json:lenses[10].name`: Tarım arazisi
+- `lenses.json:lenses[10].unit`: arazinin payı
+- `lenses.json:lenses[10].format`: pct
+- `lenses.json:lenses[10].scale`: linear
+- `lenses.json:lenses[10].ramp[0]`: #141d05
+- `lenses.json:lenses[10].ramp[1]`: #2f4510
+- `lenses.json:lenses[10].ramp[3]`: #84a02a
+- `lenses.json:lenses[10].ramp[4]`: #b8cf55
+- `lenses.json:lenses[10].ramp[5]`: #eef7b8
+- `lenses.json:lenses[10].higher_is`: neutral
+- `lenses.json:lenses[10].description`: Altıgenin ekili tarım arazisi payı (ESA WorldCover; mera sayılmaz). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[11].group`: cografya
+- `lenses.json:lenses[11].name`: Yapılaşma
+- `lenses.json:lenses[11].unit`: arazinin payı
+- `lenses.json:lenses[11].format`: pct
+- `lenses.json:lenses[11].scale`: linear
+- `lenses.json:lenses[11].ramp[1]`: #2c2c3c
+- `lenses.json:lenses[11].ramp[2]`: #4b4b66
+- `lenses.json:lenses[11].ramp[4]`: #a3a3c2
+- `lenses.json:lenses[11].ramp[5]`: #e2e2f0
+- `lenses.json:lenses[11].higher_is`: neutral
+- `lenses.json:lenses[11].description`: Altıgenin yapılaşmış arazi payı (ESA WorldCover). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[12].group`: deprem
+- `lenses.json:lenses[12].name`: Depremler
+- `lenses.json:lenses[12].unit`: deprem (50 km içinde, M ≥ 5)
+- `lenses.json:lenses[12].format`: int
+- `lenses.json:lenses[12].scale`: linear
+- `lenses.json:lenses[12].ramp[0]`: #14161f
+- `lenses.json:lenses[12].ramp[1]`: #2e2a4a
+- `lenses.json:lenses[12].ramp[2]`: #5b3466
+- `lenses.json:lenses[12].ramp[3]`: #93405f
+- `lenses.json:lenses[12].ramp[4]`: #cf6a4a
+- `lenses.json:lenses[12].ramp[5]`: #f4b860
+- `lenses.json:lenses[12].higher_is`: neutral
+- `lenses.json:lenses[12].description`: 1900'den bu yana altıgenin merkezine 50 km uzaklıktaki 5 ve üzeri büyüklükteki depremlerin dış merkez sayısı (USGS). Renkler altıgenlerin %2–%98 aralığını kapsar; dışındaki değerler uç renklerle çizilir.
+- `lenses.json:lenses[12].note`: Dış merkez sayısıdır, deprem tehlikesi haritası değildir. Resmî tehlike için AFAD Türkiye Deprem Tehlike Haritası'na bakın.
+
+## Verimler ve sektörler
+
+- `nation.json:yields[0].label`: Gıda
+- `nation.json:yields[0].unit`: workers
+- `nation.json:yields[0].industries[0]`: agriculture
+- `nation.json:yields[0].description`: Tarım, ormancılık ve balıkçılıkta sigortalı çalışanlar. Sayılar SGK 4/1-a zorunlu sigortalılarıdır ve iş yerinin bulunduğu ile yazılır; kendi hesabına çalışanlar (4/1-b, çiftçilerin çoğu dâhil) ve memurlar (4/1-c) faaliyete göre yayımlanmadığı için yoktur. Çiftçilerin çoğu 4/1-b kapsamında olduğundan Gıda, tarımın gerçek büyüklüğünün çok altında kalır.
+- `nation.json:yields[1].label`: Üretim
+- `nation.json:yields[1].unit`: workers
+- `nation.json:yields[1].industries[0]`: mining
+- `nation.json:yields[1].industries[1]`: manufacturing
+- `nation.json:yields[1].industries[2]`: utilities
+- `nation.json:yields[1].industries[3]`: construction
+- `nation.json:yields[1].description`: Madencilik, imalat, enerji, su ve atık ile inşaatta sigortalı çalışanlar. Sayılar SGK 4/1-a zorunlu sigortalılarıdır ve iş yerinin bulunduğu ile yazılır; kendi hesabına çalışanlar (4/1-b, çiftçilerin çoğu dâhil) ve memurlar (4/1-c) faaliyete göre yayımlanmadığı için yoktur.
+- `nation.json:yields[2].label`: Altın
+- `nation.json:yields[2].unit`: try
+- `nation.json:yields[2].description`: İl düzeyinde gayrisafi yurt içi hasıla (GSYH), cari fiyatlarla Türk lirası (TÜİK Bölgesel Hesaplar). Bir yılda üretilen değerdir; servet ya da nakit stoku değildir.
+- `nation.json:yields[3].label`: Bilim
+- `nation.json:yields[3].unit`: workers
+- `nation.json:yields[3].industries[0]`: information
+- `nation.json:yields[3].industries[1]`: professional
+- `nation.json:yields[3].industries[2]`: education
+- `nation.json:yields[3].description`: Bilgi ve iletişim, mesleki, bilimsel ve teknik faaliyetler ve eğitimde sigortalı çalışanlar. Sayılar SGK 4/1-a zorunlu sigortalılarıdır ve iş yerinin bulunduğu ile yazılır; kendi hesabına çalışanlar (4/1-b, çiftçilerin çoğu dâhil) ve memurlar (4/1-c) faaliyete göre yayımlanmadığı için yoktur. Devlet okullarındaki öğretmenler memur (4/1-c) olduğundan sayılmaz.
+- `nation.json:yields[4].label`: Kültür
+- `nation.json:yields[4].unit`: workers
+- `nation.json:yields[4].industries[0]`: arts
+- `nation.json:yields[4].industries[1]`: accommodation
+- `nation.json:yields[4].description`: Kültür, sanat ve eğlence ile konaklama ve yiyecek hizmetlerinde sigortalı çalışanlar. Sayılar SGK 4/1-a zorunlu sigortalılarıdır ve iş yerinin bulunduğu ile yazılır; kendi hesabına çalışanlar (4/1-b, çiftçilerin çoğu dâhil) ve memurlar (4/1-c) faaliyete göre yayımlanmadığı için yoktur.
+- `nation.json:industries.agriculture`: Tarım, ormancılık ve balıkçılık
+- `nation.json:industries.mining`: Madencilik ve taş ocakçılığı
+- `nation.json:industries.manufacturing`: İmalat
+- `nation.json:industries.utilities`: Elektrik, gaz, su ve atık
+- `nation.json:industries.construction`: İnşaat
+- `nation.json:industries.trade`: Toptan ve perakende ticaret
+- `nation.json:industries.transport`: Ulaştırma ve depolama
+- `nation.json:industries.accommodation`: Konaklama ve yiyecek hizmetleri
+- `nation.json:industries.information`: Bilgi ve iletişim
+- `nation.json:industries.finance`: Finans ve sigorta
+- `nation.json:industries.real_estate`: Gayrimenkul
+- `nation.json:industries.professional`: Mesleki, bilimsel ve teknik faaliyetler
+- `nation.json:industries.admin`: İdari ve destek hizmetleri
+- `nation.json:industries.public_admin`: Kamu yönetimi
+- `nation.json:industries.education`: Eğitim
+- `nation.json:industries.health`: İnsan sağlığı ve sosyal hizmetler
+- `nation.json:industries.arts`: Kültür, sanat ve eğlence
+- `nation.json:industries.other`: Diğer hizmetler
+- `nation.json:industries.household`: Ev hizmetleri
+- `nation.json:gdp_industries.agriculture`: Tarım, ormancılık ve balıkçılık
+- `nation.json:gdp_industries.industry`: Madencilik, enerji, su ve atık
+- `nation.json:gdp_industries.manufacturing`: İmalat sanayi
+- `nation.json:gdp_industries.construction`: İnşaat
+- `nation.json:gdp_industries.trade_transport`: Ticaret, ulaştırma, konaklama ve yiyecek hizmetleri
+- `nation.json:gdp_industries.information`: Bilgi ve iletişim
+- `nation.json:gdp_industries.finance`: Finans ve sigorta
+- `nation.json:gdp_industries.real_estate`: Gayrimenkul
+- `nation.json:gdp_industries.professional`: Mesleki, bilimsel, idari ve destek hizmetleri
+- `nation.json:gdp_industries.public`: Kamu yönetimi, eğitim, sağlık ve sosyal hizmetler
+- `nation.json:gdp_industries.other`: Kültür, sanat, eğlence ve diğer hizmetler
+- `nation.json:rules.metro`: Şehir: ilin merkez ilçesi (valiliğin bulunduğu ilçe) ile, nüfusu 100.000 ve üzeri olup merkez ilçeden başlayan kesintisiz yapılaşmış alana (karasının en az %10'u yapılaşmış altıgenler, ESA WorldCover) değen aynı ildeki ilçeler.
+- `nation.json:rules.town`: İlçe merkezi: nüfusu 100.000 ve üzeri olup hiçbir şehrin parçası olmayan ilçeler (TÜİK ADNKS). Nüfus, TÜİK'in ayırdığı illerde ilçe merkezinin nüfusudur; büyükşehir illerinde belde ve köy ayrımı olmadığından ilçenin tüm nüfusudur. Haritada yalnızca adı ve nüfusu gösterilir.
+
+## Harita katmanları
+
+- `world.json:tables.water[0].name`: Kara
+- `world.json:tables.water[0].rule`: Altıgenin 7 örnek noktasından (merkez + 6) en az 4'ü HGM il sınırlarına ya da Natural Earth ülke sınırlarına düşer; merkez denizdeyse ve ETOPO1 ortalaması deniz seviyesinde ya da altındaysa (veya örneklerinin en az yarısı öyleyse) su kalır.
+- `world.json:tables.water[1].name`: Açık deniz
+- `world.json:tables.water[1].rule`: 200 m'den derin ve karaya komşu olmayan deniz.
+- `world.json:tables.water[2].name`: Kıyı suları
+- `world.json:tables.water[2].rule`: Kara altıgenine komşu ya da 200 m'den sığ deniz (ETOPO1 ortalaması).
+- `world.json:tables.water[3].name`: Göl
+- `world.json:tables.water[3].rule`: 7 örnek noktasının çoğu kara dışında kalan ve Natural Earth 1:10m göl noktaları deniz noktalarından fazla olan (ya da deniz seviyesinin üstündeki) su altıgeni.
+- `world.json:tables.relief[0].name`: Düzlük
+- `world.json:tables.relief[0].rule`: Altıgen içindeki yükselti standart sapması 60 m'nin altında.
+- `world.json:tables.relief[1].name`: Tepelik arazi
+- `world.json:tables.relief[1].rule`: Yükselti standart sapması ≥ 60 m.
+- `world.json:tables.relief[2].name`: Dağlık arazi
+- `world.json:tables.relief[2].rule`: Yükselti standart sapması ≥ 180 m ya da ortalama yükselti ≥ 2.300 m.
+- `world.json:tables.relief[3].name`: Yüksek dağlar
+- `world.json:tables.relief[3].rule`: Ortalama yükselti ≥ 2.700 m (alpin).
+- `world.json:tables.cover[0].name`: Yok
+- `world.json:tables.cover[0].rule`: Su, komşu ülke karası ya da WorldCover kara noktası olmayan altıgen.
+- `world.json:tables.cover[1].name`: Orman
+- `world.json:tables.cover[1].rule`: Ağaç örtüsü (10) en büyük grup. WorldCover orman türü ayırmaz.
+- `world.json:tables.cover[2].name`: Çalılık ve maki
+- `world.json:tables.cover[2].rule`: Çalılık (20) en büyük grup: maki, garig, kurak çalılık.
+- `world.json:tables.cover[3].name`: Bozkır ve otlak
+- `world.json:tables.cover[3].rule`: Otlak (30) ile yosun ve liken (100) en büyük grup: İç Anadolu bozkırı, yaylalar.
+- `world.json:tables.cover[4].name`: Tarım alanı
+- `world.json:tables.cover[4].rule`: Tarım alanı (40) en büyük grup.
+- `world.json:tables.cover[5].name`: Sulak alan
+- `world.json:tables.cover[5].rule`: Otsu sulak alan (90) ve mangrov (95) en büyük grup.
+- `world.json:tables.cover[6].name`: Yerleşim
+- `world.json:tables.cover[6].rule`: Yapılaşmış alan (50), altıgenin karasının ≥ %30'u; geri kalanı ne olursa olsun.
+- `world.json:tables.cover[7].name`: Çıplak arazi
+- `world.json:tables.cover[7].rule`: Çıplak ya da seyrek bitki örtüsü (60) en büyük grup: kayalık, kumul, tuzla.
+- `world.json:tables.cover[8].name`: Kar ve buz
+- `world.json:tables.cover[8].rule`: Kalıcı kar ve buz (70) en büyük grup.
+- `world.json:tables.notes.water`: HGM il sınırları ile Natural Earth 1:10m ülke ve göl sınırları birebir örtüşmez. ETOPO1 ortalaması deniz seviyesinin üstünde olan (ve örneklerinin yarısından azı altında kalan) bir deniz altıgeni, 6 komşusundan en az 4'ü kara olduğunda ya da hem Türkiye'ye hem komşu ülke karasına dokunduğunda kara olur ve komşularının çoğunluğunun sahibini alır. Altıgenin yarısından dar boğazlar (İstanbul ve Çanakkale boğazları) kara görünür. Bir deniz altıgeninin yükseltisi, deniz seviyesi altındaki ETOPO1 örneklerinin ortalamasıdır (su derinliği).
+- `world.json:tables.notes.relief`: ETOPO1 örneklerinden (~2 km aralıklı, altıgen başına yaklaşık 60) yükseltisi ≥ -100 m olanlar kullanılır; böylece koylar ve deniz tabanı hesaba katılmaz. Uygun örnek yoksa hepsi kullanılır. Su altıgenleri hep düzdür. Kara örneklerinin alttaki %60'ı düz ova olan (yayılımı 60 m'den az, 400 m'nin altında) bir altıgen bir sınıf düz sayılır (vadi tabanları).
+- `world.json:tables.notes.cover`: ESA WorldCover 2021'den (~150 m'lik genel görünüm, ~0,46 km aralıklı ızgara), her Türkiye altıgeninin içinde 0,5 km aralıklı noktalarda örneklenir (yaklaşık 650 nokta). Kalıcı su (80) ve veri olmayan noktalar sayılmaz; paylar kalan kara noktalarının yüzdesidir ve tam sayıya yuvarlanır, yerleşim eşiği yuvarlanmış paya uygulanır. WorldCover'da mera sınıfı yoktur (meralar otlak sayılır) ve orman türü ayrılmaz. Komşu ülkelerin altıgenleri örtüsüzdür (0).
+- `infrastructure.json:rules.roads`: Natural Earth 1:10m yolları: otoyollar (expressway) ve ölçek sırası 7 ve altı ana yollar; Türkiye karasına değen ve komşu ülke karasına girmeyen altıgen bağlantıları. Haritada süs olarak çizilir.
+- `infrastructure.json:rules.rail`: Natural Earth 1:10m demir yolları: ölçek sırası 5 ve altı ana hat, 6-7 ikincil hat.
+- `infrastructure.json:rules.airports`: DHMİ 2025 yıl sonu istatistiklerinde yolcusu olan her havalimanı, bulunduğu ilçenin en yoğun yapılaşmış altıgeninde (konumlar elle eşlenmiştir).
+- `infrastructure.json:rules.ports`: UAB 2025 liman başkanlıkları: her başkanlık bir kıyı bölgesidir, tek bir liman değil; bulunduğu ilçenin denize komşu altıgeninde gösterilir. Tonaj yurt dışı, kabotaj ve transit toplamıdır.
+- `infrastructure.json:road_classes[0].name`: Otoyol
+- `infrastructure.json:road_classes[1].name`: Devlet yolu
+- `infrastructure.json:rail_tiers[0].name`: Ana hat
+- `infrastructure.json:rail_tiers[1].name`: İkincil hat
+- `infrastructure.json:hubs.L`: Büyük havalimanı (10 milyon+ yolcu)
+- `infrastructure.json:hubs.M`: Orta (2-10 milyon)
+- `infrastructure.json:hubs.S`: Küçük (0,5-2 milyon)
+- `infrastructure.json:hubs.N`: 0,5 milyondan az yolcu
+- `infrastructure.json:vintage.roads`: Natural Earth
+- `infrastructure.json:vintage.rail`: Natural Earth
+- `infrastructure.json:vintage.airports`: DHMİ 2025 yıl sonu
+- `infrastructure.json:vintage.ports`: UAB 2025 Ocak-Aralık
+- `trade.json:rule`: İki il arasında iki yönde taşınan kişi sayısına göre en büyük 40 göç akışı; şehirleri birbirine 150 km'den yakın il çiftleri atlanır (TÜİK, iller arası göç).
+- `trade.json:path_note`: TÜİK kimin nereden nereye taşındığını kaydeder, hangi yolu kullandığını değil: çizgi iki şehir arasında bir çizim yardımıdır, bir güzergâh değildir.
+- `trade.json:vintage`: TÜİK iller arası göç 2025
+- `wonders.json:rules[0].kind`: landmark
+- `wonders.json:rules[0].text`: Türkiye'deki 22 UNESCO Dünya Mirası alanının tamamı, listeye giriş sırasıyla numaralı. Birden çok parçadan oluşan alanlar, UNESCO'nun merkez noktasına en yakın parçada gösterilir.
+- `wonders.json:rules[1].kind`: natural
+- `wonders.json:rules[1].text`: Alanı en büyük 15 millî park (DKMP, 2025). Ziyaretçi sayısı yayımlanmadığı için alana göre sıralanır; tablodaki konumu kendi iline düşmeyen parklar haritaya konmaz. Tablodaki konumu hatalı ya da eksik olduğu için gösterilemeyenler: Beyşehir Gölü, Cilo ve Sat Dağları, Sakarya Meydan Muharebesi Tarihi.
+- `wonders.json:rules[2].kind`: university
+- `wonders.json:rules[2].text`: Örgün öğretim öğrenci sayısı (birinci ve ikinci öğretim) en yüksek 20 üniversite (YÖK). Açık ve uzaktan öğretim öğrencileri sıralamaya katılmaz. Üniversiteler gerçek kampüs konumlarında değil, bulundukları illerin merkezlerinde gösterilir.
+- `earthquakes.json:rules.events`: USGS kataloğundaki 4 ve üzeri büyüklükteki depremler (1900'den bugüne); merkez üssü Türkiye karasında ya da Türkiye karasına 50 km'den yakın denizde olanlar, en yakın Türkiye iline yazılır. Merkez üssü başka bir ülkenin karasında olan depremler gösterilmez.
+- `earthquakes.json:rules.recent`: AFAD'ın son on günde yayımladığı 3 ve üzeri büyüklükteki depremler, aynı yakınlık kuralıyla.
+- `earthquakes.json:rules.notable`: 7 ve üzeri büyüklükteki depremler; bilinen adlarıyla.
+- `earthquakes.json:vintage.usgs`: USGS FDSN, 2026-11-24 tarihine kadar
+- `earthquakes.json:vintage.afad`: AFAD, son on gün
+- `resources.json:types[0].name`: Hidroelektrik santrali
+- `resources.json:types[0].category`: energy
+- `resources.json:types[0].unit`: MW
+- `resources.json:types[0].description`: Kurulu gücü en az 300 MW olan barajlı hidroelektrik santralleri. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:types[1].name`: Kömür santrali
+- `resources.json:types[1].category`: energy
+- `resources.json:types[1].unit`: MW
+- `resources.json:types[1].description`: Kurulu gücü en az 300 MW olan kömürlü termik santraller (linyit ve ithal kömür). WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:types[2].name`: Doğal gaz santrali
+- `resources.json:types[2].category`: energy
+- `resources.json:types[2].unit`: MW
+- `resources.json:types[2].description`: Kurulu gücü en az 500 MW olan doğal gaz santralleri. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:types[3].name`: Jeotermal
+- `resources.json:types[3].category`: energy
+- `resources.json:types[3].unit`: MW
+- `resources.json:types[3].description`: Jeotermal santraller. Aynı altıgendeki santraller toplanır; toplamı en az 50 MW olan altıgenler gösterilir. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:types[4].name`: Rüzgâr
+- `resources.json:types[4].category`: energy
+- `resources.json:types[4].unit`: MW
+- `resources.json:types[4].description`: Rüzgâr santralleri. Aynı altıgendeki santraller toplanır; toplamı en az 50 MW olan altıgenler gösterilir. Veritabanı Türkiye'nin rüzgâr kapasitesinin küçük bir bölümünü içerir. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:types[5].name`: Güneş
+- `resources.json:types[5].category`: energy
+- `resources.json:types[5].unit`: MW
+- `resources.json:types[5].description`: Güneş santralleri (çatı sistemleri hariç). Aynı altıgendeki santraller toplanır; toplamı en az 50 MW olan altıgenler gösterilir. Veritabanı Türkiye'nin güneş kapasitesinin küçük bir bölümünü içerir. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:summary.note`: Yalnızca haritadaki santrallerin toplamıdır: her türün bir büyüklük eşiği vardır. WRI Global Power Plant Database 2021; Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `resources.json:summary.national.hydro.unit`: MW
+- `resources.json:summary.national.coal_plant.unit`: MW
+- `resources.json:summary.national.gas_plant.unit`: MW
+- `resources.json:summary.national.geothermal.unit`: MW
+- `resources.json:summary.national.wind.unit`: MW
+- `resources.json:summary.national.solar.unit`: MW
+- `resources.json:summary.states.01.coal_plant.unit`: MW
+- `resources.json:summary.states.06.coal_plant.unit`: MW
+- `resources.json:summary.states.06.gas_plant.unit`: MW
+- `resources.json:summary.states.07.hydro.unit`: MW
+- `resources.json:summary.states.07.gas_plant.unit`: MW
+- `resources.json:summary.states.08.hydro.unit`: MW
+- `resources.json:summary.states.09.geothermal.unit`: MW
+- `resources.json:summary.states.10.gas_plant.unit`: MW
+- `resources.json:summary.states.10.wind.unit`: MW
+- `resources.json:summary.states.16.gas_plant.unit`: MW
+- `resources.json:summary.states.17.coal_plant.unit`: MW
+- `resources.json:summary.states.20.gas_plant.unit`: MW
+- `resources.json:summary.states.20.geothermal.unit`: MW
+- `resources.json:summary.states.23.hydro.unit`: MW
+- `resources.json:summary.states.31.coal_plant.unit`: MW
+- `resources.json:summary.states.31.gas_plant.unit`: MW
+- `resources.json:summary.states.34.gas_plant.unit`: MW
+- `resources.json:summary.states.35.coal_plant.unit`: MW
+- `resources.json:summary.states.35.gas_plant.unit`: MW
+- `resources.json:summary.states.38.solar.unit`: MW
+- `resources.json:summary.states.39.gas_plant.unit`: MW
+- `resources.json:summary.states.41.gas_plant.unit`: MW
+- `resources.json:summary.states.43.coal_plant.unit`: MW
+- `resources.json:summary.states.44.hydro.unit`: MW
+- `resources.json:summary.states.45.coal_plant.unit`: MW
+- `resources.json:summary.states.46.coal_plant.unit`: MW
+- `resources.json:summary.states.48.coal_plant.unit`: MW
+- `resources.json:summary.states.54.gas_plant.unit`: MW
+- `resources.json:summary.states.55.hydro.unit`: MW
+- `resources.json:summary.states.55.gas_plant.unit`: MW
+- `resources.json:summary.states.57.hydro.unit`: MW
+- `resources.json:summary.states.58.coal_plant.unit`: MW
+- `resources.json:summary.states.59.wind.unit`: MW
+- `resources.json:summary.states.63.hydro.unit`: MW
+- `resources.json:summary.states.67.coal_plant.unit`: MW
+- `resources.json:summary.states.71.gas_plant.unit`: MW
+- `resources.json:summary.states.73.hydro.unit`: MW
+- `resources.json:summary.states.80.hydro.unit`: MW
+- `resources.json:summary.states.80.wind.unit`: MW
+
+## Semtler ve rozetler
+
+- `districts.json:rule.text`: Bir semt, kapsadığı NACE bölümlerinin uzmanlaşma katsayısı (ilin bu bölümlerdeki 4/1-a kapsamındaki çalışan payının Türkiye payına oranı) en az 1,25 ve çalışan sayısı en az 500 ya da ildeki 4/1-a kapsamındaki çalışanların %1'i olduğunda görünür; ya da uzmanlık alanlarından birinin katsayısı en az 3,0 olup en az 5.000 çalışanı ya da 4/1-a kapsamındaki çalışanların binde 5'i olduğunda (en az 500 çalışanla). Semtler ulusal ortalamanın üstündeki çalışan sayısına göre sıralanır; il başına en çok 4. Liman için haritada bir liman, Havalimanı için bir havalimanı gerekir. Şehir rozeti: Ankara için Başkent; yoksa kendisinin ya da uzmanlık alanının katsayısı en az 4,0 ve 4/1-a kapsamındaki çalışan payı en az %3 olan en güçlü semt (ya da tarım); o da yoksa YÖK örgün öğretim öğrencileri il nüfusunun en az %15'i ise Üniversite şehri; o da yoksa en güçlü semt. Veriler SGK 4/1-a sigortalı çalışanlarıdır: memurlar (4/1-c), esnaf ve çiftçiler (4/1-b) bu tabloda yoktur; tarım ve kamu yönetimi bu yüzden eksik görünür. Rozetler resmî unvan değildir.
+- `districts.json:rule.county_note`: SGK il altında bölüm verisi yayımlamaz: ilçe düzeyinde semt yoktur.
+- `districts.json:catalog[0].name`: Kampüs
+- `districts.json:catalog[0].sub.72`: Ar-Ge
+- `districts.json:catalog[0].sub.85`: Eğitim
+- `districts.json:catalog[0].sub.62`: Yazılım
+- `districts.json:catalog[0].sub.63`: Bilgi hizmetleri
+- `districts.json:catalog[0].badge.label`: Bilim şehri
+- `districts.json:catalog[0].badge.labels.72`: Bilim şehri
+- `districts.json:catalog[0].badge.labels.85`: Bilim şehri
+- `districts.json:catalog[0].badge.labels.62`: Teknoloji şehri
+- `districts.json:catalog[0].badge.labels.63`: Teknoloji şehri
+- `districts.json:catalog[0].description`: Bilim ve teknoloji: araştırma ve geliştirme, eğitim, yazılım ve bilgi hizmetleri.
+- `districts.json:catalog[0].caveat`: Devlet okullarındaki öğretmenler memur (4/1-c) olduğu için sayılmaz.
+- `districts.json:catalog[1].name`: Çarşı
+- `districts.json:catalog[1].sub.64`: Bankacılık
+- `districts.json:catalog[1].sub.65`: Sigorta
+- `districts.json:catalog[1].sub.68`: Gayrimenkul
+- `districts.json:catalog[1].badge.label`: Finans şehri
+- `districts.json:catalog[1].badge.labels.64`: Finans şehri
+- `districts.json:catalog[1].badge.labels.65`: Finans şehri
+- `districts.json:catalog[1].badge.labels.68`: Finans şehri
+- `districts.json:catalog[1].description`: Finans, sigorta, gayrimenkul ve şirket yönetimi.
+- `districts.json:catalog[2].name`: Sanayi bölgesi
+- `districts.json:catalog[2].sub.29`: Otomotiv
+- `districts.json:catalog[2].sub.24`: Ana metal
+- `districts.json:catalog[2].sub.13+14`: Tekstil ve giyim
+- `districts.json:catalog[2].sub.05`: Kömür madenciliği
+- `districts.json:catalog[2].sub.07+08`: Maden ocakları
+- `districts.json:catalog[2].sub.19`: Rafineri
+- `districts.json:catalog[2].badge.label`: Sanayi şehri
+- `districts.json:catalog[2].badge.labels.29`: Otomotiv şehri
+- `districts.json:catalog[2].badge.labels.24`: Çelik şehri
+- `districts.json:catalog[2].badge.labels.13+14`: Tekstil şehri
+- `districts.json:catalog[2].badge.labels.05`: Kömür şehri
+- `districts.json:catalog[2].badge.labels.07+08`: Maden şehri
+- `districts.json:catalog[2].badge.labels.19`: Rafineri şehri
+- `districts.json:catalog[2].description`: İmalat sanayisi ile madencilik ve taş ocakçılığı.
+- `districts.json:catalog[3].name`: Liman
+- `districts.json:catalog[3].sub.50`: Deniz taşımacılığı
+- `districts.json:catalog[3].sub.52`: Depolama ve taşımacılık hizmetleri
+- `districts.json:catalog[3].badge.label`: Liman şehri
+- `districts.json:catalog[3].badge.labels.50`: Liman şehri
+- `districts.json:catalog[3].badge.labels.52`: Liman şehri
+- `districts.json:catalog[3].description`: Su yolu taşımacılığı, depolama ve taşımacılığı destekleyen hizmetler (liman işletmeleri dâhil).
+- `districts.json:catalog[3].caveat`: Yalnızca haritada limanı olan illerde.
+- `districts.json:catalog[4].name`: Sanat meydanı
+- `districts.json:catalog[4].sub.90`: Sanat ve eğlence
+- `districts.json:catalog[4].sub.91`: Müze, kütüphane ve arşivler
+- `districts.json:catalog[4].sub.59`: Film ve müzik
+- `districts.json:catalog[4].sub.60`: Yayıncılık
+- `districts.json:catalog[4].badge.label`: Sanat şehri
+- `districts.json:catalog[4].badge.labels.90`: Sanat şehri
+- `districts.json:catalog[4].badge.labels.91`: Sanat şehri
+- `districts.json:catalog[4].badge.labels.59`: Medya şehri
+- `districts.json:catalog[4].badge.labels.60`: Medya şehri
+- `districts.json:catalog[4].description`: Kültür ve medya: sahne sanatları, müzeler, film ve müzik yapımı, radyo ve televizyon.
+- `districts.json:catalog[5].name`: Eğlence ve turizm
+- `districts.json:catalog[5].sub.55`: Konaklama
+- `districts.json:catalog[5].sub.79`: Seyahat acenteleri
+- `districts.json:catalog[5].sub.93`: Spor ve eğlence
+- `districts.json:catalog[5].badge.label`: Turizm şehri
+- `districts.json:catalog[5].badge.labels.55`: Turizm şehri
+- `districts.json:catalog[5].badge.labels.79`: Turizm şehri
+- `districts.json:catalog[5].badge.labels.93`: Turizm şehri
+- `districts.json:catalog[5].description`: Konaklama, yiyecek ve içecek hizmetleri, seyahat acenteleri, spor ve eğlence.
+- `districts.json:catalog[6].name`: Havalimanı
+- `districts.json:catalog[6].sub.51`: Havayolu taşımacılığı
+- `districts.json:catalog[6].badge.label`: Havacılık şehri
+- `districts.json:catalog[6].badge.labels.51`: Havacılık şehri
+- `districts.json:catalog[6].description`: Havayolu taşımacılığı.
+- `districts.json:catalog[6].caveat`: Yalnızca haritada havalimanı olan illerde.
+- `districts.json:catalog[7].name`: Yönetim meydanı
+- `districts.json:catalog[7].sub.84`: Kamu yönetimi
+- `districts.json:catalog[7].badge.label`: Kamu şehri
+- `districts.json:catalog[7].badge.labels.84`: Kamu şehri
+- `districts.json:catalog[7].description`: Kamu yönetimi ve zorunlu sosyal güvenlik.
+- `districts.json:catalog[7].caveat`: Memurlar (4/1-c) SGK'nın bölüm tablosunda yoktur; yalnızca 4/1-a ile çalışan kamu personeli sayılır.
+- `districts.json:catalog[8].name`: Su kemeri ve baraj
+- `districts.json:catalog[8].sub.35`: Elektrik ve gaz
+- `districts.json:catalog[8].sub.36`: Su
+- `districts.json:catalog[8].badge.label`: Enerji şehri
+- `districts.json:catalog[8].badge.labels.35`: Enerji şehri
+- `districts.json:catalog[8].badge.labels.36`: Enerji şehri
+- `districts.json:catalog[8].description`: Elektrik, gaz ve su: üretim, iletim ve dağıtım.
+- `districts.json:cities.34.top[6].division`: EK9
+- `districts.json:cities.34.districts[0].via`: broad
+- `districts.json:cities.34.districts[1].via`: broad
+- `districts.json:cities.34.districts[2].via`: broad
+- `districts.json:cities.34.districts[3].via`: broad
+- `districts.json:cities.34.badge.label`: Finans şehri
+- `districts.json:cities.34.badge.district`: commercial_hub
+- `districts.json:cities.34.badge.text`: Çarşı: ulusal istihdam payının 1,9 katı
+- `districts.json:cities.34.badge.basis`: sgk
+- `districts.json:cities.06.districts[0].via`: broad
+- `districts.json:cities.06.districts[1].via`: broad
+- `districts.json:cities.06.badge.label`: Başkent
+- `districts.json:cities.06.badge.text`: Türkiye'nin başkenti
+- `districts.json:cities.06.badge.basis`: capital
+- `districts.json:cities.16.districts[0].via`: broad
+- `districts.json:cities.16.badge.label`: Otomotiv şehri
+- `districts.json:cities.16.badge.district`: industrial_zone
+- `districts.json:cities.16.badge.text`: Otomotiv: ulusal istihdam payının 6,7 katı
+- `districts.json:cities.16.badge.basis`: sgk
+- `districts.json:cities.07.districts[0].via`: broad
+- `districts.json:cities.07.districts[1].via`: broad
+- `districts.json:cities.07.badge.label`: Turizm şehri
+- `districts.json:cities.07.badge.district`: entertainment_complex
+- `districts.json:cities.07.badge.text`: Konaklama: ulusal istihdam payının 7,2 katı
+- `districts.json:cities.07.badge.basis`: sgk
+- `districts.json:cities.42.districts[0].via`: broad
+- `districts.json:cities.42.districts[1].via`: broad
+- `districts.json:cities.42.badge.label`: Sanayi şehri
+- `districts.json:cities.42.badge.district`: industrial_zone
+- `districts.json:cities.42.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.42.badge.basis`: sgk
+- `districts.json:cities.01.districts[0].via`: broad
+- `districts.json:cities.01.badge.label`: Enerji şehri
+- `districts.json:cities.01.badge.district`: aqueduct
+- `districts.json:cities.01.badge.text`: Su kemeri ve baraj: ulusal istihdam payının 1,4 katı
+- `districts.json:cities.01.badge.basis`: sgk
+- `districts.json:cities.63.districts[0].via`: broad
+- `districts.json:cities.63.districts[1].via`: broad
+- `districts.json:cities.63.districts[2].via`: broad
+- `districts.json:cities.63.badge.label`: Bilim şehri
+- `districts.json:cities.63.badge.district`: campus
+- `districts.json:cities.63.badge.text`: Kampüs: ulusal istihdam payının 1,9 katı
+- `districts.json:cities.63.badge.basis`: sgk
+- `districts.json:cities.27.districts[0].via`: broad
+- `districts.json:cities.27.districts[1].via`: broad
+- `districts.json:cities.27.badge.label`: Tekstil şehri
+- `districts.json:cities.27.badge.district`: industrial_zone
+- `districts.json:cities.27.badge.text`: Tekstil ve giyim: ulusal istihdam payının 3,4 katı
+- `districts.json:cities.27.badge.basis`: sgk
+- `districts.json:cities.41.districts[0].via`: broad
+- `districts.json:cities.41.districts[1].via`: broad
+- `districts.json:cities.41.districts[2].via`: specialty
+- `districts.json:cities.41.badge.label`: Otomotiv şehri
+- `districts.json:cities.41.badge.district`: industrial_zone
+- `districts.json:cities.41.badge.text`: Otomotiv: ulusal istihdam payının 5,5 katı
+- `districts.json:cities.41.badge.basis`: sgk
+- `districts.json:cities.33.districts[0].via`: broad
+- `districts.json:cities.33.badge.label`: Liman şehri
+- `districts.json:cities.33.badge.district`: harbor
+- `districts.json:cities.33.badge.text`: Liman: ulusal istihdam payının 1,8 katı
+- `districts.json:cities.33.badge.basis`: sgk
+- `districts.json:cities.21.districts[0].via`: broad
+- `districts.json:cities.21.districts[1].via`: broad
+- `districts.json:cities.21.districts[2].via`: broad
+- `districts.json:cities.21.badge.label`: Bilim şehri
+- `districts.json:cities.21.badge.district`: campus
+- `districts.json:cities.21.badge.text`: Kampüs: ulusal istihdam payının 1,2 katı
+- `districts.json:cities.21.badge.basis`: sgk
+- `districts.json:cities.31.districts[0].via`: specialty
+- `districts.json:cities.31.districts[1].via`: broad
+- `districts.json:cities.31.badge.label`: Çelik şehri
+- `districts.json:cities.31.badge.district`: industrial_zone
+- `districts.json:cities.31.badge.text`: Ana metal: ulusal istihdam payının 5,0 katı
+- `districts.json:cities.31.badge.basis`: sgk
+- `districts.json:cities.45.districts[0].via`: broad
+- `districts.json:cities.45.districts[1].via`: broad
+- `districts.json:cities.45.badge.label`: Kömür şehri
+- `districts.json:cities.45.badge.district`: industrial_zone
+- `districts.json:cities.45.badge.text`: Kömür madenciliği: ulusal istihdam payının 15,0 katı
+- `districts.json:cities.45.badge.basis`: sgk
+- `districts.json:cities.38.districts[0].via`: broad
+- `districts.json:cities.38.districts[1].via`: broad
+- `districts.json:cities.38.badge.label`: Sanayi şehri
+- `districts.json:cities.38.badge.district`: industrial_zone
+- `districts.json:cities.38.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,5 katı
+- `districts.json:cities.38.badge.basis`: sgk
+- `districts.json:cities.55.districts[0].via`: broad
+- `districts.json:cities.55.badge.label`: Enerji şehri
+- `districts.json:cities.55.badge.district`: aqueduct
+- `districts.json:cities.55.badge.text`: Su kemeri ve baraj: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.55.badge.basis`: sgk
+- `districts.json:cities.10.districts[0].via`: specialty
+- `districts.json:cities.10.badge.label`: Maden şehri
+- `districts.json:cities.10.badge.district`: industrial_zone
+- `districts.json:cities.10.badge.text`: Maden ocakları: ulusal istihdam payının 5,3 katı
+- `districts.json:cities.10.badge.basis`: sgk
+- `districts.json:cities.59.districts[0].via`: broad
+- `districts.json:cities.59.badge.label`: Sanayi şehri
+- `districts.json:cities.59.badge.district`: industrial_zone
+- `districts.json:cities.59.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,9 katı
+- `districts.json:cities.59.badge.basis`: sgk
+- `districts.json:cities.09.districts[0].via`: broad
+- `districts.json:cities.09.districts[1].via`: broad
+- `districts.json:cities.09.badge.label`: Turizm şehri
+- `districts.json:cities.09.badge.district`: entertainment_complex
+- `districts.json:cities.09.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,4 katı
+- `districts.json:cities.09.badge.basis`: sgk
+- `districts.json:cities.46.districts[0].via`: broad
+- `districts.json:cities.46.districts[1].via`: broad
+- `districts.json:cities.46.districts[2].via`: specialty
+- `districts.json:cities.46.badge.label`: Enerji şehri
+- `districts.json:cities.46.badge.district`: aqueduct
+- `districts.json:cities.46.badge.text`: Elektrik ve gaz: ulusal istihdam payının 4,4 katı
+- `districts.json:cities.46.badge.basis`: sgk
+- `districts.json:cities.54.districts[0].via`: broad
+- `districts.json:cities.54.badge.label`: Otomotiv şehri
+- `districts.json:cities.54.badge.district`: industrial_zone
+- `districts.json:cities.54.badge.text`: Otomotiv: ulusal istihdam payının 5,8 katı
+- `districts.json:cities.54.badge.basis`: sgk
+- `districts.json:cities.65.districts[0].via`: broad
+- `districts.json:cities.65.districts[1].via`: broad
+- `districts.json:cities.65.districts[2].via`: broad
+- `districts.json:cities.65.badge.label`: Bilim şehri
+- `districts.json:cities.65.badge.district`: campus
+- `districts.json:cities.65.badge.text`: Kampüs: ulusal istihdam payının 1,9 katı
+- `districts.json:cities.65.badge.basis`: sgk
+- `districts.json:cities.48.districts[0].via`: broad
+- `districts.json:cities.48.districts[1].via`: broad
+- `districts.json:cities.48.districts[2].via`: broad
+- `districts.json:cities.48.districts[3].via`: broad
+- `districts.json:cities.48.badge.label`: Turizm şehri
+- `districts.json:cities.48.badge.district`: entertainment_complex
+- `districts.json:cities.48.badge.text`: Konaklama: ulusal istihdam payının 4,6 katı
+- `districts.json:cities.48.badge.basis`: sgk
+- `districts.json:cities.20.districts[0].via`: broad
+- `districts.json:cities.20.badge.label`: Tekstil şehri
+- `districts.json:cities.20.badge.district`: industrial_zone
+- `districts.json:cities.20.badge.text`: Tekstil ve giyim: ulusal istihdam payının 3,7 katı
+- `districts.json:cities.20.badge.basis`: sgk
+- `districts.json:cities.26.districts[0].via`: broad
+- `districts.json:cities.26.badge.label`: Sanayi şehri
+- `districts.json:cities.26.badge.district`: industrial_zone
+- `districts.json:cities.26.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,4 katı
+- `districts.json:cities.26.badge.basis`: sgk
+- `districts.json:cities.47.districts[0].via`: broad
+- `districts.json:cities.47.districts[1].via`: broad
+- `districts.json:cities.47.districts[2].via`: broad
+- `districts.json:cities.47.districts[3].via`: broad
+- `districts.json:cities.47.badge.label`: Tekstil şehri
+- `districts.json:cities.47.badge.district`: industrial_zone
+- `districts.json:cities.47.badge.text`: Tekstil ve giyim: ulusal istihdam payının 4,6 katı
+- `districts.json:cities.47.badge.basis`: sgk
+- `districts.json:cities.61.districts[0].via`: broad
+- `districts.json:cities.61.districts[1].via`: broad
+- `districts.json:cities.61.districts[2].via`: broad
+- `districts.json:cities.61.badge.label`: Turizm şehri
+- `districts.json:cities.61.badge.district`: entertainment_complex
+- `districts.json:cities.61.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,5 katı
+- `districts.json:cities.61.badge.basis`: sgk
+- `districts.json:cities.52.districts[0].via`: broad
+- `districts.json:cities.52.badge.label`: Enerji şehri
+- `districts.json:cities.52.badge.district`: aqueduct
+- `districts.json:cities.52.badge.text`: Su kemeri ve baraj: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.52.badge.basis`: sgk
+- `districts.json:cities.44.districts[0].via`: broad
+- `districts.json:cities.44.badge.label`: Kamu şehri
+- `districts.json:cities.44.badge.district`: government_plaza
+- `districts.json:cities.44.badge.text`: Yönetim meydanı: ulusal istihdam payının 2,5 katı
+- `districts.json:cities.44.badge.basis`: sgk
+- `districts.json:cities.03.districts[0].via`: broad
+- `districts.json:cities.03.badge.label`: Tarım şehri
+- `districts.json:cities.03.badge.basis`: sgk
+- `districts.json:cities.03.badge.text`: Tarım (01–03): ulusal istihdam payının 4,4 katı. Çiftçilerin çoğu 4/1-b ile sigortalı olduğu için bu tabloda yoktur; sayılan tarım işçileridir.
+- `districts.json:cities.25.districts[0].via`: broad
+- `districts.json:cities.25.districts[1].via`: broad
+- `districts.json:cities.25.districts[2].via`: broad
+- `districts.json:cities.25.badge.label`: Kamu şehri
+- `districts.json:cities.25.badge.district`: government_plaza
+- `districts.json:cities.25.badge.text`: Yönetim meydanı: ulusal istihdam payının 2,6 katı
+- `districts.json:cities.25.badge.basis`: sgk
+- `districts.json:cities.72.districts[0].via`: broad
+- `districts.json:cities.72.districts[1].via`: broad
+- `districts.json:cities.72.districts[2].via`: broad
+- `districts.json:cities.72.badge.label`: Tekstil şehri
+- `districts.json:cities.72.badge.district`: industrial_zone
+- `districts.json:cities.72.badge.text`: Tekstil ve giyim: ulusal istihdam payının 6,2 katı
+- `districts.json:cities.72.badge.basis`: sgk
+- `districts.json:cities.58.districts[0].via`: specialty
+- `districts.json:cities.58.districts[1].via`: broad
+- `districts.json:cities.58.districts[2].via`: broad
+- `districts.json:cities.58.badge.label`: Maden şehri
+- `districts.json:cities.58.badge.district`: industrial_zone
+- `districts.json:cities.58.badge.text`: Maden ocakları: ulusal istihdam payının 5,6 katı
+- `districts.json:cities.58.badge.basis`: sgk
+- `districts.json:cities.02.districts[0].via`: specialty
+- `districts.json:cities.02.districts[1].via`: broad
+- `districts.json:cities.02.badge.label`: Tekstil şehri
+- `districts.json:cities.02.badge.district`: industrial_zone
+- `districts.json:cities.02.badge.text`: Tekstil ve giyim: ulusal istihdam payının 3,2 katı
+- `districts.json:cities.02.badge.basis`: sgk
+- `districts.json:cities.60.districts[0].via`: specialty
+- `districts.json:cities.60.districts[1].via`: broad
+- `districts.json:cities.60.badge.label`: Tekstil şehri
+- `districts.json:cities.60.badge.district`: industrial_zone
+- `districts.json:cities.60.badge.text`: Tekstil ve giyim: ulusal istihdam payının 3,1 katı
+- `districts.json:cities.60.badge.basis`: sgk
+- `districts.json:cities.23.districts[0].via`: broad
+- `districts.json:cities.23.districts[1].via`: specialty
+- `districts.json:cities.23.districts[2].via`: broad
+- `districts.json:cities.23.badge.label`: Kamu şehri
+- `districts.json:cities.23.badge.district`: government_plaza
+- `districts.json:cities.23.badge.text`: Yönetim meydanı: ulusal istihdam payının 2,1 katı
+- `districts.json:cities.23.badge.basis`: sgk
+- `districts.json:cities.67.districts[0].via`: broad
+- `districts.json:cities.67.districts[1].via`: broad
+- `districts.json:cities.67.districts[2].via`: broad
+- `districts.json:cities.67.badge.label`: Kömür şehri
+- `districts.json:cities.67.badge.district`: industrial_zone
+- `districts.json:cities.67.badge.text`: Kömür madenciliği: ulusal istihdam payının 44,1 katı
+- `districts.json:cities.67.badge.basis`: sgk
+- `districts.json:cities.17.districts[0].via`: broad
+- `districts.json:cities.17.districts[1].via`: broad
+- `districts.json:cities.17.districts[2].via`: specialty
+- `districts.json:cities.17.badge.label`: Enerji şehri
+- `districts.json:cities.17.badge.district`: aqueduct
+- `districts.json:cities.17.badge.text`: Elektrik ve gaz: ulusal istihdam payının 5,0 katı
+- `districts.json:cities.17.badge.basis`: sgk
+- `districts.json:cities.73.districts[0].via`: broad
+- `districts.json:cities.73.districts[1].via`: broad
+- `districts.json:cities.73.districts[2].via`: broad
+- `districts.json:cities.73.districts[3].via`: specialty
+- `districts.json:cities.73.badge.label`: Kamu şehri
+- `districts.json:cities.73.badge.district`: government_plaza
+- `districts.json:cities.73.badge.text`: Kamu yönetimi: ulusal istihdam payının 7,7 katı
+- `districts.json:cities.73.badge.basis`: sgk
+- `districts.json:cities.43.districts[0].via`: broad
+- `districts.json:cities.43.districts[1].via`: broad
+- `districts.json:cities.43.badge.label`: Otomotiv şehri
+- `districts.json:cities.43.badge.district`: industrial_zone
+- `districts.json:cities.43.badge.text`: Otomotiv: ulusal istihdam payının 5,1 katı
+- `districts.json:cities.43.badge.basis`: sgk
+- `districts.json:cities.80.districts[0].via`: specialty
+- `districts.json:cities.80.districts[1].via`: broad
+- `districts.json:cities.80.badge.label`: Çelik şehri
+- `districts.json:cities.80.badge.district`: industrial_zone
+- `districts.json:cities.80.badge.text`: Ana metal: ulusal istihdam payının 9,1 katı
+- `districts.json:cities.80.badge.basis`: sgk
+- `districts.json:cities.19.districts[0].via`: broad
+- `districts.json:cities.19.districts[1].via`: broad
+- `districts.json:cities.19.badge.label`: Kamu şehri
+- `districts.json:cities.19.badge.district`: government_plaza
+- `districts.json:cities.19.badge.text`: Yönetim meydanı: ulusal istihdam payının 2,3 katı
+- `districts.json:cities.19.badge.basis`: sgk
+- `districts.json:cities.04.districts[0].via`: broad
+- `districts.json:cities.04.districts[1].via`: broad
+- `districts.json:cities.04.districts[2].via`: broad
+- `districts.json:cities.04.badge.label`: Bilim şehri
+- `districts.json:cities.04.badge.district`: campus
+- `districts.json:cities.04.badge.text`: Eğitim: ulusal istihdam payının 4,0 katı
+- `districts.json:cities.04.badge.basis`: sgk
+- `districts.json:cities.28.districts[0].via`: broad
+- `districts.json:cities.28.districts[1].via`: broad
+- `districts.json:cities.28.badge.label`: Kamu şehri
+- `districts.json:cities.28.badge.district`: government_plaza
+- `districts.json:cities.28.badge.text`: Yönetim meydanı: ulusal istihdam payının 1,4 katı
+- `districts.json:cities.28.badge.basis`: sgk
+- `districts.json:cities.32.districts[0].via`: broad
+- `districts.json:cities.32.districts[1].via`: specialty
+- `districts.json:cities.32.districts[2].via`: broad
+- `districts.json:cities.32.districts[3].via`: broad
+- `districts.json:cities.32.badge.label`: Turizm şehri
+- `districts.json:cities.32.badge.district`: entertainment_complex
+- `districts.json:cities.32.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.32.badge.basis`: sgk
+- `districts.json:cities.22.districts[0].via`: broad
+- `districts.json:cities.22.districts[1].via`: specialty
+- `districts.json:cities.22.badge.label`: Turizm şehri
+- `districts.json:cities.22.badge.district`: entertainment_complex
+- `districts.json:cities.22.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.22.badge.basis`: sgk
+- `districts.json:cities.81.districts[0].via`: broad
+- `districts.json:cities.81.badge.label`: Sanayi şehri
+- `districts.json:cities.81.badge.district`: industrial_zone
+- `districts.json:cities.81.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,6 katı
+- `districts.json:cities.81.badge.basis`: sgk
+- `districts.json:cities.66.districts[0].via`: broad
+- `districts.json:cities.66.districts[1].via`: broad
+- `districts.json:cities.66.badge.label`: Kamu şehri
+- `districts.json:cities.66.badge.district`: government_plaza
+- `districts.json:cities.66.badge.text`: Yönetim meydanı: ulusal istihdam payının 1,5 katı
+- `districts.json:cities.66.badge.basis`: sgk
+- `districts.json:cities.49.districts[0].via`: broad
+- `districts.json:cities.49.districts[1].via`: broad
+- `districts.json:cities.49.districts[2].via`: broad
+- `districts.json:cities.49.badge.label`: Kamu şehri
+- `districts.json:cities.49.badge.district`: government_plaza
+- `districts.json:cities.49.badge.text`: Kamu yönetimi: ulusal istihdam payının 4,9 katı
+- `districts.json:cities.49.badge.basis`: sgk
+- `districts.json:cities.37.districts[0].via`: specialty
+- `districts.json:cities.37.districts[1].via`: broad
+- `districts.json:cities.37.badge.label`: Maden şehri
+- `districts.json:cities.37.badge.district`: industrial_zone
+- `districts.json:cities.37.badge.text`: Maden ocakları: ulusal istihdam payının 4,1 katı
+- `districts.json:cities.37.badge.basis`: sgk
+- `districts.json:cities.39.districts[0].via`: broad
+- `districts.json:cities.39.badge.label`: Çelik şehri
+- `districts.json:cities.39.badge.district`: industrial_zone
+- `districts.json:cities.39.badge.text`: Ana metal: ulusal istihdam payının 3,3 katı
+- `districts.json:cities.39.badge.basis`: sgk
+- `districts.json:cities.51.districts[0].via`: specialty
+- `districts.json:cities.51.badge.label`: Maden şehri
+- `districts.json:cities.51.badge.district`: industrial_zone
+- `districts.json:cities.51.badge.text`: Maden ocakları: ulusal istihdam payının 6,2 katı
+- `districts.json:cities.51.badge.basis`: sgk
+- `districts.json:cities.64.districts[0].via`: broad
+- `districts.json:cities.64.districts[1].via`: broad
+- `districts.json:cities.64.badge.label`: Tekstil şehri
+- `districts.json:cities.64.badge.district`: industrial_zone
+- `districts.json:cities.64.badge.text`: Tekstil ve giyim: ulusal istihdam payının 3,9 katı
+- `districts.json:cities.64.badge.basis`: sgk
+- `districts.json:cities.13.districts[0].via`: specialty
+- `districts.json:cities.13.districts[1].via`: broad
+- `districts.json:cities.13.districts[2].via`: broad
+- `districts.json:cities.13.districts[3].via`: broad
+- `districts.json:cities.13.badge.label`: Tekstil şehri
+- `districts.json:cities.13.badge.district`: industrial_zone
+- `districts.json:cities.13.badge.text`: Tekstil ve giyim: ulusal istihdam payının 4,2 katı
+- `districts.json:cities.13.badge.basis`: sgk
+- `districts.json:cities.53.districts[0].via`: broad
+- `districts.json:cities.53.badge.label`: Turizm şehri
+- `districts.json:cities.53.badge.district`: entertainment_complex
+- `districts.json:cities.53.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.53.badge.basis`: sgk
+- `districts.json:cities.05.districts[0].via`: specialty
+- `districts.json:cities.05.districts[1].via`: broad
+- `districts.json:cities.05.districts[2].via`: broad
+- `districts.json:cities.05.badge.label`: Kömür şehri
+- `districts.json:cities.05.badge.district`: industrial_zone
+- `districts.json:cities.05.badge.text`: Kömür madenciliği: ulusal istihdam payının 7,4 katı
+- `districts.json:cities.05.badge.basis`: sgk
+- `districts.json:cities.56.districts[0].via`: broad
+- `districts.json:cities.56.districts[1].via`: broad
+- `districts.json:cities.56.districts[2].via`: specialty
+- `districts.json:cities.56.districts[3].via`: broad
+- `districts.json:cities.56.badge.label`: Kamu şehri
+- `districts.json:cities.56.badge.district`: government_plaza
+- `districts.json:cities.56.badge.text`: Kamu yönetimi: ulusal istihdam payının 8,3 katı
+- `districts.json:cities.56.badge.basis`: sgk
+- `districts.json:cities.14.districts[0].via`: broad
+- `districts.json:cities.14.districts[1].via`: broad
+- `districts.json:cities.14.badge.label`: Tarım şehri
+- `districts.json:cities.14.badge.basis`: sgk
+- `districts.json:cities.14.badge.text`: Tarım (01–03): ulusal istihdam payının 4,5 katı. Çiftçilerin çoğu 4/1-b ile sigortalı olduğu için bu tabloda yoktur; sayılan tarım işçileridir.
+- `districts.json:cities.50.districts[0].via`: broad
+- `districts.json:cities.50.districts[1].via`: broad
+- `districts.json:cities.50.badge.label`: Turizm şehri
+- `districts.json:cities.50.badge.district`: entertainment_complex
+- `districts.json:cities.50.badge.text`: Konaklama: ulusal istihdam payının 6,9 katı
+- `districts.json:cities.50.badge.basis`: sgk
+- `districts.json:cities.77.districts[0].via`: broad
+- `districts.json:cities.77.badge.label`: Sanayi şehri
+- `districts.json:cities.77.badge.district`: industrial_zone
+- `districts.json:cities.77.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,8 katı
+- `districts.json:cities.77.badge.basis`: sgk
+- `districts.json:cities.71.districts[0].via`: broad
+- `districts.json:cities.71.districts[1].via`: specialty
+- `districts.json:cities.71.districts[2].via`: broad
+- `districts.json:cities.71.badge.label`: Kamu şehri
+- `districts.json:cities.71.badge.district`: government_plaza
+- `districts.json:cities.71.badge.text`: Yönetim meydanı: ulusal istihdam payının 2,4 katı
+- `districts.json:cities.71.badge.basis`: sgk
+- `districts.json:cities.12.districts[0].via`: broad
+- `districts.json:cities.12.districts[1].via`: broad
+- `districts.json:cities.12.districts[2].via`: specialty
+- `districts.json:cities.12.districts[3].via`: broad
+- `districts.json:cities.12.badge.label`: Kamu şehri
+- `districts.json:cities.12.badge.district`: government_plaza
+- `districts.json:cities.12.badge.text`: Kamu yönetimi: ulusal istihdam payının 5,8 katı
+- `districts.json:cities.12.badge.basis`: sgk
+- `districts.json:cities.30.districts[0].via`: broad
+- `districts.json:cities.30.districts[1].via`: broad
+- `districts.json:cities.30.districts[2].via`: specialty
+- `districts.json:cities.30.districts[3].via`: broad
+- `districts.json:cities.30.badge.label`: Kamu şehri
+- `districts.json:cities.30.badge.district`: government_plaza
+- `districts.json:cities.30.badge.text`: Kamu yönetimi: ulusal istihdam payının 14,4 katı
+- `districts.json:cities.30.badge.basis`: sgk
+- `districts.json:cities.15.districts[0].via`: specialty
+- `districts.json:cities.15.districts[1].via`: broad
+- `districts.json:cities.15.districts[2].via`: broad
+- `districts.json:cities.15.badge.label`: Maden şehri
+- `districts.json:cities.15.badge.district`: industrial_zone
+- `districts.json:cities.15.badge.text`: Maden ocakları: ulusal istihdam payının 8,8 katı
+- `districts.json:cities.15.badge.basis`: sgk
+- `districts.json:cities.36.districts[0].via`: broad
+- `districts.json:cities.36.districts[1].via`: broad
+- `districts.json:cities.36.districts[2].via`: broad
+- `districts.json:cities.36.badge.label`: Teknoloji şehri
+- `districts.json:cities.36.badge.district`: campus
+- `districts.json:cities.36.badge.text`: Bilgi hizmetleri: ulusal istihdam payının 34,0 katı
+- `districts.json:cities.36.badge.basis`: sgk
+- `districts.json:cities.70.districts[0].via`: broad
+- `districts.json:cities.70.districts[1].via`: broad
+- `districts.json:cities.70.badge.label`: Maden şehri
+- `districts.json:cities.70.badge.district`: industrial_zone
+- `districts.json:cities.70.badge.text`: Maden ocakları: ulusal istihdam payının 3,4 katı
+- `districts.json:cities.70.badge.basis`: sgk
+- `districts.json:cities.78.districts[0].via`: broad
+- `districts.json:cities.78.badge.label`: Çelik şehri
+- `districts.json:cities.78.badge.district`: industrial_zone
+- `districts.json:cities.78.badge.text`: Ana metal: ulusal istihdam payının 18,5 katı
+- `districts.json:cities.78.badge.basis`: sgk
+- `districts.json:cities.40.districts[0].via`: broad
+- `districts.json:cities.40.districts[1].via`: broad
+- `districts.json:cities.40.badge.label`: Kamu şehri
+- `districts.json:cities.40.badge.district`: government_plaza
+- `districts.json:cities.40.badge.text`: Kamu yönetimi: ulusal istihdam payının 3,8 katı
+- `districts.json:cities.40.badge.basis`: sgk
+- `districts.json:cities.24.districts[0].via`: broad
+- `districts.json:cities.24.districts[1].via`: specialty
+- `districts.json:cities.24.districts[2].via`: broad
+- `districts.json:cities.24.badge.label`: Kamu şehri
+- `districts.json:cities.24.badge.district`: government_plaza
+- `districts.json:cities.24.badge.text`: Kamu yönetimi: ulusal istihdam payının 3,6 katı
+- `districts.json:cities.24.badge.basis`: sgk
+- `districts.json:cities.11.districts[0].via`: broad
+- `districts.json:cities.11.badge.label`: Çelik şehri
+- `districts.json:cities.11.badge.district`: industrial_zone
+- `districts.json:cities.11.badge.text`: Ana metal: ulusal istihdam payının 5,1 katı
+- `districts.json:cities.11.badge.basis`: sgk
+- `districts.json:cities.57.districts[0].via`: broad
+- `districts.json:cities.57.districts[1].via`: broad
+- `districts.json:cities.57.badge.label`: Tarım şehri
+- `districts.json:cities.57.badge.basis`: sgk
+- `districts.json:cities.57.badge.text`: Tarım (01–03): ulusal istihdam payının 4,4 katı. Çiftçilerin çoğu 4/1-b ile sigortalı olduğu için bu tabloda yoktur; sayılan tarım işçileridir.
+- `districts.json:cities.74.districts[0].via`: broad
+- `districts.json:cities.74.districts[1].via`: broad
+- `districts.json:cities.74.badge.label`: Kömür şehri
+- `districts.json:cities.74.badge.district`: industrial_zone
+- `districts.json:cities.74.badge.text`: Kömür madenciliği: ulusal istihdam payının 16,3 katı
+- `districts.json:cities.74.badge.basis`: sgk
+- `districts.json:cities.76.districts[0].via`: broad
+- `districts.json:cities.76.districts[1].via`: broad
+- `districts.json:cities.76.districts[2].via`: broad
+- `districts.json:cities.76.badge.label`: Bilim şehri
+- `districts.json:cities.76.badge.district`: campus
+- `districts.json:cities.76.badge.text`: Kampüs: ulusal istihdam payının 2,6 katı
+- `districts.json:cities.76.badge.basis`: sgk
+- `districts.json:cities.18.districts[0].via`: broad
+- `districts.json:cities.18.districts[1].via`: broad
+- `districts.json:cities.18.badge.label`: Sanayi şehri
+- `districts.json:cities.18.badge.district`: industrial_zone
+- `districts.json:cities.18.badge.text`: Sanayi bölgesi: ulusal istihdam payının 1,7 katı
+- `districts.json:cities.18.badge.basis`: sgk
+- `districts.json:cities.08.districts[0].via`: specialty
+- `districts.json:cities.08.districts[1].via`: broad
+- `districts.json:cities.08.districts[2].via`: broad
+- `districts.json:cities.08.badge.label`: Maden şehri
+- `districts.json:cities.08.badge.district`: industrial_zone
+- `districts.json:cities.08.badge.text`: Maden ocakları: ulusal istihdam payının 8,9 katı
+- `districts.json:cities.08.badge.basis`: sgk
+- `districts.json:cities.79.districts[0].via`: broad
+- `districts.json:cities.79.badge.label`: Bilim şehri
+- `districts.json:cities.79.badge.district`: campus
+- `districts.json:cities.79.badge.text`: Kampüs: ulusal istihdam payının 1,5 katı
+- `districts.json:cities.79.badge.basis`: sgk
+- `districts.json:cities.29.districts[0].via`: specialty
+- `districts.json:cities.29.districts[1].via`: broad
+- `districts.json:cities.29.districts[2].via`: broad
+- `districts.json:cities.29.districts[3].via`: broad
+- `districts.json:cities.29.badge.label`: Maden şehri
+- `districts.json:cities.29.badge.district`: industrial_zone
+- `districts.json:cities.29.badge.text`: Maden ocakları: ulusal istihdam payının 10,3 katı
+- `districts.json:cities.29.badge.basis`: sgk
+- `districts.json:cities.75.districts[0].via`: broad
+- `districts.json:cities.75.districts[1].via`: broad
+- `districts.json:cities.75.districts[2].via`: broad
+- `districts.json:cities.75.badge.label`: Kamu şehri
+- `districts.json:cities.75.badge.district`: government_plaza
+- `districts.json:cities.75.badge.text`: Kamu yönetimi: ulusal istihdam payının 3,7 katı
+- `districts.json:cities.75.badge.basis`: sgk
+- `districts.json:cities.62.districts[0].via`: broad
+- `districts.json:cities.62.districts[1].via`: broad
+- `districts.json:cities.62.districts[2].via`: broad
+- `districts.json:cities.62.badge.label`: Turizm şehri
+- `districts.json:cities.62.badge.district`: entertainment_complex
+- `districts.json:cities.62.badge.text`: Eğlence ve turizm: ulusal istihdam payının 1,3 katı
+- `districts.json:cities.62.badge.basis`: sgk
+- `districts.json:cities.69.districts[0].via`: broad
+- `districts.json:cities.69.districts[1].via`: broad
+- `districts.json:cities.69.districts[2].via`: broad
+- `districts.json:cities.69.districts[3].via`: broad
+- `districts.json:cities.69.badge.label`: Üniversite şehri
+- `districts.json:cities.69.badge.district`: campus
+- `districts.json:cities.69.badge.basis`: yok
+- `districts.json:cities.69.badge.text`: Bayburt Üniversitesi: örgün öğretim öğrencisi sayısı il nüfusunun %17'si kadar (YÖK).
+- `citizens.json:rows.workforce`: Sigortalı çalışanlar, iş yerinin faaliyetine göre (SGK 4/1-a; meslek değil)
+- `citizens.json:rows.age`: Nüfus, yaş grubuna göre (TÜİK ADNKS)
+- `citizens.json:rows.education`: 15 yaş ve üzeri nüfus, bitirilen okula göre (TÜİK)
+- `citizens.json:rows.nativity`: Türk vatandaşları, nüfusa kayıtlı oldukları ile göre (TÜİK ADNKS)
+- `citizens.json:groups.workforce[0].label`: Çiftçi ve ormancı
+- `citizens.json:groups.workforce[0].lines`: SGK: tarım, ormancılık, balıkçılık
+- `citizens.json:groups.workforce[1].label`: Sanayi işçisi
+- `citizens.json:groups.workforce[1].lines`: SGK: madencilik, imalat, enerji, su ve atık
+- `citizens.json:groups.workforce[2].label`: İnşaatçı
+- `citizens.json:groups.workforce[2].lines`: SGK: inşaat
+- `citizens.json:groups.workforce[3].label`: Ticaret ve hizmet
+- `citizens.json:groups.workforce[3].lines`: SGK: ticaret, ulaştırma, konaklama, kültür-sanat, diğer, ev hizmetleri
+- `citizens.json:groups.workforce[4].label`: Büro ve kamu
+- `citizens.json:groups.workforce[4].lines`: SGK: finans, gayrimenkul, idari hizmetler, kamu yönetimi
+- `citizens.json:groups.workforce[5].label`: Bilişim ve meslek
+- `citizens.json:groups.workforce[5].lines`: SGK: bilgi ve iletişim, mesleki, bilimsel ve teknik
+- `citizens.json:groups.workforce[6].label`: Eğitimci
+- `citizens.json:groups.workforce[6].lines`: SGK: eğitim (devlet okullarındaki memurlar hariç)
+- `citizens.json:groups.workforce[7].label`: Sağlıkçı
+- `citizens.json:groups.workforce[7].lines`: SGK: insan sağlığı ve sosyal hizmetler
+- `citizens.json:groups.age[0].label`: Çocuk (0-14)
+- `citizens.json:groups.age[0].lines`: TÜİK ADNKS: 0-14 yaş
+- `citizens.json:groups.age[1].label`: Genç (15-29)
+- `citizens.json:groups.age[1].lines`: TÜİK ADNKS: 15-29 yaş
+- `citizens.json:groups.age[2].label`: Orta yaş (30-64)
+- `citizens.json:groups.age[2].lines`: TÜİK ADNKS: 30-64 yaş
+- `citizens.json:groups.age[3].label`: Yaşlı (65+)
+- `citizens.json:groups.age[3].lines`: TÜİK ADNKS: 65 yaş ve üzeri
+- `citizens.json:groups.education[0].label`: Okul bitirmemiş
+- `citizens.json:groups.education[0].lines`: TÜİK: okuma yazma bilmeyen ya da bilip okul bitirmeyen
+- `citizens.json:groups.education[1].label`: İlk ve ortaokul
+- `citizens.json:groups.education[1].lines`: TÜİK: ilkokul, ilköğretim, ortaokul
+- `citizens.json:groups.education[2].label`: Lise
+- `citizens.json:groups.education[2].lines`: TÜİK: lise veya dengi meslek okulu
+- `citizens.json:groups.education[3].label`: Üniversite
+- `citizens.json:groups.education[3].lines`: TÜİK: yüksekokul veya fakülte
+- `citizens.json:groups.education[4].label`: Lisansüstü
+- `citizens.json:groups.education[4].lines`: TÜİK: yüksek lisans, doktora
+- `citizens.json:groups.nativity[0].label`: Bu ilin nüfusuna kayıtlı
+- `citizens.json:groups.nativity[0].lines`: TÜİK ADNKS: nüfus kütüğüne kayıtlı olunan il = ikamet ili
+- `citizens.json:groups.nativity[1].label`: Başka ilin nüfusuna kayıtlı
+- `citizens.json:groups.nativity[1].lines`: TÜİK ADNKS: başka bir ile kayıtlı
+- `citizens.json:rule.text`: Bir grubun payı ülke payının en az 1,5 katıysa ya da en çok 0,67'siyse öne çıkar; şehirde ve ülkede %1'in altında kalan gruplar atlanır.
+
+## Kaynaklar
+
+- `sources.json:[0].title`: AFAD son depremler
+- `sources.json:[0].publisher`: Afet ve Acil Durum Yönetimi Başkanlığı (AFAD), Deprem Dairesi
+- `sources.json:[0].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[0].description`: AFAD'ın açık deprem servisinden son on günün 3 ve üzeri büyüklükteki depremleri.
+- `sources.json:[0].used_for[0]`: Deprem katmanı: son depremler
+- `sources.json:[0].vintage`: AFAD, son 10 gün
+- `sources.json:[1].title`: Havalimanı istatistikleri 2025
+- `sources.json:[1].publisher`: Devlet Hava Meydanları İşletmesi (DHMİ)
+- `sources.json:[1].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[1].description`: Havalimanlarına göre yolcu (gelen-giden), kargo, yük (bagaj+kargo+posta) ve uçak trafiği, yıl sonu toplamları. (*) işaretli havalimanları özel işletmecilidir.
+- `sources.json:[1].used_for[0]`: Havalimanları
+- `sources.json:[1].used_for[1]`: Ulaşım
+- `sources.json:[1].vintage`: DHMİ 2025 yıl sonu
+- `sources.json:[2].title`: Millî parklar, 1958-2025
+- `sources.json:[2].publisher`: Tarım ve Orman Bakanlığı, Doğa Koruma ve Milli Parklar Genel Müdürlüğü (DKMP)
+- `sources.json:[2].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[2].description`: Her millî parkın ili, alanı (hektar), ilan tarihi ve koordinatı. Ziyaretçi sayısı yayımlanmaz. Koordinat sütunları kimi satırlarda yer değiştirmiştir; her nokta parkın il sınırıyla sınanır, uymayanlar haritaya konmaz.
+- `sources.json:[2].used_for[0]`: Simge yerler: millî parklar
+- `sources.json:[2].vintage`: DKMP millî park istatistikleri, 2025
+- `sources.json:[3].title`: ETOPO1 global relief model
+- `sources.json:[3].publisher`: ABD Ulusal Okyanus ve Atmosfer İdaresi (NOAA), Ulusal Çevre Bilgi Merkezleri (ERDDAP üzerinden)
+- `sources.json:[3].license`: Kamu malı (ABD hükümeti eseri)
+- `sources.json:[3].description`: Kara yükseltisi ve deniz derinliği, yaklaşık 2 km aralıklarla örneklenmiş. Her altıgenin engebesi (düzlük, tepelik arazi, dağlık arazi, yüksek dağlar) altıgen içindeki kara yükseltisi örneklerinin ortalaması ve standart sapması kullanılarak belirlenir.
+- `sources.json:[3].used_for[0]`: Engebe (tepeler, dağlar)
+- `sources.json:[3].used_for[1]`: Gölgelendirme
+- `sources.json:[3].used_for[2]`: Deniz derinliği
+- `sources.json:[3].vintage`: ETOPO1, 1 açı dakikası, bütün örnekler (yaklaşık 2 km)
+- `sources.json:[4].title`: Türkiye idari sınırları (COD-AB)
+- `sources.json:[4].publisher`: OCHA HDX (veri kaynağı: Harita Genel Müdürlüğü)
+- `sources.json:[4].license`: CC BY-IGO
+- `sources.json:[4].description`: 81 ilin ve 973 ilçenin sınırları. Her altıgen, örnek noktalarının çoğunun düştüğü ile ve ilçeye atanır. İl adları İçişleri Bakanlığı listesinden, ilçe adları TKGM'den alınır.
+- `sources.json:[4].used_for[0]`: İl ve ilçe sınırları
+- `sources.json:[4].used_for[1]`: Kara ve deniz ayrımı
+- `sources.json:[4].vintage`: COD-AB Türkiye, valid on 2022-01-01
+- `sources.json:[5].title`: Natural Earth 1:10m (ülkeler, göller, akarsular)
+- `sources.json:[5].publisher`: Natural Earth
+- `sources.json:[5].license`: Kamu malı
+- `sources.json:[5].description`: Komşu ülkelerin karaları (adsız ve sisli gösterilir), göller ve başlıca akarsular. Dosyalar natural-earth-vector v5.1.2 sürümüne sabitlenmiştir.
+- `sources.json:[5].used_for[0]`: Komşu ülkelerin karaları
+- `sources.json:[5].used_for[1]`: Göller
+- `sources.json:[5].used_for[2]`: Akarsular
+- `sources.json:[5].vintage`: Natural Earth v5.1.2 (1:10m)
+- `sources.json:[6].title`: Natural Earth 1:10m yollar ve demir yolları
+- `sources.json:[6].publisher`: Natural Earth
+- `sources.json:[6].license`: Kamu malı
+- `sources.json:[6].description`: Otoyollar, başlıca devlet yolları ve ana demir yolları, 1:10m çizgi olarak. Haritada süs olarak (altıgen merkezleri arasında) çizilir, istatistik değildir: güzergâhlar Natural Earth'ün eski sürümlerinden gelir, trafik bilgisi taşımaz. Dosyalar natural-earth-vector v5.1.2 sürümüne sabitlenmiştir.
+- `sources.json:[6].used_for[0]`: Otoyollar ve devlet yolları
+- `sources.json:[6].used_for[1]`: Demir yolları
+- `sources.json:[6].vintage`: Natural Earth v5.1.2 (1:10m)
+- `sources.json:[7].title`: SGK İstatistik Yıllığı 2025: sigortalılar ve iş yerleri
+- `sources.json:[7].publisher`: Sosyal Güvenlik Kurumu (SGK)
+- `sources.json:[7].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[7].description`: 4/1-a kapsamındaki zorunlu sigortalıların iş yerinin bulunduğu ile ve faaliyet grubuna (NACE Rev. 2.1) göre dağılımı. Kendi hesabına çalışanlar (4/1-b, çiftçilerin çoğu dâhil) ve memurlar (4/1-c) faaliyete göre yayımlanmadığı için sayılmaz.
+- `sources.json:[7].used_for[0]`: Gıda, Üretim, Bilim ve Kültür verimleri
+- `sources.json:[7].used_for[1]`: Sektörlere göre çalışanlar
+- `sources.json:[7].used_for[2]`: Şehir halkı: işler
+- `sources.json:[7].vintage`: SGK İstatistik Yıllığı 2025
+- `sources.json:[8].title`: İdari yapı: il ve ilçe adları (MEGSIS)
+- `sources.json:[8].publisher`: Tapu ve Kadastro Genel Müdürlüğü (TKGM)
+- `sources.json:[8].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[8].description`: İl ve ilçe adlarının resmî yazımı (ı/i, ş, ğ). Sınırlar HDX'ten, adlar buradan alınır.
+- `sources.json:[8].used_for[0]`: İlçe adları
+- `sources.json:[8].vintage`: MEGSIS idari yapı
+- `sources.json:[9].title`: İl ve ilçelere göre nüfus (ADNKS)
+- `sources.json:[9].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[9].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[9].description`: Adrese Dayalı Nüfus Kayıt Sistemi: her ilçenin il/ilçe merkezi ve belde/köy nüfusu.
+- `sources.json:[9].used_for[0]`: İlçe nüfusları
+- `sources.json:[9].used_for[1]`: Nüfus yoğunluğu merceği
+- `sources.json:[9].used_for[2]`: İlçe merkezleri
+- `sources.json:[9].vintage`: İl ve ilçelere göre nüfus (ADNKS), 2025 (elle indirildi 2026-11-26)
+- `sources.json:[10].title`: İl, yaş grubu ve cinsiyete göre nüfus (ADNKS)
+- `sources.json:[10].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[10].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[10].description`: Her ilin beşer yaşlık gruplara ve cinsiyete göre nüfusu.
+- `sources.json:[10].used_for[0]`: Yaş merceği
+- `sources.json:[10].used_for[1]`: Şehir halkı: yaş
+- `sources.json:[10].vintage`: İl, yaş grubu ve cinsiyete göre nüfus (ADNKS), 2025 (elle indirildi 2026-11-26)
+- `sources.json:[11].title`: Bitirilen eğitim durumuna ve cinsiyete göre nüfus
+- `sources.json:[11].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[11].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[11].description`: Ulusal Eğitim İstatistikleri: illere göre 6 yaş üstü nüfusun bitirdiği en yüksek okul.
+- `sources.json:[11].used_for[0]`: Eğitim merceği
+- `sources.json:[11].used_for[1]`: Şehir halkı: eğitim
+- `sources.json:[11].vintage`: Bitirilen eğitim durumuna ve cinsiyete göre nüfus, 2025 (elle indirildi 2026-11-26)
+- `sources.json:[12].title`: İller arası göç
+- `sources.json:[12].publisher`: Türkiye İstatistik Kurumu (TÜİK), Nüfus İstatistikleri Portalı
+- `sources.json:[12].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[12].description`: Her il çifti için bir yılda bir ilden ötekine taşınan kişi sayısı (ADNKS adres değişikliklerinden).
+- `sources.json:[12].used_for[0]`: Göç akışları
+- `sources.json:[12].vintage`: TÜİK iller arası göç 2025
+- `sources.json:[13].title`: Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla)
+- `sources.json:[13].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[13].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[13].description`: Bölgesel Hesaplar: illere (İBBS-3) ve iktisadi faaliyet kollarına (A10) göre GSYH, bin TL.
+- `sources.json:[13].used_for[0]`: Altın verimi (il GSYH)
+- `sources.json:[13].used_for[1]`: Faaliyet kollarına göre GSYH
+- `sources.json:[13].vintage`: Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla), 2024 (elle indirildi 2026-11-26)
+- `sources.json:[14].title`: İkamet edilen ile göre nüfus kütüğüne kayıtlı olunan il
+- `sources.json:[14].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[14].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[14].description`: Her ilde yaşayanların nüfusa kayıtlı oldukları il: bir ilin ne kadarının başka illerden geldiği.
+- `sources.json:[14].used_for[0]`: Başka ilden gelenler merceği
+- `sources.json:[14].used_for[1]`: Şehir halkı: nüfusa kayıtlı olunan il
+- `sources.json:[14].vintage`: İkamet edilen ile göre nüfus kütüğüne kayıtlı olunan il, 2025 (elle indirildi 2026-11-26)
+- `sources.json:[15].title`: Nüfus İstatistikleri Portalı: ortanca yaş, iç göç ve hanehalkı büyüklüğü
+- `sources.json:[15].publisher`: Türkiye İstatistik Kurumu (TÜİK)
+- `sources.json:[15].license`: TÜİK verileri kaynak gösterilerek kullanılabilir
+- `sources.json:[15].description`: İllere göre ortanca yaş (ADNKS), ülke içi göç (aldığı, verdiği, net göç ve net göç hızı, binde) ve ortalama hanehalkı büyüklüğü.
+- `sources.json:[15].used_for[0]`: Ortanca yaş
+- `sources.json:[15].used_for[1]`: Net göç hızı
+- `sources.json:[15].used_for[2]`: Hanehalkı merceği
+- `sources.json:[15].vintage`: TÜİK NIP, 2025
+- `sources.json:[16].title`: Liman başkanlıkları bazında yük elleçleme 2025
+- `sources.json:[16].publisher`: Ulaştırma ve Altyapı Bakanlığı (UAB), Denizcilik İstatistikleri
+- `sources.json:[16].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[16].description`: Liman başkanlıklarının yetki alanlarında elleçlenen yük (ton): yurt dışı, kabotaj ve transit. Bir liman başkanlığı tek bir liman değil, bir kıyı bölgesidir.
+- `sources.json:[16].used_for[0]`: Limanlar
+- `sources.json:[16].used_for[1]`: Ulaşım
+- `sources.json:[16].vintage`: UAB 2025 Ocak-Aralık
+- `sources.json:[17].title`: UNESCO Dünya Mirası Listesi (Türkiye)
+- `sources.json:[17].publisher`: UNESCO Dünya Mirası Merkezi
+- `sources.json:[17].license`: CC BY-SA 3.0 IGO
+- `sources.json:[17].description`: Türkiye'deki Dünya Mirası alanları, listeye giriş yılı, türü ve koordinatları. Kamu kurumu verisi değildir; alan adlarının Türkçeleri bu projede eklenmiştir.
+- `sources.json:[17].used_for[0]`: Simge yerler: UNESCO Dünya Mirası alanları
+- `sources.json:[17].vintage`: UNESCO Dünya Mirası Listesi, 2025
+- `sources.json:[18].title`: USGS deprem kataloğu (M ≥ 4, 1900'den bugüne)
+- `sources.json:[18].publisher`: ABD Jeoloji Araştırmaları Kurumu (USGS), FDSN olay servisi
+- `sources.json:[18].license`: Kamu malı (ABD hükümeti eseri)
+- `sources.json:[18].description`: Türkiye ve çevresindeki 4 ve üzeri büyüklükteki depremler. ABD Jeoloji Araştırmaları Kurumu verisidir, Türkiye kamu kurumu verisi değildir: AFAD'ın açık servisi yalnızca son günleri verir, geçmiş için USGS kullanılır. Büyüklük türleri karışıktır (Mw, mb, Ms).
+- `sources.json:[18].used_for[0]`: Deprem katmanı
+- `sources.json:[18].used_for[1]`: Deprem merceği
+- `sources.json:[18].vintage`: USGS FDSN, 2026-11-24 tarihine kadar
+- `sources.json:[19].title`: ESA WorldCover 2021 (10 m arazi örtüsü)
+- `sources.json:[19].publisher`: ESA (Avrupa Uzay Ajansı)
+- `sources.json:[19].license`: CC BY 4.0
+- `sources.json:[19].description`: Uydu görüntülerinden arazi örtüsü: orman, tarım, otlak, çalılık, yapılaşma, çıplak alan. Kamu kurumu verisi değildir (Türkiye'nin CORINE haritası indirilemiyor). Kare başına ≈150 m'lik genel görünüm okunur ve ~0,4 km aralıklı bir ızgaraya örneklenir.
+- `sources.json:[19].used_for[0]`: Arazi örtüsü (orman, tarım, yapılaşma)
+- `sources.json:[19].used_for[1]`: Orman, tarım ve yapılaşma mercekleri
+- `sources.json:[19].vintage`: ESA WorldCover 2021 v200
+- `sources.json:[20].title`: Global Power Plant Database v1.3 (Türkiye santralleri)
+- `sources.json:[20].publisher`: World Resources Institute (WRI)
+- `sources.json:[20].license`: CC BY 4.0
+- `sources.json:[20].description`: Santrallerin konumu, yakıtı ve kurulu gücü (MW). Kamu kurumu verisi değildir: EPDK lisans listesinde koordinat yoktur. 2021 sürümü Türkiye'nin kurulu gücünün yaklaşık yarısını kapsar.
+- `sources.json:[20].used_for[0]`: Kaynaklar (santraller)
+- `sources.json:[20].used_for[1]`: İl enerji özeti
+- `sources.json:[20].vintage`: WRI GPPD v1.3 (2021)
+- `sources.json:[21].title`: Üniversitelere göre öğrenci sayıları
+- `sources.json:[21].publisher`: Yükseköğretim Kurulu (YÖK)
+- `sources.json:[21].license`: Kamu verisi; kaynak gösterilerek kullanılır
+- `sources.json:[21].description`: Yükseköğretim Bilgi Yönetim Sistemi: her üniversitenin ön lisans, lisans ve lisansüstü öğrenci sayısı.
+- `sources.json:[21].used_for[0]`: Üniversiteler
+- `sources.json:[21].used_for[1]`: Simge yerler: büyük üniversiteler
+- `sources.json:[21].used_for[2]`: Kampüs semti
+- `sources.json:[21].vintage`: Üniversitelere göre öğrenci sayıları (elle indirildi 2026-11-26)
+
+## Satır içi metinler (JavaScript)
+
+- `app/search.js:9`: , ğ:
+- `app/search.js:9`: , ş:
+- `app/search.js:9`: , ç:
+- `app/search.js:9`: , ö:
+- `app/search.js:9`: , ü:
+- `app/search.js:9`: , â:
+- `app/share.js:120`: TÜRKİYE
+- `ext/advisors/core/data.js:18`: Tarım alanı
+- `ext/advisors/core/data.js:18`: Bozkır ve otlak
+- `ext/advisors/core/data.js:18`: Çalılık ve maki
+- `ext/advisors/core/data.js:18`: Yapılaşma
+- `ext/advisors/core/data.js:54`: TÜİK ADNKS
+- `ext/advisors/core/data.js:55`: TÜİK ADNKS
+- `ext/advisors/core/data.js:62`: Nüfus
+- `ext/advisors/core/data.js:62`: kişi
+- `ext/advisors/core/data.js:62`: Nüfus
+- `ext/advisors/core/data.js:62`: Yerleşik nüfus (${vintage}).
+- `ext/advisors/core/data.js:63`: Nüfus artışı
+- `ext/advisors/core/data.js:63`: nüfus değişimi
+- `ext/advisors/core/data.js:63`: Nüfus
+- `ext/advisors/core/data.js:63`: Nüfus değişimi ${yrs} (TÜİK ADNKS, bugünkü sınırlarla).
+- `ext/advisors/core/data.js:64`: ₺ / yıl
+- `ext/advisors/core/data.js:64`: ${nation.gdp_vintage || "TÜİK il GSYH"}: cari fiyatlarla gayrisafi yurt içi hasıla.
+- `ext/advisors/core/data.js:65`: Kişi başına GSYH
+- `ext/advisors/core/data.js:65`: ₺ / kişi
+- `ext/advisors/core/data.js:65`: İl GSYH'si ÷ aynı yılın il nüfusu (şehirlerde ilin değeri).
+- `ext/advisors/core/data.js:66`: Sigortalı çalışan
+- `ext/advisors/core/data.js:66`: SGK 4/1-a sigortalı
+- `ext/advisors/core/data.js:66`: SGK 4/1-a sigortalı çalışanlar, iş yerinin bulunduğu ile göre (memurlar, esnaf ve çiftçiler hariç).
+- `ext/advisors/core/data.js:67`: Sigortalı çalışanların nüfusa oranı
+- `ext/advisors/core/data.js:67`: nüfusa oranı
+- `ext/advisors/core/data.js:67`: SGK 4/1-a sigortalı çalışanlar ÷ nüfus.
+- `ext/advisors/core/data.js:68`: ${y.label} (çalışan)
+- `ext/advisors/core/data.js:68`: çalışan
+- `ext/advisors/core/data.js:71`: Ortanca yaş
+- `ext/advisors/core/data.js:71`: yaş
+- `ext/advisors/core/data.js:71`: Nüfus
+- `ext/advisors/core/data.js:71`: İl nüfusunun ortanca yaşı (TÜİK NIP).
+- `ext/advisors/core/data.js:72`: Net göç hızı
+- `ext/advisors/core/data.js:73`: Hanehalkı büyüklüğü
+- `ext/advisors/core/data.js:73`: kişi
+- `ext/advisors/core/data.js:73`: Nüfus
+- `ext/advisors/core/data.js:73`: Hanehalkı başına ortalama kişi sayısı (TÜİK NIP).
+- `ext/advisors/core/data.js:80`: İlçelerin toplam nüfusu ÷ toplam yüzölçümü (${countyVintage}).
+- `ext/advisors/core/data.js:81`: ${f.description} İlçe değerlerinin alan ağırlıklı ortalaması.
+- `ext/advisors/core/data.js:155`: arazi örtüsündeki pay
+- `ext/advisors/core/data.js:155`: Coğrafya
+- `ext/advisors/core/data.js:155`: İl genelinde ${LAND_LABEL[k].toLocaleLowerCase("tr")} payı (ESA WorldCover, altıgenlerin ortalaması).
+- `ext/advisors/core/data.js:156`: Haritadaki kurulu güç
+- `ext/advisors/core/data.js:158`: İller
+- `ext/advisors/core/data.js:160`: Coğrafya
+- `ext/advisors/core/data.js:184`: Şehirler
+- `ext/advisors/core/data.js:184`: şehir
+- `ext/advisors/core/data.js:186`: Şehir
+- `ext/advisors/core/data.js:186`: Tür
+- `ext/advisors/core/data.js:186`: Coğrafya
+- `ext/advisors/core/data.js:220`: Şehir
+- `ext/advisors/core/data.js:222`: İlçeler
+- `ext/advisors/core/data.js:222`: ilçe
+- `ext/advisors/core/data.js:268`: Nüfus
+- `ext/advisors/core/data.js:269`: Coğrafya
+- `ext/advisors/core/data.js:271`: Diğer
+- `ext/advisors/core/data.js:321`: Şehir rozeti
+- `ext/advisors/core/data.js:321`: Şehrin rozeti (${vint}). Boş değer, semt oluşturma ölçütlerini karşılayan sektör grubu bulunmadığını gösterir (çok yönlü ekonomi).
+- `ext/advisors/core/data.js:322`: İlin ölçütleri karşıladığı semtler, uzmanlaşma sırasına göre. ${d.rule?.text || ""}
+- `ext/advisors/core/data.js:323`: Semt sayısı
+- `ext/advisors/core/data.js:323`: Ölçütleri karşılayan semt sayısı (en çok 4).
+- `ext/advisors/core/data.js:324`: En çok uzmanlaşılan sektör
+- `ext/advisors/core/data.js:324`: En az 500 çalışanı bulunan NACE bölümleri arasında uzmanlaşma katsayısı en yüksek olan bölüm.
+- `ext/advisors/core/data.js:325`: Uzmanlaşma katsayısı
+- `ext/advisors/core/data.js:342`: Sanayi çalışanları
+- `ext/advisors/core/data.js:342`: Ticaret ve hizmet çalışanları
+- `ext/advisors/core/data.js:343`: Bilişim, mesleki ve bilimsel faaliyetlerde çalışanlar
+- `ext/advisors/core/data.js:343`: Sağlık çalışanları
+- `ext/advisors/core/data.js:344`: Tarım çalışanları
+- `ext/advisors/core/data.js:344`: İnşaat çalışanları
+- `ext/advisors/core/data.js:345`: Çocuklar (0–14)
+- `ext/advisors/core/data.js:345`: Gençler (15–29)
+- `ext/advisors/core/data.js:345`: 65 yaş ve üstü
+- `ext/advisors/core/data.js:346`: Üniversite mezunları
+- `ext/advisors/core/data.js:346`: Lisansüstü mezunları
+- `ext/advisors/core/data.js:347`: Başka ile kayıtlı
+- `ext/advisors/core/data.js:351`: TÜİK
+- `ext/advisors/core/data.js:353`: Şehir halkı: çalışma alanları
+- `ext/advisors/core/data.js:353`: Şehir halkı: yaş
+- `ext/advisors/core/data.js:353`: Şehir halkı: eğitim
+- `ext/advisors/core/data.js:353`: Şehir halkı: nüfusa kayıtlı olunan il
+- `ext/advisors/core/data.js:356`: payı
+- `ext/advisors/core/data.js:357`: ) || lbl}: payı (${vint}). Boş: bu tablo yayımlanmamış.
+- `ext/advisors/core/data.js:359`: Yükseköğretim mezunu
+- `ext/advisors/core/data.js:359`: 15 yaş ve üstü
+- `ext/advisors/core/data.js:359`: 15 yaş ve üstü nüfusta ön lisans, lisans veya lisansüstü eğitim mezunlarının payı (TÜİK).
+- `ext/advisors/core/data.js:360`: En çok öne çıkan grup
+- `ext/advisors/core/data.js:360`: Şehir halkı
+- `ext/advisors/core/data.js:360`: Türkiye payına göre en çok öne çıkan grup (en az 1,5 katı). ${cz.rule?.text || ""}
+- `ext/advisors/core/fmt.js:42`: ${dec(v, 1)} yaş
+- `ext/advisors/index.js:19`: Enerji danışmanı
+- `ext/advisors/index.js:19`: Elektrik nereden geliyor? Haritadaki büyük santraller ve illere göre kurulu güç.
+- `ext/advisors/index.js:20`: Ekonomi danışmanı
+- `ext/advisors/index.js:20`: Hangi il ne üretiyor? Faaliyet kollarına göre GSYH ve öne çıkan iller.
+- `ext/advisors/index.js:21`: Nüfus
+- `ext/advisors/index.js:21`: Nüfus danışmanı
+- `ext/advisors/index.js:21`: Nüfus nerede yoğunlaşıyor, nasıl değişiyor ve iller arasında nasıl hareket ediyor?
+- `ext/advisors/index.js:22`: Refah danışmanı
+- `ext/advisors/index.js:22`: Kişi başına GSYH, sigortalı çalışanlar ve hanehalkları.
+- `ext/advisors/index.js:23`: Bilim ve eğitim
+- `ext/advisors/index.js:23`: Bilim danışmanı
+- `ext/advisors/index.js:23`: Üniversiteler, yükseköğretim mezunları ve bilimle ilişkili sektörlerde çalışanlar.
+- `ext/advisors/index.js:24`: Coğrafya
+- `ext/advisors/index.js:24`: Coğrafya danışmanı
+- `ext/advisors/index.js:24`: Ormanlar, tarlalar, bozkırlar ve yerleşimler: Türkiye'nin arazi örtüsü.
+- `ext/advisors/index.js:25`: Ulaşım ve göç
+- `ext/advisors/index.js:25`: Ulaşım ve göç danışmanı
+- `ext/advisors/index.js:25`: İller arası büyük göç akışları, en işlek limanlar ve havalimanları.
+- `ext/advisors/index.js:26`: Kültür
+- `ext/advisors/index.js:26`: Kültür danışmanı
+- `ext/advisors/index.js:26`: Simge yerler: UNESCO alanları, millî parklar ve üniversiteler.
+- `ext/advisors/index.js:27`: Deprem gözcüsü
+- `ext/advisors/index.js:27`: Büyük depremler, illere göre deprem sayıları ve AFAD'ın son on günlük kayıtları.
+- `ext/advisors/index.js:28`: Veri kâşifi
+- `ext/advisors/index.js:28`: Veri kâşifi
+- `ext/advisors/index.js:28`: Verileri kendi sorularınızla keşfedin: coğrafi düzeyi, göstergeleri ve grafikleri seçin.
+- `ext/advisors/index.js:34`: Ekonomi ve çalışma hayatı
+- `ext/advisors/index.js:35`: Nüfus ve coğrafya
+- `ext/advisors/index.js:36`: Kendi sorularınız
+- `ext/advisors/views/economy.js:46`: Türkiye
+- `ext/advisors/views/economy.js:222`: TÜİK
+- `ext/advisors/views/economy.js:222`: TÜİK
+- `ext/advisors/views/explorer.js:24`: Nüfus
+- `ext/advisors/views/explorer.js:24`: Kişi başına
+- `ext/advisors/views/explorer.js:24`: Sigortalı çalışan / nüfus
+- `ext/advisors/views/explorer.js:24`: Kurulu güç
+- `ext/advisors/views/explorer.js:25`: Ortanca yaş
+- `ext/advisors/views/explorer.js:25`: Net göç hızı
+- `ext/advisors/views/explorer.js:25`: Hane&shy;halkı
+- `ext/advisors/views/explorer.js:25`: Sigortalı çalışan
+- `ext/advisors/views/explorer.js:26`: Semt sayısı
+- `ext/advisors/views/explorer.js:26`: Uzmanlık
+- `ext/advisors/views/explorer.js:26`: Katsayı
+- `ext/advisors/views/explorer.js:26`: Yüksek&shy;öğretim
+- `ext/advisors/views/explorer.js:27`: Öne çıkan grup
+- `ext/advisors/views/explorer.js:29`: içerir
+- `ext/advisors/views/explorer.js:137`: içerir
+- `ext/advisors/views/explorer.js:239`: ) ? esc(f.label.replace(/ \(çalışan\)$/,
+- `ext/advisors/views/land.js:54`: Türkiye
+- `ext/cityView/citizens.js:19`: çalışan
+- `ext/cityView/citizens.js:19`: çalışandan
+- `ext/cityView/citizens.js:20`: kişi
+- `ext/cityView/citizens.js:20`: kişiden
+- `ext/cityView/citizens.js:21`: yetişkin
+- `ext/cityView/citizens.js:21`: yetişkinden
+- `ext/cityView/citizens.js:22`: kişi
+- `ext/cityView/citizens.js:22`: kişiden
+- `ext/cityView/citizens.js:28`: tarım, ormancılık veya balıkçılıkta çalışıyor
+- `ext/cityView/citizens.js:28`: sanayide, madencilikte ya da enerjide çalışıyor
+- `ext/cityView/citizens.js:29`: inşaatta çalışıyor
+- `ext/cityView/citizens.js:29`: ticarette, ulaştırmada ya da hizmetlerde çalışıyor
+- `ext/cityView/citizens.js:30`: büroda, finansta ya da kamuda çalışıyor
+- `ext/cityView/citizens.js:30`: bilişim, mesleki veya bilimsel faaliyetlerde çalışıyor
+- `ext/cityView/citizens.js:31`: eğitimde çalışıyor
+- `ext/cityView/citizens.js:31`: sağlıkta ya da sosyal hizmetlerde çalışıyor
+- `ext/cityView/citizens.js:33`: çocuk (0–14 yaş)
+- `ext/cityView/citizens.js:33`: genç (15–29 yaş)
+- `ext/cityView/citizens.js:33`: 30–64 yaş aralığında
+- `ext/cityView/citizens.js:33`: 65 yaş ve üzerinde
+- `ext/cityView/citizens.js:35`: herhangi bir okul bitirmemiş
+- `ext/cityView/citizens.js:36`: üniversite (ön lisans ya da lisans) mezunu
+- `ext/cityView/citizens.js:36`: lisansüstü mezunu
+- `ext/cityView/citizens.js:38`: bu ilin nüfusuna kayıtlı
+- `ext/cityView/citizens.js:38`: başka bir ilin nüfusuna kayıtlı
+- `ext/cityView/citizens.js:43`: Tarım
+- `ext/cityView/citizens.js:43`: İnşaat
+- `ext/cityView/citizens.js:43`: Büro ve kamu
+- `ext/cityView/citizens.js:44`: Bilişim ve mesleki faaliyetler
+- `ext/cityView/citizens.js:44`: Eğitim
+- `ext/cityView/citizens.js:44`: Sağlık
+- `ext/cityView/citizens.js:46`: İlk ve ortaöğretim
+- `ext/cityView/citizens.js:46`: Üniversite
+- `ext/cityView/citizens.js:46`: Lisansüstü
+- `ext/cityView/citizens.js:47`: Başka il
+- `ext/cityView/citizens.js:63`: kişi
+- `ext/cityView/citizens.js:63`: kişiden
+- `ext/cityView/citizens.js:177`: TÜİK
+- `ext/cityView/districts.js:24`: Kampüs
+- `ext/cityView/districts.js:24`: Çarşı
+- `ext/cityView/districts.js:25`: Havalimanı
+- `ext/cityView/districts.js:25`: Yönetim
+- `ext/cityView/model.js:6`: Tarım
+- `ext/cityView/model.js:8`: İnşaat
+- `ext/cityView/model.js:9`: İmalat
+- `ext/cityView/model.js:13`: Ulaştırma
+- `ext/cityView/model.js:14`: Ulaştırma
+- `ext/cityView/model.js:16`: Bilgi ve iletişim
+- `ext/cityView/model.js:20`: Yönetim
+- `ext/cityView/model.js:21`: İdari hizmetler
+- `ext/cityView/model.js:22`: Eğitim
+- `ext/cityView/model.js:23`: Sağlık
+- `ext/cityView/model.js:24`: Kültür ve sanat
+- `ext/cityView/model.js:26`: Diğer hizmetler
+- `ext/cityView/model.js:35`: Yapılaşma
+- `ext/cityView/model.js:36`: Tarım arazisi
+- `ext/cityView/model.js:38`: Açık arazi
+- `ext/cityView/screen.js:169`: TÜİK ADNKS
+- `ext/cityView/screen.js:232`: TÜİK il GSYH
+- `ext/layers/index.js:15`: Otoyollar ve devlet yolları (Natural Earth, harita çizimi olarak)
+- `ext/layers/index.js:16`: Demir yolları
+- `ext/layers/index.js:16`: Ana ve ikincil demir yolu hatları (Natural Earth, harita çizimi olarak)
+- `ext/layers/index.js:17`: Limanlar ve havalimanları
+- `ext/layers/index.js:17`: Elleçlenen yüke göre limanlar (UAB) ve yolcu sayısına göre havalimanları (DHMİ)
+- `ext/layers/index.js:18`: UNESCO Dünya Mirası alanları, en büyük millî parklar ve üniversiteler
+- `ext/layers/index.js:19`: Göç akışları
+- `ext/layers/index.js:19`: İller arası en büyük 40 göç akışı (TÜİK); çizgi gerçek güzergâh değildir
+- `ext/layers/layers.js:35`: ${esc(city.name)} şehrinin altıgeninde
+- `ext/layers/layers.js:35`: bir şehir altıgeninde
+- `ext/layers/layers.js:36`: ${html}<br><span class="muted">Görünürlüğü artırmak için komşu altıgende gösteriliyor; gerçek konumu ${where}.</span>
+- `ext/layers/seas.js:34`: Van Gölü
+- `ext/layers/seas.js:35`: Tuz Gölü
+- `ext/layers/seas.js:40`: İstanbul Boğazı
+- `ext/layers/seas.js:41`: Çanakkale Boğazı
+- `ext/layers/tips.js:12`: Büyük havalimanı (10 milyon yolcu ve üstü)
+- `ext/layers/tips.js:12`: Orta havalimanı (2–10 milyon yolcu)
+- `ext/layers/tips.js:13`: Küçük havalimanı (0,5–2 milyon yolcu)
+- `ext/layers/tips.js:13`: Bölgesel havalimanı (0,5 milyon yolcunun altında)
+- `ext/layers/tips.js:21`: Elleçlenen yük sıralamasında ${esc(p.rank)}. sıra · <b>${num(p.tons)}</b> ton (${esc(yr)})
+- `ext/layers/tips.js:24`: Dış ticaret ${num(p.international)} · kabotaj ${num(p.cabotage)} · transit ${num(p.transit)} ton
+- `ext/layers/tips.js:26`: UAB liman istatistikleri: liman başkanlığı bölgesine göre elleçlenen yük.
+- `ext/layers/tips.js:30`: <b>${esc(a.name)} Havalimanı</b> ${muted(esc(provinceName(m, a.state)))}
+- `ext/layers/tips.js:31`: · özel işletmeci
+- `ext/layers/tips.js:36`: (${a.year - 1} yılına göre ${sign(r)}%${Math.abs(r * 100).toFixed(1).replace(".", ",")})
+- `ext/layers/tips.js:41`: DHMİ havalimanı istatistikleri, yıl sonu toplamları.
+- `ext/layers/tips.js:51`: ${esc(k)} · ${esc(mt.category || "")} · listeye giriş ${esc(mt.year ?? "")} (#${esc(x.rank)})
+- `ext/layers/tips.js:53`: ${esc(k)} · haritadaki millî parklar arasında yüzölçümü bakımından ${esc(x.rank)}. sıra
+- `ext/layers/tips.js:56`: ${esc(k)} (${esc(mt.type || "")}) · örgün öğretim öğrenci sayısında ${esc(x.rank)}. sıra
+- `ext/layers/tips.js:57`: <b>${int(mt.students)}</b> örgün öğretim öğrencisi${mt.all_students > mt.students ?
+- `ext/layers/tips.js:57`: (açık ve uzaktan öğretim dâhil: ${int(mt.all_students)})
+- `ext/layers/tips.js:68`: <b>${num(r.people)}</b> kişi göç etti (${esc(tr.year ?? "")}): ${esc(a)} → ${esc(b)} ${num(r.a_to_b)}, ${esc(b)} → ${esc(a)} ${num(r.b_to_a)}
+- `ext/quakes/index.js:78`: AFAD, son günlerdeki depremler
+- `ext/quakes/index.js:78`: USGS kataloğu
+- `ext/quakes/index.js:85`: 1900'den bugüne 4 ve üzeri büyüklükteki depremler (USGS) ve son günlerin depremleri (AFAD)
+- `main.js:785`: ).replace(/ı/g,
+- `render/art/improvements.js:487`: Göç
+- `render/art/improvements.js:492`: Birden çok tür
+- `render/art/improvements.js:493`: Boru hattı
+- `render/art/improvements.js:494`: Diğer / bilinmiyor
+- `render/art/people.js:66`: Bilişim ve meslek
+- `render/art/people.js:73`: Eğitimci
+- `render/art/people.js:83`: Sağlıkçı
+- `render/art/people.js:103`: Büro ve kamu
+- `render/art/people.js:115`: Çiftçi ve ormancı
+- `render/art/people.js:129`: İnşaatçı
+- `render/art/people.js:142`: Sanayi işçisi
+- `render/art/people.js:154`: Çocuk (0–14)
+- `render/art/people.js:162`: Genç (15–29)
+- `render/art/people.js:170`: Orta yaş (30–64)
+- `render/art/people.js:174`: Yaşlı (65+)
+- `render/art/people.js:184`: Okul bitirmemiş; ilk ve ortaokul
+- `render/art/people.js:198`: Üniversite
+- `render/art/people.js:205`: Lisansüstü
+- `render/art/people.js:217`: Bu ilin nüfusuna kayıtlı
+- `render/art/people.js:221`: Başka ilin nüfusuna kayıtlı
+- `render/art/sites.js:95`: Üniversite
+- `render/art/sites.js:96`: UNESCO Dünya Mirası
+- `render/art/sites.js:109`: Karla kaplı doruk
+- `render/art/sites.js:109`: Çöl
+- `render/art/sites.js:109`: Kaplıca ve gayzer
+- `render/art/sites.js:109`: Kıyı ve deniz feneri
+- `render/art/sites.js:110`: Köprü
+- `render/art/sites.js:110`: Çelik kemer
+- `render/art/sites.js:110`: Dikilitaş
+- `render/art/sites.js:110`: Kubbeli yapı
+- `render/art/sites.js:110`: Kubbeli yapı (kırmızı)
+- `render/art/sites.js:111`: Çan kulesi
+- `render/art/sites.js:111`: Fırlatma kulesi
+- `render/art/sites.js:111`: Höyük
+- `render/art/sites.js:111`: Kerpiç köy
+- `render/art/sites.js:112`: Tuğla yapı
+- `render/art/sites.js:112`: Kayaya oyulmuş yapı
+- `render/art/sites.js:112`: Eski çarşı
+- `render/art/sites.js:113`: İlk uçuş
+- `render/art/sites.js:113`: Altın çivi
+- `render/art/sites.js:113`: Anıt kemer
+- `terrain.js:7`: Açık deniz
+- `terrain.js:7`: Kıyı suları
+- `terrain.js:7`: Göl
+- `terrain.js:8`: Düzlük
+- `terrain.js:8`: Yüksek düzlük
+- `terrain.js:9`: Dağlık arazi
+- `terrain.js:9`: Yüksek dağlar
+- `terrain.js:15`: Açık deniz
+- `terrain.js:15`: Karadan uzak, yaklaşık 200 m'den derin su.
+- `terrain.js:16`: Kıyı suları
+- `terrain.js:16`: Karaya komşu ya da 200 m'den sığ su.
+- `terrain.js:17`: Göl
+- `terrain.js:17`: Altıgenin merkezi, Natural Earth verisinde göl olarak gösterilen bir alanın içindedir.
+- `terrain.js:20`: Düzlük
+- `terrain.js:20`: Az eğimli arazi.
+- `terrain.js:21`: Altıgen genelinde engebeli arazi.
+- `terrain.js:22`: Dağlık arazi
+- `terrain.js:22`: Çok engebeli ya da yüksek arazi.
+- `terrain.js:23`: Yüksek dağlar
+- `terrain.js:23`: Yüksek dağlık alanlar.
+- `terrain.js:27`: Yaprak döken orman
+- `terrain.js:28`: Her dem yeşil orman
+- `terrain.js:29`: Karışık orman
+- `terrain.js:30`: Çalılık ve maki
+- `terrain.js:31`: Bozkır ve otlak
+- `terrain.js:33`: Tarım alanı
+- `terrain.js:35`: Yerleşim
+- `terrain.js:36`: Çıplak arazi
+- `ui/lenses.js:18`: kişi
+- `ui/pedia.js:75`: Başkent
+- `ui/pedia.js:75`: Üniversite şehri
+- `ui/pedia.js:75`: Tarım şehri
+- `ui/tooltip.js:15`: <b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} kişi</span>
+- `ui/yieldReport.js:13`: Tümünü göster
+- `ui/yieldReport.js:20`: Nüfus
+- `ui/yieldReport.js:22`: Coğrafya
+- `ui/yieldReport.js:22`: Ekonomi (tarım)
+- `ui/yieldReport.js:24`: Bilim ve eğitim
