@@ -22,6 +22,7 @@ import { css, luminance, shade } from "../color.js";
 import { drawIcon, hasIcon } from "../icons.js";
 import { compact, popShort } from "../ext/cityView/fmt.js"; // format.js plus a 1000K → 1.0M roll-over fix
 import { isCapital } from "../world.js";
+import { pct } from "../format.js";
 import { cityIsDot } from "./art/city.js";
 
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
@@ -80,6 +81,9 @@ function sharesOf(jobs) {
 }
 
 /** The city's most over-represented industry by location quotient vs the nation: {key, lq, icon, bg} or null. */
+/** The banner's population-growth tag, Turkish style: "+%1,9", "−%2,0"; "" when there is none. */
+export const growthLabel = (g) => (g == null ? "" : (g >= 0 ? "+" : "") + pct(g));
+
 export function specialty(city, nation) {
   const nj = nation?.nation?.jobs ?? nation?.jobs;
   if (!nj || !city.jobs) return null;
@@ -153,7 +157,7 @@ function measure(ctx, city, yields, nation, L) {
     return { yd, t, w: ctx.measureText(t).width };
   });
   const yieldsW = parts.reduce((a, p) => a + L.yieldIcon + 2 + p.w + L.yieldGap, 0) - L.yieldGap;
-  const growthTxt = growth == null ? "" : `${growth >= 0 ? "+" : "−"}${Math.abs(growth * 100).toFixed(1)}%`;
+  const growthTxt = growthLabel(growth);
   const growthW = growthTxt ? ctx.measureText(growthTxt).width : 0;
   ctx.restore();
   const spec = specialty(city, nation);

@@ -30,6 +30,12 @@ class FormatTest(unittest.TestCase):
               signedPct(-0.012), pct(null), money(null), lira(null), int(null), signedPct(null)]));""")
         self.assertEqual(out, ["%12,3", "−%1,2", "₺1,2 mn", "₺1.234.567", "+%1,2", "−%1,2", "–", "–", "–", "–", "–"])
 
+    def test_banner_growth_is_turkish(self):
+        out = js_json(f"""
+            import {{ growthLabel }} from "{js_url("render/banners.js")}";
+            console.log(JSON.stringify([growthLabel(0.0189), growthLabel(-0.0204), growthLabel(0), growthLabel(null)]));""")
+        self.assertEqual(out, ["+%1,9", "−%2,0", "+%0,0", ""])
+
     def test_no_thousand_of_a_unit(self):
         out = js_json(f"""
             import {{ compact, popShort }} from "{js_url("format.js")}";
