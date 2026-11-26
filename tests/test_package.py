@@ -79,5 +79,31 @@ class ShareImageTest(unittest.TestCase):
             self.assertNotEqual(hashlib.sha256(png).hexdigest(), hashlib.sha256(theirs.read_bytes()).hexdigest())
 
 
+
+class FaviconTest(unittest.TestCase):
+    PNGS = {"favicon-32.png": 32, "apple-touch-icon.png": 180, "icon-512.png": 512}
+
+    def test_icon_files_exist_at_their_sizes(self):
+        svg = (WEB / "favicon.svg").read_text(encoding="utf-8")
+        self.assertIn('viewBox="0 0 64 64"', svg)
+        for name, n in self.PNGS.items():
+            png = (WEB / name).read_bytes()
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n", name)
+            self.assertEqual(struct.unpack(">II", png[16:24]), (n, n), name)
+        ico = (WEB / "favicon.ico").read_bytes()
+        self.assertEqual(ico[:4], b"\x00\x00\x01\x00")  # ICO header
+        self.assertGreaterEqual(struct.unpack("<H", ico[4:6])[0], 2)  # at least 16 and 32 px
+
+    def test_page_links_the_icons(self):
+        html = (WEB / "index.html").read_text(encoding="utf-8")
+        for want in ('rel="icon" href="favicon.ico" sizes="32x32"', 'rel="icon" href="favicon.svg" type="image/svg+xml"',
+                     'rel="apple-touch-icon" href="apple-touch-icon.png"', 'name="theme-color"'):
+            self.assertIn(want, html)
+
+    def test_icons_ship_with_the_site(self):
+        names = {f.name for f in site_files()}
+        for name in ["favicon.svg", "favicon.ico", *self.PNGS]:
+            self.assertIn(name, names)
+
 if __name__ == "__main__":
     unittest.main()
