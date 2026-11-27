@@ -120,6 +120,39 @@
 .qz-target { font-family: var(--serif); font-size: 34px; line-height: 1.15; color: var(--gold-bright); letter-spacing: .02em; overflow-wrap: anywhere; }
 .qz-tries { margin-top: 6px; color: var(--gold); letter-spacing: .25em; font-size: 13px; }
 
+/* ---------- İl kapışması ---------- */
+.qz-score { color: var(--ink); }
+.qz-prompt b { color: var(--gold-bright); font-weight: normal; font-family: var(--serif); font-size: 15px; }
+.qz-hand { display: grid; grid-template-columns: minmax(74px, .95fr) repeat(var(--n, 3), minmax(0, 1fr)); gap: 4px; margin-top: 10px; align-items: stretch; }
+.qz-hcard {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 3px 6px; min-width: 0; border-radius: 6px 6px 2px 2px;
+  border: 1px solid rgba(201,164,92,.5); background: linear-gradient(180deg, rgba(58,80,104,.6), rgba(22,34,47,.75));
+}
+.qz-hcard canvas, .qz-kart canvas { display: block; max-width: 100%; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.qz-hcard b { font-family: var(--serif); font-weight: normal; font-size: 14px; color: var(--gold-bright); text-align: center; overflow-wrap: anywhere; line-height: 1.15; }
+.qz-hcard .qz-plate, .qz-kart .qz-plate { font-size: 10px; padding: 0 5px; border-left-width: 4px; }
+.qz-hlabel { display: flex; align-items: center; padding: 2px 4px 2px 0; font-size: 11.5px; line-height: 1.2; color: var(--ink-dim); }
+.qz-hlabel.on { color: var(--gold-bright); }
+.qz-hlabel.off { opacity: .45; }
+.qz-cell {
+  min-height: 34px; padding: 4px 2px; cursor: pointer; border-radius: 3px; border: 1px solid rgba(201,164,92,.28); background: rgba(0,0,0,.24);
+  color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; transition: border-color .12s, background .12s;
+}
+.qz-cell:not(:disabled):hover { border-color: var(--gold-bright); background: rgba(201,164,92,.2); }
+.qz-cell.on { border-color: var(--gold); background: rgba(201,164,92,.14); }
+.qz-cell:disabled { cursor: default; opacity: .4; }
+.qz-clash { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qz-kart {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 6px 11px; min-width: 0; border-radius: 8px;
+  border: 1px solid rgba(201,164,92,.45); background: linear-gradient(180deg, rgba(58,80,104,.55), rgba(22,34,47,.7));
+}
+.qz-kart .who { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-dim); }
+.qz-kart b { font-family: var(--serif); font-weight: normal; font-size: 18px; color: var(--gold-bright); text-align: center; overflow-wrap: anywhere; }
+.qz-kart .val { font-size: 21px; font-family: var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.qz-kart .rk { font-size: 11px; color: var(--ink-dim); }
+.qz-kart.win { border-color: #46b36b; background: linear-gradient(180deg, rgba(70,179,107,.32), rgba(22,34,47,.7)); }
+.qz-kart.lose { border-color: rgba(210,74,64,.8); opacity: .8; }
+
 /* ---------- phones: the dock is a bottom sheet ---------- */
 @media (max-width: 700px) {
   .qz-body { padding: 10px 14px 18px; }
@@ -127,5 +160,7 @@
   .qz-il { padding: 10px 6px 9px; }
   .qz-target { font-size: 28px; }
   .qz-big { font-size: 32px; }
+  .qz-cell { min-height: 30px; }
+  .qz-hand { gap: 3px; margin-top: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .qz-card, .qz-il { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .qz-card, .qz-il, .qz-cell { transition: none; } }

@@ -2,7 +2,7 @@
 
 Bu dosya `uv run python -m pipeline metin` ile üretilir; elle düzenlemeyin. Bir metni değiştirmek için yanındaki kaynağa gidin: `tr.js:anahtar` → `web/js/i18n/tr.js`; `dosya.json:yol` → o dosyayı üreten `pipeline/build/` ya da `pipeline/sources/` modülü; `dosya.js:satır` → o satır; `index.html:…` → `web/index.html`. Terimler `docs/SOZLUK.md`'dedir.
 
-Toplam 2261 metin.
+Toplam 2392 metin.
 
 ## Sayfa (index.html)
 
@@ -819,6 +819,140 @@ Toplam 2261 metin.
 - `tr.js:ex.tip`: İpucu: bir grubu seçmek için aşağıdaki grafikte sürükleyin.
 - `tr.js:ex.summary`: {all} {level} içinden {n} · {pop} kişi
 - `tr.js:ex.summarySel`: {n} seçili
+
+## Oyunlar
+
+- `tr.js:quiz.button`: Oyunlar
+- `tr.js:quiz.buttonTitle`: Oyunlar: Türkiye bilginizi haritada sınayın
+- `tr.js:quiz.title`: Oyunlar
+- `tr.js:quiz.kind`: Türkiye'yi ne kadar tanıyorsunuz?
+- `tr.js:quiz.intro`: Dört oyun, hepsi haritadaki gerçek verilerle. Bir oyun seçin.
+- `tr.js:quiz.closeAria`: Oyunları kapat (Esc)
+- `tr.js:quiz.back`: Oyunlar
+- `tr.js:quiz.backTitle`: Oyun listesine dön
+- `tr.js:quiz.sourcesNote`: Sorular haritadaki il verilerinden üretilir (TÜİK, SGK, ESA WorldCover). Her sayının kaynağı Almanak'tadır.
+- `tr.js:quiz.best`: En iyi: {n}
+- `tr.js:quiz.share`: Sonucu paylaş
+- `tr.js:quiz.shared`: Sonuç panoya kopyalandı
+- `tr.js:quiz.shareFailed`: Sonuç kopyalanamadı
+- `tr.js:quiz.again`: Yeniden oyna
+- `tr.js:quiz.next`: Sonraki soru
+- `tr.js:quiz.rank`: 81 il içinde {n}.
+- `tr.js:quiz.persons`: {n} kişi
+- `tr.js:quiz.share.correct`: {n} doğru
+- `tr.js:quiz.share.points`: {score}/{max} puan
+- `tr.js:quiz.stat.population`: Nüfus
+- `tr.js:quiz.stat.gdp`: GSYH
+- `tr.js:quiz.stat.gdpPc`: Kişi başına GSYH
+- `tr.js:quiz.stat.employed`: Sigortalı çalışan
+- `tr.js:quiz.stat.age`: Ortanca yaş
+- `tr.js:quiz.stat.growth`: Nüfus artışı
+- `tr.js:quiz.stat.migration`: Net göç hızı
+- `tr.js:quiz.stat.household`: Ortalama hane büyüklüğü
+- `tr.js:quiz.stat.students`: Üniversite öğrencisi
+- `tr.js:quiz.stat.forest`: Orman payı
+- `tr.js:quiz.stat.crop`: Tarım arazisi payı
+- `tr.js:quiz.ask.population`: Hangi ilin nüfusu daha fazla?
+- `tr.js:quiz.ask.gdp`: Hangi ilin GSYH'si daha büyük?
+- `tr.js:quiz.ask.gdpPc`: Hangi ilde kişi başına GSYH daha yüksek?
+- `tr.js:quiz.ask.employed`: Hangi ilde daha çok sigortalı çalışan var?
+- `tr.js:quiz.ask.age`: Hangi ilin ortanca yaşı daha yüksek?
+- `tr.js:quiz.ask.growth`: Hangi ilin nüfusu {year} bu yana daha hızlı arttı?
+- `tr.js:quiz.ask.migration`: Hangi ilin net göç hızı daha yüksek?
+- `tr.js:quiz.ask.household`: Hangi ilde haneler daha kalabalık?
+- `tr.js:quiz.ask.students`: Hangi ilde daha çok üniversite öğrencisi var?
+- `tr.js:quiz.ask.forest`: Hangi ilde ormanların payı daha yüksek?
+- `tr.js:quiz.ask.crop`: Hangi ilde tarım arazisinin payı daha yüksek?
+- `tr.js:quiz.duel.name`: Hangisi daha büyük?
+- `tr.js:quiz.duel.blurb`: İki il, bir gösterge. Büyük olanı seçin; sorular gittikçe zorlaşır, üç yanlışta oyun biter.
+- `tr.js:quiz.duel.score`: Doğru: {n}
+- `tr.js:quiz.duel.lives`: Kalan hak: {n}
+- `tr.js:quiz.duel.pick`: {name} ilini seç
+- `tr.js:quiz.duel.right`: Doğru!
+- `tr.js:quiz.duel.wrong`: Yanlış.
+- `tr.js:quiz.duel.over`: Oyun bitti
+- `tr.js:quiz.duel.result`: {n} soruyu doğru bildiniz.
+- `tr.js:quiz.duel.newBest`: Yeni rekor!
+- `tr.js:quiz.duel.mapHint`: İli haritadan da seçebilirsiniz.
+- `tr.js:quiz.mystery.name`: Günün ili
+- `tr.js:quiz.mystery.blurb`: İpuçlarından ili bulun ve haritada tıklayın. Her yanlış tahmin uzaklığı, yönü ve yeni bir ipucunu açar. Her gün yeni bir il.
+- `tr.js:quiz.random.name`: Gizli il
+- `tr.js:quiz.mystery.prompt`: Bu il hangisi? Haritada bir ile tıklayın, sonra tahmininizi onaylayın.
+- `tr.js:quiz.mystery.selected`: Seçilen il:
+- `tr.js:quiz.mystery.guess`: Tahmin et
+- `tr.js:quiz.mystery.guesses`: Tahmin {n} / {max}
+- `tr.js:quiz.mystery.clueNo`: İpucu {n}
+- `tr.js:quiz.mystery.locked`: {n}. tahminden sonra açılır
+- `tr.js:quiz.mystery.guessRow`: {km} km {dir}
+- `tr.js:quiz.mystery.guessAria`: {name}: aranan il {km} km {dir} yönünde
+- `tr.js:quiz.mystery.already`: {name} ilini zaten denediniz
+- `tr.js:quiz.mystery.won`: Buldunuz: {name}
+- `tr.js:quiz.mystery.wonIn`: {n}. tahminde bildiniz.
+- `tr.js:quiz.mystery.lost`: Aranan il: {name}
+- `tr.js:quiz.mystery.lostNote`: Altı tahmin de tükendi.
+- `tr.js:quiz.mystery.tomorrow`: Yeni il gece yarısı gelir.
+- `tr.js:quiz.mystery.random`: Rastgele bir il dene
+- `tr.js:quiz.mystery.openIl`: {name} ilini haritada aç
+- `tr.js:quiz.mystery.distNote`: Uzaklıklar il merkezleri arasında, kuş uçuşu ve yaklaşıktır.
+- `tr.js:quiz.clue.land`: Arazi örtüsü
+- `tr.js:quiz.clue.forest`: Orman
+- `tr.js:quiz.clue.crop`: Tarım arazisi
+- `tr.js:quiz.clue.grass`: Otlak
+- `tr.js:quiz.clue.people`: Yaş, hane ve göç
+- `tr.js:quiz.clue.economy`: Ekonomi
+- `tr.js:quiz.clue.topIndustry`: En büyük faaliyet kolu
+- `tr.js:quiz.clue.population`: Nüfus ve üniversite
+- `tr.js:quiz.clue.growth`: {year} bu yana nüfus
+- `tr.js:quiz.clue.uni`: Üniversite
+- `tr.js:quiz.clue.uniValue`: {n} üniversite, {students} öğrenci
+- `tr.js:quiz.clue.last`: Son ipucu
+- `tr.js:quiz.clue.letter`: Adının ilk harfi
+- `tr.js:quiz.clue.letters`: Harf sayısı
+- `tr.js:quiz.dir.n`: kuzeyde
+- `tr.js:quiz.dir.ne`: kuzeydoğuda
+- `tr.js:quiz.dir.e`: doğuda
+- `tr.js:quiz.dir.se`: güneydoğuda
+- `tr.js:quiz.dir.s`: güneyde
+- `tr.js:quiz.dir.sw`: güneybatıda
+- `tr.js:quiz.dir.w`: batıda
+- `tr.js:quiz.dir.nw`: kuzeybatıda
+- `tr.js:quiz.find.name`: Haritada bul
+- `tr.js:quiz.find.blurb`: Adlar haritadan silinir. Sorulan ili bulup tıklayın: on il, her biri için üç deneme.
+- `tr.js:quiz.find.prompt`: Haritada bulun:
+- `tr.js:quiz.find.round`: Soru {n} / {all}
+- `tr.js:quiz.find.points`: Puan: {n}
+- `tr.js:quiz.find.tries`: Kalan deneme: {n}
+- `tr.js:quiz.find.wrong`: Orası {name}.
+- `tr.js:quiz.find.right`: Doğru! +{n} puan
+- `tr.js:quiz.find.missed`: {name} haritada işaretlendi.
+- `tr.js:quiz.find.over`: Oyun bitti
+- `tr.js:quiz.find.result`: {all} ilden {n} tanesini ilk denemede buldunuz.
+- `tr.js:quiz.find.total`: {score} / {max} puan
+- `tr.js:quiz.clash.name`: İl kapışması
+- `tr.js:quiz.clash.blurb`: Dokuz il kartıyla bilgisayara karşı oynayın. Sırayla bir kart ve bir gösterge seçilir; büyük değer iki kartı da alır. En çok kartı toplayan kazanır.
+- `tr.js:quiz.clash.round`: Tur {n} / {all}
+- `tr.js:quiz.clash.score`: Siz {you} · Rakip {rival}
+- `tr.js:quiz.clash.pot`: Ortada {n} kart
+- `tr.js:quiz.clash.lead`: Sıra sizde. Bir kartınızın bir göstergesine tıklayın; o kartla o göstergede kapışırsınız.
+- `tr.js:quiz.clash.defend`: Rakip şu göstergeyle saldırıyor: {stat}. Karşılık vereceğiniz kartı seçin.
+- `tr.js:quiz.clash.cellAria`: {name}, {stat}: {value}
+- `tr.js:quiz.clash.counts`: Desteniz: {you} kart. Rakibin elinde {hand}, destesinde {pile} kart var.
+- `tr.js:quiz.clash.you`: Siz
+- `tr.js:quiz.clash.rival`: Rakip
+- `tr.js:quiz.clash.youTook`: Bu turu siz aldınız: +{n} kart.
+- `tr.js:quiz.clash.rivalTook`: Bu turu rakip aldı: {n} kart.
+- `tr.js:quiz.clash.tie`: Berabere: kartlar ortada bekliyor, sonraki turu alan hepsini toplar.
+- `tr.js:quiz.clash.continue`: Devam
+- `tr.js:quiz.clash.seeResult`: Sonucu gör
+- `tr.js:quiz.clash.won`: Kazandınız!
+- `tr.js:quiz.clash.lost`: Rakip kazandı
+- `tr.js:quiz.clash.draw`: Berabere
+- `tr.js:quiz.clash.result`: Siz {you}, rakip {rival} kart topladı.
+- `tr.js:quiz.clash.record`: Galibiyet: {w} · Yenilgi: {l}
+- `tr.js:quiz.card.household`: Hane büyüklüğü
+- `tr.js:quiz.clash.shareWon`: kazandım
+- `tr.js:quiz.clash.shareLost`: kaybettim
+- `tr.js:quiz.clash.shareDraw`: berabere
 
 ## Mercekler
 

@@ -5,8 +5,8 @@ yükselti ve arazi örtüsü verisinden gelir; şehirlerin üzerinde GSYH ve sig
 verim sancakları durur; kaynaklar gerçek santrallerdir. Otoyollar, demir yolları, limanlar, havalimanları ve simge
 yerler altıgenlerin üzerindedir. Merceklerle haritayı bir sayıya göre boyayabilir, Şehir görünümünde bir şehrin
 semtlerine ve sakinlerine bakabilir, Danışmanlar ile verileri dilimleyebilirsiniz. Her sayı, uygulamadaki
-**Almanak**'ta yayımlayan kuruma kadar izlenebilir. **Oyunlar** bölümünde aynı verilerle oynanan üç küçük bilgi
-oyunu vardır: Günün ili, Hangisi daha büyük? ve Haritada bul.
+**Almanak**'ta yayımlayan kuruma kadar izlenebilir. **Oyunlar** bölümünde aynı verilerle oynanan dört küçük oyun
+vardır: Günün ili, Hangisi daha büyük?, Haritada bul ve bir kart oyunu olan İl kapışması.
 
 Durağan bir sitedir: düz ES modülleri ve Canvas 2D; çerçeve, npm ya da derleme adımı yoktur. Veriler yalnızca
 Python standart kütüphanesini kullanan küçük bir boru hattıyla, API anahtarı gerektirmeyen kamu kaynaklarından

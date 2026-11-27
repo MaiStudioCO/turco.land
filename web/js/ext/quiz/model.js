@@ -9,17 +9,21 @@
 //   feedback(target, guess) → {km, dir, heat, hit}                                 distance hint after a guess
 //   dailyIndex(date, n), todayTR(now), dayNumber(date)                             which il is today's
 //   findRounds(provs, n, rand), findPoints(wrongTries)                             "Haritada bul"
-//   mysteryShare(result), scoreShare(game, score, max)                             texts for the share button
+//   clashStart(provs, rand), clashPlay(s, you, rival, statId), clashWinner(s)      "İl kapışması": the card game
+//   rivalAttack(hand, rand), rivalDefend(hand, statId, rand), strength(p, statId)  how the computer plays it
+//   mysteryShare(result), scoreShare(game, score, max), clashShare(you, rival)     texts for the share button
 import { int, lira, money, pct, popShort } from "../../format.js";
 import { t, ek } from "../../i18n/tr.js";
 
 export const SITE = "https://turco.land/";
 /** Game ids and the value each takes in the URL (#oyun=…). "mystery" is the daily il, "random" a free round of it. */
-export const GAMES = { duel: "hangisi", mystery: "gunun-ili", random: "gizli-il", find: "haritada-bul" };
+export const GAMES = { duel: "hangisi", mystery: "gunun-ili", random: "gizli-il", find: "haritada-bul", clash: "kapisma" };
 export const MAX_GUESSES = 6;
 export const FIND_ROUNDS = 10;
 export const FIND_TRIES = 3;
 export const DUEL_LIVES = 3;
+export const CLASH_SIZE = 9; // cards each, so nine rounds
+export const CLASH_HAND = 3;
 
 const dec1 = (x) => x.toFixed(1).replace(".", ",");
 const signed = (x, body) => (x < 0 ? "−" : "+") + body(Math.abs(x));
@@ -196,6 +200,79 @@ export function findRounds(provs, n, rand) {
 /** Points for a round by the number of wrong clicks before the right one (3 wrong = none). */
 export const findPoints = (wrong) => Math.max(0, FIND_TRIES - wrong);
 
+// --- İl kapışması ------------------------------------------------------------------------------------------------
+// Each side gets nine il cards and holds three. The leader plays a card and names a gösterge; the other side answers
+// with a card of its own; the larger value takes both cards (and any waiting in the middle after a tie). The lead
+// passes to the other side every round, because leading is the stronger seat. Nine rounds; whoever took more
+// cards wins.
+
+/** The göstergeler printed on a card. The larger value always wins. */
+export const CARD_STATS = ["population", "gdp_pc", "median_age", "household", "forest", "crop"];
+const CARD_FMT = { population: popShort, gdp_pc: money, median_age: dec1, household: dec1, forest: (x) => pct(x), crop: (x) => pct(x) };
+/** A card's value for a gösterge, short enough for the card. */
+export const cardValue = (p, statId) => CARD_FMT[statId](p.v[statId]);
+
+export function clashStart(provs, rand, size = CLASH_SIZE) {
+  const cards = findRounds(provs.filter((p) => CARD_STATS.every((id) => id in p.v)), size * 2, rand);
+  const you = cards.slice(0, size), rival = cards.slice(size);
+  return {
+    hand: { you: you.slice(0, CLASH_HAND), rival: rival.slice(0, CLASH_HAND) },
+    pile: { you: you.slice(CLASH_HAND), rival: rival.slice(CLASH_HAND) },
+    won: { you: 0, rival: 0 }, pot: 0, leader: "you", round: 0, rounds: size, over: false, last: null,
+  };
+}
+
+/**
+ * Play a round: your card against the rival's on one gösterge. Changes `s` and returns it: the cards leave the
+ * hands, the winner takes them (with the middle), both sides draw, and s.last = {you, rival, stat, winner, took}
+ * (winner: "you" | "rival" | null for a tie).
+ */
+export function clashPlay(s, you, rival, statId) {
+  s.hand.you = s.hand.you.filter((p) => p !== you);
+  s.hand.rival = s.hand.rival.filter((p) => p !== rival);
+  const a = you.v[statId], b = rival.v[statId];
+  const winner = a > b ? "you" : b > a ? "rival" : null;
+  let took = 0;
+  if (winner) {
+    took = 2 + s.pot;
+    s.won[winner] += took;
+    s.pot = 0;
+  } else s.pot += 2;
+  s.leader = s.leader === "you" ? "rival" : "you";
+  for (const side of ["you", "rival"]) if (s.pile[side].length) s.hand[side].push(s.pile[side].shift());
+  s.round++;
+  s.over = s.round >= s.rounds || !s.hand.you.length || !s.hand.rival.length;
+  s.last = { you, rival, stat: statId, winner, took };
+  return s;
+}
+export const clashWinner = (s) => (s.won.you > s.won.rival ? "you" : s.won.rival > s.won.you ? "rival" : "draw");
+
+/** How good a card is on a gösterge: 1 for the first of the 81 iller, 0 for the last. */
+export const strength = (p, statId, n = 81) => 1 - (p.rank[statId] - 1) / (n - 1);
+
+// The computer never looks at your hand, and it judges where an il ranks about as roughly as a person who knows
+// the country well: `noise` is how far off its sense of a card's standing can be (0 = it knows every rank). At 0.7,
+// simulated players with a fair sense of the rankings win about half their games, and sharper ones about two in three.
+export const RIVAL_NOISE = 0.7;
+/** Leading: the card and gösterge it believes are its strongest. → {card, stat} */
+export function rivalAttack(hand, rand, noise = RIVAL_NOISE) {
+  let best = null;
+  for (const card of hand) {
+    for (const stat of CARD_STATS) {
+      const score = strength(card, stat) + (rand() + rand() - 1) * noise;
+      if (!best || score > best.score) best = { card, stat, score };
+    }
+  }
+  return { card: best.card, stat: best.stat };
+}
+/** Answering: its best card for the gösterge if that card stands a fair chance, else the card it will miss least. */
+export function rivalDefend(hand, statId, rand) {
+  const byStat = [...hand].sort((a, b) => strength(b, statId) - strength(a, statId));
+  if (strength(byStat[0], statId) >= 0.45 + rand() * 0.2) return byStat[0];
+  const best = (p) => Math.max(...CARD_STATS.map((id) => strength(p, id)));
+  return [...hand].sort((a, b) => best(a) - best(b))[0];
+}
+
 // --- sharing -----------------------------------------------------------------------------------------------------
 
 const HEAT_SQUARE = ["🟩", "🟨", "🟧", "🟥"];
@@ -212,4 +289,10 @@ export function mysteryShare({ date, guesses, won, max = MAX_GUESSES }) {
 export function scoreShare(game, score, max = null) {
   const line = game === "find" ? t("quiz.share.points", { score, max }) : t("quiz.share.correct", { n: score });
   return `turco.land · ${t(game === "find" ? "quiz.find.name" : "quiz.duel.name")}\n${line}\n${link(game)}`;
+}
+
+/** The card game's result as text, from your side: cards you took, cards the rival took. */
+export function clashShare(you, rival) {
+  const how = t(you > rival ? "quiz.clash.shareWon" : rival > you ? "quiz.clash.shareLost" : "quiz.clash.shareDraw");
+  return `turco.land · ${t("quiz.clash.name")}\n${you}–${rival} ${how}\n${link("clash")}`;
 }

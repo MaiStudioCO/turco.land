@@ -60,5 +60,17 @@ class ExportTest(unittest.TestCase):
         self.assertIn("turco.land — Türkiye'yi bir strateji haritasında keşfedin", text)
         self.assertIn("`index.html:meta[og:description]`", text)
 
+class ExportCoverageTest(unittest.TestCase):
+    def test_every_tr_key_lands_in_a_section(self):
+        """A tr.js key whose prefix no section lists would be left out of docs/METIN.md without a word."""
+        from pipeline.core import metin
+        root = Path(__file__).resolve().parents[1]
+        listed = {p for _, prefixes in metin.TR_SECTIONS for p in prefixes}
+        keys = metin.tr_strings(root / "web" / "js" / "i18n" / "tr.js")
+        self.assertEqual(sorted({k.split(".")[0] for k in keys} - listed), [])
+        text = (root / "docs" / "METIN.md").read_text(encoding="utf-8")
+        self.assertEqual([k for k in keys if f"`tr.js:{k}`" not in text], [], "run: uv run python -m pipeline metin")
+
+
 if __name__ == "__main__":
     unittest.main()

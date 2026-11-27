@@ -4,10 +4,12 @@
 //   Günün ili            find the il from its figures by clicking the map; each wrong guess gives the distance,
 //                        the direction and one more clue. One il a day, the same for everyone ("Gizli il" = any il).
 //   Haritada bul         the names leave the map (app.setBlindMap); click the il that is asked for.
+//   İl kapışması         a card game against the computer: nine il cards each, a card and a gösterge per round,
+//                        the larger value takes both cards.
 // While a game runs the city banners and hover tooltips are off: they would give the figures away.
 //
-//   app mode "quiz", params {game}   game = "duel" | "mystery" | "random" | "find" (none = the list of games)
-//   URL hash: #oyun=<hangisi | gunun-ili | gizli-il | haritada-bul | menu>
+//   app mode "quiz", params {game}   game = "duel" | "mystery" | "random" | "find" | "clash" (none = the list)
+//   URL hash: #oyun=<hangisi | gunun-ili | gizli-il | haritada-bul | kapisma | menu>
 //   top-bar button "Oyunlar"; app.quiz = {open(game, {seed}), state(), provs} for the console and tests
 // The rules live in model.js (pure, tested in Node); this file is the dock, the map marks and the clicks.
 import { t, ek } from "../../i18n/tr.js";
@@ -15,7 +17,8 @@ import { esc } from "../../format.js";
 import { icon } from "../../ui/icon.js";
 import {
   provinces, rng, duelQuestion, clues, feedback, dirById, dailyIndex, todayTR, findRounds, findPoints, mysteryShare,
-  scoreShare, GAMES, MAX_GUESSES, FIND_ROUNDS, FIND_TRIES, DUEL_LIVES,
+  scoreShare, GAMES, MAX_GUESSES, FIND_ROUNDS, FIND_TRIES, DUEL_LIVES, statById, clashStart, clashPlay, clashWinner,
+  rivalAttack, rivalDefend, cardValue, clashShare, CARD_STATS,
 } from "./model.js";
 
 const STORE = "turco.oyun.v1";
@@ -27,11 +30,13 @@ const GAME_BY_HASH = new Map(Object.entries(GAMES).map(([game, value]) => [value
 const EMBLEM = {
   duel: '<path d="M9 22V12h5v10zM18 22V6h5v16z" fill="currentColor"/>',
   mystery: '<path d="M12.2 12.4a4 4 0 1 1 5.6 3.7c-1 .5-1.6 1.1-1.6 2.3v.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16.2" cy="22.6" r="1.5" fill="currentColor"/>',
+  clash: '<rect x="8.5" y="9" width="9" height="13" rx="1.6" transform="rotate(-12 13 15.5)" fill="currentColor" opacity=".55"/><rect x="14.5" y="9" width="9" height="13" rx="1.6" transform="rotate(10 19 15.5)" fill="currentColor"/>',
   find: '<path d="M16 6.5a6 6 0 0 0-6 6c0 4.4 6 11 6 11s6-6.6 6-11a6 6 0 0 0-6-6zm0 8.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z" fill="currentColor"/>',
 };
 const hexEmblem = (kind, size) =>
   `<svg class="qz-emblem" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 1.5 28.6 8.75v14.5L16 30.5 3.4 23.25V8.75z" fill="var(--qz)" stroke="#120d06" stroke-width="1.2"/><g color="#fbf3dc">${EMBLEM[kind]}</g></svg>`;
-const TONE = { duel: "#b8862e", mystery: "#3a6fb5", find: "#3f9c82" };
+const TONE = { duel: "#b8862e", mystery: "#3a6fb5", find: "#3f9c82", clash: "#a8503f" };
+const CARD_LABEL = { household: "quiz.card.household" }; // a shorter name where the gösterge's own is too long for a card
 
 function readStore() {
   try {
@@ -79,10 +84,11 @@ export function install(app) {
   // marks: owner index → {color, label}. Filled hexes in the il's colour, and its name where `label` is set (the
   // only names on the blind map).
   const marks = new Map();
-  let shapes = null, land = null;
+  let shapes = null, land = null, boxes = null;
   function buildShapes() {
     const { grid } = app.w, owner = app.w.raw.owner, C = grid.corners;
     shapes = new Map();
+    boxes = new Map(); // owner → the il's own bounding box (km), for drawing it on a card
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (let i = 0; i < grid.size; i++) {
       const o = owner[i];
@@ -95,8 +101,38 @@ export function install(app) {
       path.closePath();
       x0 = Math.min(x0, x - grid.R); y0 = Math.min(y0, y - grid.R);
       x1 = Math.max(x1, x + grid.R); y1 = Math.max(y1, y + grid.R);
+      const b = boxes.get(o) || { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      b.x0 = Math.min(b.x0, x - grid.R); b.y0 = Math.min(b.y0, y - grid.R);
+      b.x1 = Math.max(b.x1, x + grid.R); b.y1 = Math.max(b.y1, y + grid.R);
+      boxes.set(o, b);
     }
     land = { x0, y0, x1, y1 };
+  }
+  // The il's outline on its card: every <canvas data-il="plate"> in the panel gets the il's hexes, fitted to it.
+  function drawCards() {
+    const list = root?.querySelectorAll("canvas[data-il]") || [];
+    if (!list.length) return;
+    if (!shapes) buildShapes();
+    const k = Math.min(3, window.devicePixelRatio || 1);
+    for (const cv of list) {
+      const p = byId.get(cv.dataset.il), path = p && shapes.get(p.owner), b = p && boxes.get(p.owner);
+      if (!path || !b) continue;
+      const w = cv.clientWidth || cv.width, h = cv.clientHeight || cv.height;
+      cv.width = Math.round(w * k);
+      cv.height = Math.round(h * k);
+      const ctx = cv.getContext("2d");
+      const sc = Math.min((w - 6) / (b.x1 - b.x0), (h - 6) / (b.y1 - b.y0));
+      ctx.setTransform(k * sc, 0, 0, k * sc, k * (w / 2 - ((b.x0 + b.x1) / 2) * sc), k * (h / 2 - ((b.y0 + b.y1) / 2) * sc));
+      const fill = ctx.createLinearGradient(0, b.y0, 0, b.y1);
+      fill.addColorStop(0, "#f1d690");
+      fill.addColorStop(1, "#9c7633");
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = fill; // the same paint closes the hairlines between neighbouring hexes
+      ctx.lineWidth = 1 / sc;
+      ctx.lineJoin = "round";
+      ctx.fill(path);
+      ctx.stroke(path);
+    }
   }
   const fillLayer = {
     id: "quiz-marks", z: 40, space: "world",
@@ -161,7 +197,7 @@ export function install(app) {
   app.on("mode", ({ name }) => btn?.setAttribute("aria-pressed", String(name === "quiz")));
 
   // --- shell -----------------------------------------------------------------------------------------------------
-  const gameName = (kind) => t(kind === "duel" ? "quiz.duel.name" : kind === "find" ? "quiz.find.name" : kind === "random" ? "quiz.random.name" : "quiz.mystery.name");
+  const gameName = (kind) => t(kind === "duel" ? "quiz.duel.name" : kind === "find" ? "quiz.find.name" : kind === "clash" ? "quiz.clash.name" : kind === "random" ? "quiz.random.name" : "quiz.mystery.name");
   const kindOf = () => (g ? (g.kind === "mystery" && !g.daily ? "random" : g.kind) : null);
 
   function head() {
@@ -174,8 +210,9 @@ export function install(app) {
   }
   function render() {
     if (!root) return;
-    const body = !g ? menuHtml() : g.kind === "duel" ? duelHtml() : g.kind === "find" ? findHtml() : mysteryHtml();
+    const body = !g ? menuHtml() : g.kind === "duel" ? duelHtml() : g.kind === "find" ? findHtml() : g.kind === "clash" ? clashHtml() : mysteryHtml();
     root.innerHTML = `${head()}<div class="qz-body" style="--qz:${TONE[g ? g.kind : "mystery"]}">${body}</div>`;
+    drawCards();
     root.querySelector("[data-focus]")?.focus({ preventScroll: true });
   }
   const actions = (list) => `<div class="qz-actions">${list.filter(Boolean).join("")}</div>`;
@@ -192,6 +229,7 @@ export function install(app) {
         ${card("mystery", t("quiz.mystery.blurb"), daily?.done ? t("quiz.mystery.tomorrow") : "")}
         ${card("duel", t("quiz.duel.blurb"), best(store.best.duel))}
         ${card("find", t("quiz.find.blurb"), best(store.best.find))}
+        ${card("clash", t("quiz.clash.blurb"), store.clash ? t("quiz.clash.record", { w: store.clash.w || 0, l: store.clash.l || 0 }) : "")}
       </div>
       <p class="qz-note">${esc(t("quiz.sourcesNote"))}</p>`;
   }
@@ -386,10 +424,95 @@ export function install(app) {
       ${g.step === "ask" ? "" : actions([button("next", t("quiz.next"), { focus: true })])}`;
   }
 
+  // --- İl kapışması ----------------------------------------------------------------------------------------------
+  // g.view: "pick" (choose a card; as the leader also its gösterge), "reveal" (the two cards side by side), "over".
+  // g.attack: the rival's card and gösterge while it leads (only the gösterge is shown until you answer).
+  function startClash(seed = Date.now()) {
+    clearMap();
+    g = { kind: "clash", s: clashStart(provs, rng(seed)), rand: rng(seed + 1), view: "pick", attack: null };
+    app.setBlindMap("figures");
+    frameLand();
+    render();
+  }
+  function playClash(id, statId) {
+    const { s } = g;
+    const you = s.hand.you.find((p) => p.id === id);
+    if (g.view !== "pick" || !you) return;
+    if (g.attack && statId !== g.attack.stat) return;
+    const rival = g.attack ? g.attack.card : rivalDefend(s.hand.rival, statId, g.rand);
+    clashPlay(s, you, rival, statId);
+    g.attack = null;
+    g.view = "reveal";
+    marks.clear();
+    frameProvs([you, rival]);
+    mark(you, s.last.winner === "you" ? COLOR.hit : s.last.winner ? COLOR.far : COLOR.pick, true);
+    mark(rival, s.last.winner === "rival" ? COLOR.hit : s.last.winner ? COLOR.far : COLOR.pick, true);
+    if (s.over) {
+      const res = clashWinner(s);
+      store.clash ??= { w: 0, l: 0, d: 0 };
+      store.clash[res === "you" ? "w" : res === "rival" ? "l" : "d"]++;
+      writeStore(store);
+    }
+    render();
+  }
+  function nextClash() {
+    const { s } = g;
+    marks.clear();
+    app.setHighlight(null);
+    if (s.over) g.view = "over";
+    else {
+      g.view = "pick";
+      g.attack = s.leader === "rival" ? rivalAttack(s.hand.rival, g.rand) : null;
+    }
+    frameLand(); // back from the two iller of the last round to the whole country
+    app.requestDraw();
+    render();
+  }
+  const cardLabel = (statId) => t(CARD_LABEL[statId] || statById(statId).label);
+  function clashHtml() {
+    const { s } = g;
+    const status = `<div class="qz-status"><span>${esc(t("quiz.clash.round", { n: Math.min(s.round + (g.view === "pick" ? 1 : 0), s.rounds), all: s.rounds }))}</span>
+      <span class="qz-score">${esc(t("quiz.clash.score", { you: s.won.you, rival: s.won.rival }))}</span>
+      <span>${s.pot ? esc(t("quiz.clash.pot", { n: s.pot })) : ""}</span></div>`;
+    const face = (p, w, h) => `<canvas data-il="${p.id}" width="${w}" height="${h}" style="width:${w}px;height:${h}px" aria-hidden="true"></canvas>`;
+    if (g.view === "over") {
+      const res = clashWinner(s);
+      return `<div class="qz-over ${res === "you" ? "won" : res === "rival" ? "lost" : ""}"><h3>${esc(t(res === "you" ? "quiz.clash.won" : res === "rival" ? "quiz.clash.lost" : "quiz.clash.draw"))}</h3>
+        <div class="qz-big">${s.won.you} – ${s.won.rival}</div><p>${esc(t("quiz.clash.result", { you: s.won.you, rival: s.won.rival }))}</p>
+        <p>${esc(t("quiz.clash.record", { w: store.clash?.w || 0, l: store.clash?.l || 0 }))}</p>
+        ${actions([button("again", t("quiz.again"), { focus: true }), button("share", t("quiz.share"))])}</div>`;
+    }
+    if (g.view === "reveal") {
+      const { you, rival, stat, winner, took } = s.last;
+      const side = (p, who, mine) => `<div class="qz-kart${winner ? (winner === (mine ? "you" : "rival") ? " win" : " lose") : ""}">
+        <span class="who">${esc(who)}</span>${face(p, 120, 78)}<span class="qz-plate">${esc(p.id)}</span><b>${esc(p.name)}</b>
+        <span class="val">${esc(cardValue(p, stat))}</span><span class="rk">${esc(t("quiz.rank", { n: p.rank[stat] }))}</span></div>`;
+      const said = winner === "you" ? t("quiz.clash.youTook", { n: took }) : winner === "rival" ? t("quiz.clash.rivalTook", { n: took }) : t("quiz.clash.tie");
+      return `${status}<h3 class="qz-ask">${esc(cardLabel(stat))}</h3>
+        <div class="qz-clash">${side(you, t("quiz.clash.you"), true)}${side(rival, t("quiz.clash.rival"), false)}</div>
+        <p class="qz-feedback${winner === "you" ? " ok" : winner ? " no" : ""}" role="status">${esc(said)}</p>
+        ${actions([button("next", t(s.over ? "quiz.clash.seeResult" : "quiz.clash.continue"), { focus: true })])}`;
+    }
+    const hand = s.hand.you, asked = g.attack?.stat || null;
+    const heads = hand.map((p) => `<div class="qz-hcard">${face(p, 72, 46)}<span class="qz-plate">${esc(p.id)}</span><b>${esc(p.name)}</b></div>`).join("");
+    const rows = CARD_STATS.map((id) => {
+      const off = asked && asked !== id;
+      return `<div class="qz-hlabel${asked === id ? " on" : ""}${off ? " off" : ""}">${esc(cardLabel(id))}</div>${hand.map((p) => {
+        const value = cardValue(p, id);
+        return `<button type="button" class="qz-cell${asked === id ? " on" : ""}" data-act="cell" data-id="${p.id}" data-stat="${id}"${off ? " disabled" : ""} aria-label="${esc(t("quiz.clash.cellAria", { name: p.name, stat: cardLabel(id), value }))}">${esc(value)}</button>`;
+      }).join("")}`;
+    }).join("");
+    return `${status}
+      <p class="qz-prompt">${asked ? t("quiz.clash.defend", { stat: `<b>${esc(cardLabel(asked))}</b>` }) : esc(t("quiz.clash.lead"))}</p>
+      <div class="qz-hand" style="--n:${hand.length}"><div></div>${heads}${rows}</div>
+      <p class="qz-note">${esc(t("quiz.clash.counts", { you: s.pile.you.length, hand: s.hand.rival.length, pile: s.pile.rival.length }))}</p>`;
+  }
+
   // --- navigation, clicks, sharing -------------------------------------------------------------------------------
   function go(game, opts = {}) {
     if (game === "duel") startDuel(opts.seed);
     else if (game === "find") startFind(opts.seed);
+    else if (game === "clash") startClash(opts.seed);
     else if (game === "mystery" || game === "random") startMystery(game === "mystery", opts.seed);
     else {
       clearMap();
@@ -402,6 +525,7 @@ export function install(app) {
   async function share() {
     const text = g.kind === "duel" ? scoreShare("duel", g.score)
       : g.kind === "find" ? scoreShare("find", g.points, g.rounds.length * FIND_TRIES)
+      : g.kind === "clash" ? clashShare(g.s.won.you, g.s.won.rival)
       : mysteryShare({ date: g.date, guesses: g.guesses.map((x) => x.fb), won: g.won });
     try {
       if (app.isMobile() && navigator.share) await navigator.share({ text });
@@ -424,7 +548,8 @@ export function install(app) {
     if (act === "share") return share();
     if (act === "again") return go(kindOf());
     if (act === "pick") return pickDuel(b.dataset.id);
-    if (act === "next") return g.kind === "duel" ? nextDuel() : nextFind();
+    if (act === "next") return g.kind === "duel" ? nextDuel() : g.kind === "clash" ? nextClash() : nextFind();
+    if (act === "cell") return playClash(b.dataset.id, b.dataset.stat);
     if (act === "guess") return guessMystery();
     if (act === "openIl") {
       const owner = g.target.owner;
@@ -440,7 +565,7 @@ export function install(app) {
     if (p && g) {
       if (g.kind === "duel") pickDuel(p.id);
       else if (g.kind === "find") clickFind(p);
-      else clickMystery(p);
+      else if (g.kind !== "clash") clickMystery(p); // the card game is played in the panel
     }
     return true; // a game owns the map's clicks: no il panel opens behind it
   });

@@ -497,5 +497,73 @@ class QuizTest(unittest.TestCase):
         self.assertEqual(out, {"n": 10, "distinct": 10, "same": True, "other": True, "points": [3, 2, 1, 0]})
 
 
+    def test_clash_deal(self):
+        out = self.run_quiz("""
+            const ids = (s) => [...s.hand.you, ...s.pile.you, ...s.hand.rival, ...s.pile.rival].map((p) => p.id);
+            const a = Q.clashStart(provs, Q.rng(1)), b = Q.clashStart(provs, Q.rng(1)), c = Q.clashStart(provs, Q.rng(2));
+            console.log(JSON.stringify({ hands: [a.hand.you.length, a.hand.rival.length], piles: [a.pile.you.length, a.pile.rival.length],
+              distinct: new Set(ids(a)).size, same: String(ids(a)) === String(ids(b)), other: String(ids(a)) !== String(ids(c)),
+              start: [a.leader, a.round, a.rounds, a.pot, a.won.you, a.won.rival, a.over], stats: Q.CARD_STATS }));""")
+        self.assertEqual(out["hands"], [3, 3])
+        self.assertEqual(out["piles"], [6, 6])
+        self.assertEqual(out["distinct"], 18)
+        self.assertTrue(out["same"] and out["other"])
+        self.assertEqual(out["start"], ["you", 0, 9, 0, 0, 0, False])
+        self.assertEqual(len(out["stats"]), 6)
+
+    def test_clash_round(self):
+        out = self.run_quiz("""
+            const fake = (id, pop) => ({ id, name: id, v: { population: pop }, rank: {} });
+            const s = { hand: { you: [by("34"), fake("a", 5), fake("c", 9)], rival: [by("69"), fake("b", 5), fake("d", 1)] },
+              pile: { you: [by("06")], rival: [] }, won: { you: 0, rival: 0 }, pot: 0, leader: "rival", round: 0, rounds: 3, over: false, last: null };
+            const log = [];
+            const snap = () => log.push([s.last.winner, s.last.took, s.won.you, s.won.rival, s.pot, s.leader, s.hand.you.length, s.hand.rival.length, s.round, s.over]);
+            Q.clashPlay(s, s.hand.you[0], s.hand.rival[0], "population"); snap();   // İstanbul beats Bayburt
+            Q.clashPlay(s, s.hand.you[0], s.hand.rival[0], "population"); snap();   // 5 against 5: the cards wait in the middle
+            Q.clashPlay(s, s.hand.you.find((p) => p.id === "c"), s.hand.rival[0], "population"); snap(); // 9 beats 1 and takes the middle too
+            console.log(JSON.stringify({ log, result: Q.clashWinner(s), left: s.hand.you.map((p) => p.id) }));""")
+        # the lead passes to the other side every round, whoever won
+        self.assertEqual(out["log"], [["you", 2, 2, 0, 0, "you", 3, 2, 1, False],
+                                      [None, 0, 2, 0, 2, "rival", 2, 1, 2, False],
+                                      ["you", 4, 6, 0, 0, "you", 1, 0, 3, True]])
+        self.assertEqual(out["result"], "you")
+        self.assertEqual(out["left"], ["06"])  # the game ends after its rounds, whatever is still in a hand
+
+    def test_clash_rival(self):
+        out = self.run_quiz("""
+            const zero = () => 0;
+            const attack = Q.rivalAttack([by("69"), by("34"), by("62")], zero);
+            const strong = Q.rivalDefend([by("69"), by("34"), by("62")], "population", zero);
+            const weakHand = [by("63"), by("47"), by("76")];   // Şanlıurfa, Mardin, Iğdır: little forest
+            const dump = Q.rivalDefend(weakHand, "forest", zero);
+            const best = (p) => Math.max(...Q.CARD_STATS.map((id) => Q.strength(p, id)));
+            const worst = [...weakHand].sort((a, b) => best(a) - best(b))[0];
+            const str = provs.flatMap((p) => Q.CARD_STATS.map((id) => Q.strength(p, id)));
+            // a whole game, the rival's rules on both sides
+            const s = Q.clashStart(provs, Q.rng(9)), rand = Q.rng(10);
+            let guard = 0;
+            while (!s.over && guard++ < 50) {
+              if (s.leader === "you") { const a = Q.rivalAttack(s.hand.you, rand); Q.clashPlay(s, a.card, Q.rivalDefend(s.hand.rival, a.stat, rand), a.stat); }
+              else { const a = Q.rivalAttack(s.hand.rival, rand); Q.clashPlay(s, Q.rivalDefend(s.hand.you, a.stat, rand), a.card, a.stat); }
+            }
+            console.log(JSON.stringify({ attack: [attack.card.id, attack.stat], strong: strong.id, dump: dump.id, worst: worst.id,
+              strength: [Math.min(...str), Math.max(...str), Q.strength(by("34"), "population")],
+              game: [s.round, s.over, s.won.you + s.won.rival + s.pot, s.hand.you.length, s.hand.rival.length] }));""")
+        self.assertEqual(out["attack"], ["34", "population"])  # its strongest card on that card's strongest gösterge
+        self.assertEqual(out["strong"], "34")
+        self.assertEqual(out["dump"], out["worst"])  # nothing good to answer with: it gives up its weakest card
+        self.assertEqual(out["strength"], [0, 1, 1])
+        self.assertEqual(out["game"], [9, True, 18, 0, 0])
+
+    def test_clash_card_values_and_share(self):
+        out = self.run_quiz("""
+            console.log(JSON.stringify({ ankara: Q.CARD_STATS.map((id) => Q.cardValue(by("06"), id)),
+              share: [Q.clashShare(12, 6), Q.clashShare(4, 12), Q.clashShare(8, 8)] }));""")
+        self.assertEqual(out["ankara"], ["5,9 mn", "₺797 bin", "36,4", "2,9", "%10,2", "%41,4"])
+        self.assertEqual(out["share"], ["turco.land · İl kapışması\n12–6 kazandım\nhttps://turco.land/#oyun=kapisma",
+                                        "turco.land · İl kapışması\n4–12 kaybettim\nhttps://turco.land/#oyun=kapisma",
+                                        "turco.land · İl kapışması\n8–8 berabere\nhttps://turco.land/#oyun=kapisma"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -86,6 +86,7 @@ TR_SECTIONS = [
     ("Danışman: Kültür", ("cul",)),
     ("Danışman: Deprem", ("dep",)),
     ("Danışman: Veri kâşifi", ("ex",)),
+    ("Oyunlar", ("quiz",)),
     ("Mercekler", ("lens",)),
 ]
 # web/data file → (section, the top-level keys whose text is shown to readers).
@@ -213,7 +214,7 @@ def export(web_dir: _Path, out: _Path) -> int:
                     items.extend(_texts(doc[r], f"{name}:{r}", r in TEXT_KEYS or name in ("lenses.json", "world.json", "nation.json", "resources.json", "citizens.json", "districts.json", "infrastructure.json")))
     sections["Sayfa (index.html)"] = html_strings(web_dir / "index.html")
     sections["Satır içi metinler (JavaScript)"] = inline_strings(web_dir / "js")
-    order = ["Sayfa (index.html)"] + [t for t, _ in TR_SECTIONS[:4]] + [t for t, _ in TR_SECTIONS[4:15]] + [
+    order = ["Sayfa (index.html)"] + [t for t, _ in TR_SECTIONS[:4]] + [t for t, _ in TR_SECTIONS[4:-1]] + [
         "Mercekler", "Verimler ve sektörler", "Harita katmanları", "Semtler ve rozetler", "Kaynaklar", "Satır içi metinler (JavaScript)"]
     total = sum(len(sections.get(t, [])) for t in order)
     lines = ["# Arayüz metinleri", "",
