@@ -6,7 +6,9 @@ verim sancakları durur; kaynaklar gerçek santrallerdir. Otoyollar, demir yolla
 yerler altıgenlerin üzerindedir. Merceklerle haritayı bir sayıya göre boyayabilir, Şehir görünümünde bir şehrin
 semtlerine ve sakinlerine bakabilir, Danışmanlar ile verileri dilimleyebilirsiniz. Her sayı, uygulamadaki
 **Almanak**'ta yayımlayan kuruma kadar izlenebilir. **Oyunlar** bölümünde aynı verilerle oynanan dört küçük oyun
-vardır: Günün ili, Hangisi daha büyük?, Haritada bul ve bir kart oyunu olan İl kapışması.
+vardır: Günün ili, Hangisi daha büyük?, Haritada bul ve bir kart oyunu olan İl kapışması. **Asistan**, verilerle
+ilgili soruları Claude ile yanıtlar: ziyaretçi kendi Anthropic API anahtarını girer, anahtar tarayıcıda kalır ve
+yalnızca api.anthropic.com adresine gönderilir (sitenin sunucusu yoktur).
 
 Durağan bir sitedir: düz ES modülleri ve Canvas 2D; çerçeve, npm ya da derleme adımı yoktur. Veriler yalnızca
 Python standart kütüphanesini kullanan küçük bir boru hattıyla, API anahtarı gerektirmeyen kamu kaynaklarından

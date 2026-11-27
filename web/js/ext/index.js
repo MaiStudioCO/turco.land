@@ -4,7 +4,8 @@
 // as an error and does not stop the others. Modules are fetched in parallel and installed in list order.
 // layers/: static map layers (roads, rail, ports, simge yerler, migration routes) and their toggles.
 // quiz/: the games (Hangisi daha büyük?, Günün ili, Haritada bul).
-const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./quakes/index.js", "./quiz/index.js"];
+// assistant/: questions answered by Claude with the visitor's own API key (uses the advisors' data model).
+const MODULES = ["./cityView/index.js", "./advisors/index.js", "./layers/index.js", "./quakes/index.js", "./quiz/index.js", "./assistant/index.js"];
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));

@@ -113,5 +113,22 @@ class GamesTest(unittest.TestCase):
             self.assertIn(rel, rels)
         self.assertIn('"./quiz/index.js"', (WEB / "js" / "ext" / "index.js").read_text(encoding="utf-8"))
 
+    def test_assistant_ships_and_is_registered(self):
+        rels = {f.relative_to(WEB).as_posix() for f in site_files()}
+        for name in ("index", "tools", "claude", "markdown", "schema"):
+            self.assertIn(f"js/ext/assistant/{name}.js", rels)
+        self.assertIn("css/assistant.css", rels)
+        self.assertIn('"./assistant/index.js"', (WEB / "js" / "ext" / "index.js").read_text(encoding="utf-8"))
+
+    def test_assistant_talks_to_one_host_only(self):
+        """The visitor's API key may leave the browser for api.anthropic.com and nowhere else."""
+        js = WEB / "js" / "ext" / "assistant"
+        urls = sorted({u for f in js.glob("*.js") for u in re.findall(r"https?://[^\s\"'`)]+", f.read_text(encoding="utf-8"))})
+        self.assertEqual(urls, ["https://api.anthropic.com/v1/messages", "https://platform.claude.com/settings/keys"])
+        client = (js / "claude.js").read_text(encoding="utf-8")
+        self.assertEqual(client.count("fetchImpl("), 1)  # one place sends the key
+        for f in js.glob("*.js"):
+            self.assertNotIn("console.log", f.read_text(encoding="utf-8"), f.name)
+
 if __name__ == "__main__":
     unittest.main()

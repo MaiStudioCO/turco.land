@@ -565,5 +565,290 @@ class QuizTest(unittest.TestCase):
                                         "turco.land · İl kapışması\n8–8 berabere\nhttps://turco.land/#oyun=kapisma"])
 
 
+KIT_SETUP = """
+    import {{ prepareWorld }} from "{world}";
+    import {{ buildData }} from "{data}";
+    import {{ createToolkit, resolveIl }} from "{tools}";
+    import fs from "node:fs";
+    const rd = (n) => JSON.parse(fs.readFileSync(`../data/${{n}}.json`, "utf8"));
+    const raw = {{ world: rd("world"), cities: rd("cities"), states: rd("states"), nation: rd("nation"),
+      counties: rd("counties"), resources: rd("resources"), sources: rd("sources") }};
+    const w = prepareWorld(raw.world, raw.cities, {{ resources: raw.resources }});
+    const d = buildData({{ w, data: raw, cityById: new Map(raw.cities.map((c) => [c.id, c])), lensById: new Map() }});
+    const acts = [];
+    const kit = createToolkit({{ levels: d.levels, states: raw.states, nation: raw.nation, resources: raw.resources,
+      lenses: rd("lenses").lenses, load: async (n) => rd(n), act: (a) => {{ acts.push(a); return true; }} }});
+    const call = async (name, input) => {{ const r = await kit.run(name, input); return {{ ...JSON.parse(r.content), is_error: !!r.is_error }}; }};
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantToolsTest(unittest.TestCase):
+    """The assistant's tools (ext/assistant/tools.js): what the model may look up, answered from the site's data."""
+
+    def run_kit(self, body: str):
+        return js_json(KIT_SETUP.format(world=js_url("world.js"), data=js_url("ext/advisors/core/data.js"),
+                                        tools=js_url("ext/assistant/tools.js")) + body)
+
+    def test_tool_definitions(self):
+        out = self.run_kit("""
+            console.log(JSON.stringify(kit.tools.map((t) => [t.name, !!t.description, t.input_schema.type,
+              t.input_schema.additionalProperties, t.eager_input_streaming, Object.keys(t).sort().join()])));""")
+        self.assertEqual([t[0] for t in out], ["tablo_sorgula", "il_profili", "depremler", "yerler", "goc_akislari", "haritada_goster"])
+        for name, has_desc, kind, extra, eager, keys in out:
+            self.assertEqual([has_desc, kind, extra, eager], [True, "object", False, True], name)
+            self.assertEqual(keys, "description,eager_input_streaming,input_schema,name", name)
+
+    def test_table_query(self):
+        out = self.run_kit("""
+            const top = await call("tablo_sorgula", { duzey: "iller", alanlar: ["population", "gdp_pc"], sirala: "population", limit: 3 });
+            const forest = await call("tablo_sorgula", { duzey: "iller", alanlar: ["forest"], sirala: "forest", limit: 81,
+              filtreler: [{ alan: "forest", islem: ">", deger: 0.5 }] });
+            const ilce = await call("tablo_sorgula", { duzey: "ilceler", alanlar: ["population"], sirala: "population", il: "ankara", limit: 2 });
+            const asc = await call("tablo_sorgula", { duzey: "iller", alanlar: ["population"], sirala: "population", azalan: false, limit: 1 });
+            const named = await call("tablo_sorgula", { duzey: "iller", alanlar: ["median_age"], filtreler: [{ alan: "name", islem: "icerir", deger: "kara" }] });
+            console.log(JSON.stringify({ top, forestN: forest.eslesen, forestMin: Math.min(...forest.satirlar.map((r) => r.forest)),
+              forestRows: forest.satirlar.length, ilce, asc: asc.satirlar[0].ad, named: named.satirlar.map((r) => r.ad).sort(),
+              natPop: raw.nation.nation.population }));""")
+        top = out["top"]
+        self.assertEqual([r["ad"] for r in top["satirlar"]], ["İstanbul", "Ankara", "İzmir"])
+        self.assertEqual(top["eslesen"], 81)
+        self.assertEqual(top["satirlar"][0]["population"], 15754053)
+        self.assertEqual(top["ozet"]["population"]["toplam"], out["natPop"])  # sums come from code, not from the model
+        self.assertIn("kişi", top["birimler"]["population"])
+        self.assertGreater(out["forestMin"], 0.5)
+        self.assertEqual(out["forestN"], out["forestRows"])
+        self.assertEqual(out["ilce"]["eslesen"], 25)  # Ankara's ilçeler
+        self.assertEqual([r["il"] for r in out["ilce"]["satirlar"]], ["Ankara", "Ankara"])
+        self.assertEqual(out["ilce"]["satirlar"][0]["ad"], "Çankaya")
+        self.assertEqual(out["asc"], "Bayburt")
+        self.assertEqual(out["named"], ["Afyonkarahisar", "Ankara", "Karabük", "Karaman"])
+
+    def test_bad_input_is_an_error_the_model_can_read(self):
+        out = self.run_kit("""
+            console.log(JSON.stringify([await call("tablo_sorgula", { duzey: "iller", alanlar: ["income"] }),
+              await call("tablo_sorgula", { duzey: "mahalleler", alanlar: ["population"] }),
+              await call("tablo_sorgula", { alanlar: ["population"] }), await call("il_profili", { il: "Atlantis" }),
+              await call("yok_boyle_arac", {}), await call("tablo_sorgula", { duzey: "iller", alanlar: ["population"], limit: "çok" })]));""")
+        for r in out:
+            self.assertTrue(r["is_error"], r)
+            self.assertTrue(r["hata"], r)
+        self.assertIn("population", out[0]["hata"])  # the answer lists the fields that do exist
+        self.assertIn("Atlantis", out[3]["hata"])
+
+    def test_province_profile(self):
+        out = self.run_kit("""
+            const p = await call("il_profili", { il: "istanbul" });
+            console.log(JSON.stringify({ p, by: [resolveIl(raw.states, "6")?.name, resolveIl(raw.states, "AĞRI")?.name,
+              resolveIl(raw.states, "sanliurfa")?.name, resolveIl(raw.states, " İzmir ")?.name, resolveIl(raw.states, "x") ]}));""")
+        p = out["p"]
+        self.assertEqual([p["ad"], p["plaka"]], ["İstanbul", "34"])
+        self.assertEqual(p["gostergeler"]["population"]["deger"], 15754053)
+        self.assertEqual(p["gostergeler"]["population"]["sira"], 1)
+        self.assertEqual(len(p["gsyh_faaliyet_kollari"]), 11)
+        self.assertTrue(p["universiteler"]["sayi"] > 40)
+        self.assertTrue(any(y["ad"].startswith("İstanbul") for y in p["simge_yerler"]))
+        self.assertTrue(p["en_buyuk_ilceler"][0]["ad"])
+        self.assertEqual(out["by"], ["Ankara", "Ağrı", "Şanlıurfa", "İzmir", None])
+
+    def test_lists(self):
+        out = self.run_kit("""
+            const big = await call("depremler", { en_az_buyukluk: 7 });
+            const izmit = await call("depremler", { il: "Kocaeli", yil_baslangic: 1999, yil_bitis: 1999, sirala: "tarih", limit: 50 });
+            const unesco = await call("yerler", { tur: "unesco" });
+            const uni = await call("yerler", { tur: "universite", il: "06" });
+            const ports = await call("yerler", { tur: "liman", limit: 3 });
+            const plants = await call("yerler", { tur: "santral", limit: 2 });
+            const mig = await call("goc_akislari", { il: "Ankara", limit: 5 });
+            console.log(JSON.stringify({ bigN: big.eslesen, bigMags: big.satirlar.map((r) => r.buyukluk), bigIl: big.satirlar[0].il,
+              izmit: izmit.satirlar.map((r) => [r.tarih, r.buyukluk]), unesco: [unesco.eslesen, unesco.satirlar[0].ad],
+              uni: uni.satirlar.map((r) => r.il), ports: ports.satirlar.map((r) => r.ad), plants: plants.satirlar.map((r) => [r.ad, r.tur]),
+              mig: mig.satirlar.map((r) => [r.iller.includes("Ankara"), r.kisi]) }));""")
+        self.assertTrue(out["bigN"] >= 5)
+        self.assertEqual(out["bigMags"], sorted(out["bigMags"], reverse=True))
+        self.assertTrue(all(m >= 7 for m in out["bigMags"]))
+        self.assertIn(["1999-08-17", 7.6], out["izmit"])
+        self.assertEqual(out["unesco"][0], 22)
+        self.assertTrue(out["uni"] and all(x == "Ankara" for x in out["uni"]))
+        self.assertEqual(out["ports"][0], "Aliağa")
+        self.assertEqual(out["plants"][0], ["Afşin Elbistan Termik Santrali", "Kömür santrali"])
+        self.assertTrue(out["mig"] and all(m[0] for m in out["mig"]))
+        self.assertEqual([m[1] for m in out["mig"]], sorted([m[1] for m in out["mig"]], reverse=True))
+
+    def test_map_action(self):
+        out = self.run_kit("""
+            const r = await call("haritada_goster", { iller: ["Rize", "53", "Narnia", "trabzon"], mercek: "forest" });
+            const bad = await call("haritada_goster", { iller: ["Rize"], mercek: "olmayan" });
+            console.log(JSON.stringify({ r, acts, bad }));""")
+        self.assertEqual(out["acts"][0], {"type": "map", "states": ["53", "61"], "lens": "forest"})
+        self.assertEqual(out["r"]["gosterilen"], ["Rize", "Trabzon"])
+        self.assertEqual(out["r"]["bulunamayan"], ["Narnia"])
+        self.assertTrue(out["bad"]["is_error"])
+
+    def test_system_prompt(self):
+        out = self.run_kit("""
+            const a = kit.system(), b = kit.system();
+            console.log(JSON.stringify({ same: a === b, n: a.length, a }));""")
+        text = out["a"]
+        self.assertTrue(out["same"])  # byte-stable, or the prompt cache never hits
+        self.assertTrue(2500 < out["n"] < 14000, out["n"])
+        for want in ("gdp_pc", "net_migration_rate", "ilceler", "haritada_goster", "forest", "TÜİK", "işsizlik"):
+            self.assertIn(want, text)
+        for bad in ("undefined", "NaN", "[object", "null"):
+            self.assertNotIn(bad, text)
+
+
+CLAUDE_SETUP = """
+    import {{ runTurn, echoContent, ApiError, MODELS, requestBody }} from "{claude}";
+    const sse = (events) => events.map((e) => `event: ${{e.type}}\\ndata: ${{JSON.stringify(e)}}\\n\\n`).join("");
+    const start = (model = "claude-opus-5-5") => ({{ type: "message_start", message: {{ id: "msg_1", type: "message", role: "assistant",
+      model, content: [], stop_reason: null, usage: {{ input_tokens: 10, cache_read_input_tokens: 500, cache_creation_input_tokens: 0, output_tokens: 1 }} }} }});
+    const block = (index, content_block, deltas) => [{{ type: "content_block_start", index, content_block }},
+      ...deltas.map((delta) => ({{ type: "content_block_delta", index, delta }})), {{ type: "content_block_stop", index }}];
+    const end = (stop_reason, output_tokens = 20) => [{{ type: "message_delta", delta: {{ stop_reason }}, usage: {{ output_tokens }} }}, {{ type: "message_stop" }}];
+    const calls = [];
+    // answers each request with the next scripted reply; the body arrives in three ragged chunks, as a network would send it
+    const fakeFetch = (replies) => async (url, init) => {{
+      calls.push({{ url, headers: init.headers, body: JSON.parse(init.body) }});
+      const r = replies.shift();
+      if (r.status) return new Response(JSON.stringify(r.json), {{ status: r.status, headers: {{ "content-type": "application/json" }} }});
+      const text = sse(r), cut = [Math.floor(text.length / 3), Math.floor(text.length / 2)];
+      const enc = new TextEncoder();
+      const body = new ReadableStream({{ start(c) {{ c.enqueue(enc.encode(text.slice(0, cut[0]))); c.enqueue(enc.encode(text.slice(cut[0], cut[1]))); c.enqueue(enc.encode(text.slice(cut[1]))); c.close(); }} }});
+      return new Response(body, {{ status: 200, headers: {{ "content-type": "text/event-stream" }} }});
+    }};
+    const tools = [{{ name: "tablo_sorgula", description: "x", eager_input_streaming: true,
+      input_schema: {{ type: "object", properties: {{ duzey: {{ type: "string" }} }}, required: ["duzey"], additionalProperties: false }} }}];
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantClaudeTest(unittest.TestCase):
+    """The Claude client (ext/assistant/claude.js): the request it sends, the stream it reads, the tool loop."""
+
+    def run_claude(self, body: str):
+        return js_json(CLAUDE_SETUP.format(claude=js_url("ext/assistant/claude.js")) + body)
+
+    def test_turn_with_a_tool_call(self):
+        out = self.run_claude("""
+            const replies = [
+              [start(), ...block(0, { type: "thinking", thinking: "", signature: "" }, [{ type: "signature_delta", signature: "SIG" }]),
+               ...block(1, { type: "text", text: "" }, [{ type: "text_delta", text: "Bakı" }, { type: "text_delta", text: "yorum." }]),
+               ...block(2, { type: "tool_use", id: "toolu_1", name: "tablo_sorgula", input: {} },
+                 [{ type: "input_json_delta", partial_json: '{"duz' }, { type: "input_json_delta", partial_json: 'ey":"iller"}' }]),
+               ...end("tool_use", 30)],
+              [start(), ...block(0, { type: "text", text: "" }, [{ type: "text_delta", text: "İstanbul." }]), ...end("end_turn", 12)],
+            ];
+            const messages = [{ role: "user", content: "En kalabalık il?" }], seen = [], ran = [];
+            const res = await runTurn({ key: "K", model: "claude-opus-5-5", system: "SYS", tools, messages, fetchImpl: fakeFetch(replies),
+              runTool: async (name, input) => { ran.push([name, input]); return { content: '{"ok":1}' }; },
+              onEvent: (e) => seen.push(e.type === "text" ? "text:" + e.text : e.type === "tool" ? "tool:" + e.name + ":" + e.phase : e.type) });
+            console.log(JSON.stringify({ res, messages, seen, ran, n: calls.length, url: calls[0].url, headers: calls[0].headers,
+              body0: { ...calls[0].body, messages: undefined }, second: calls[1].body.messages }));""")
+        self.assertEqual(out["n"], 2)
+        self.assertEqual(out["url"], "https://api.anthropic.com/v1/messages")
+        h = {k.lower(): v for k, v in out["headers"].items()}
+        self.assertEqual(h["x-api-key"], "K")
+        self.assertEqual(h["anthropic-version"], "2026-10-21")
+        self.assertEqual(h["anthropic-dangerous-direct-browser-access"], "true")
+        self.assertEqual(h["anthropic-beta"], "server-side-fallback-2026-07-01")
+        b = out["body0"]
+        self.assertEqual([b["model"], b["stream"], b["fallbacks"], b["output_config"]], ["claude-opus-5-5", True, "default", {"effort": "medium"}])
+        self.assertEqual(b["system"], [{"type": "text", "text": "SYS", "cache_control": {"type": "ephemeral"}}])
+        self.assertNotIn("thinking", b)  # always on for these models; any explicit off-switch is a 400
+        self.assertNotIn("temperature", b)
+        self.assertNotIn("tool_choice", b)
+        self.assertTrue(b["max_tokens"] >= 16000)
+        # the assistant turn goes back exactly as it came (thinking block with its signature), then every tool result in one user message
+        self.assertEqual(out["second"], [
+            {"role": "user", "content": "En kalabalık il?"},
+            {"role": "assistant", "content": [{"type": "thinking", "thinking": "", "signature": "SIG"}, {"type": "text", "text": "Bakıyorum."},
+                                               {"type": "tool_use", "id": "toolu_1", "name": "tablo_sorgula", "input": {"duzey": "iller"}}]},
+            {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": '{"ok":1}'}]}])
+        self.assertEqual(out["messages"][-1], {"role": "assistant", "content": [{"type": "text", "text": "İstanbul."}]})
+        self.assertEqual(out["ran"], [["tablo_sorgula", {"duzey": "iller"}]])
+        self.assertEqual(out["seen"], ["text:Bakı", "text:yorum.", "tool:tablo_sorgula:start", "tool:tablo_sorgula:done", "text:İstanbul."])
+        self.assertEqual(out["res"]["stop"], "end_turn")
+        self.assertEqual(out["res"]["usage"], {"input": 20, "cache_read": 1000, "cache_write": 0, "output": 42})
+
+    def test_api_error_is_typed(self):
+        out = self.run_claude("""
+            const tryIt = async (reply) => { try {
+              await runTurn({ key: "K", model: "claude-opus-5-5", system: "S", tools, messages: [{ role: "user", content: "x" }],
+                fetchImpl: fakeFetch([reply]), runTool: async () => ({ content: "{}" }) });
+              return "no error"; } catch (e) { return [e instanceof ApiError, e.status, e.kind, e.message]; } };
+            console.log(JSON.stringify([
+              await tryIt({ status: 401, json: { type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } } }),
+              await tryIt({ status: 429, json: { type: "error", error: { type: "rate_limit_error", message: "slow down" } } }),
+              await tryIt([start(), { type: "error", error: { type: "overloaded_error", message: "Overloaded" } }])]));""")
+        self.assertEqual(out[0], [True, 401, "authentication_error", "invalid x-api-key"])
+        self.assertEqual(out[1][:3], [True, 429, "rate_limit_error"])
+        self.assertEqual(out[2][2], "overloaded_error")  # an error event in the middle of a stream
+
+    def test_broken_or_cut_tool_input_never_runs(self):
+        out = self.run_claude("""
+            const ran = [];
+            const turn = async (replies) => { const messages = [{ role: "user", content: "x" }];
+              const res = await runTurn({ key: "K", model: "claude-haiku-5-5", system: "S", tools, messages, fetchImpl: fakeFetch(replies),
+                runTool: async (n, i) => { ran.push(i); return { content: "{}" }; } });
+              return { stop: res.stop, last: messages.at(-1), n: messages.length }; };
+            const bad = await turn([[start(), ...block(0, { type: "tool_use", id: "t1", name: "tablo_sorgula", input: {} }, [{ type: "input_json_delta", partial_json: '{"duzey": iller' }]), ...end("tool_use")],
+              [start(), ...block(0, { type: "text", text: "" }, [{ type: "text_delta", text: "ok" }]), ...end("end_turn")]]);
+            const badResult = calls[1].body.messages[2].content[0];
+            const missing = await turn([[start(), ...block(0, { type: "tool_use", id: "t2", name: "tablo_sorgula", input: {} }, [{ type: "input_json_delta", partial_json: '{}' }]), ...end("tool_use")],
+              [start(), ...block(0, { type: "text", text: "" }, [{ type: "text_delta", text: "ok" }]), ...end("end_turn")]]);
+            const missingResult = calls[3].body.messages[2].content[0];
+            const cut = await turn([[start(), ...block(0, { type: "tool_use", id: "t3", name: "tablo_sorgula", input: {} }, [{ type: "input_json_delta", partial_json: '{"duzey":"iller"}' }]), ...end("max_tokens")]]);
+            console.log(JSON.stringify({ ran, bad: bad.stop, badResult, missingResult, cut, haiku: [calls[0].body.fallbacks ?? null, calls[0].headers["anthropic-beta"] ?? null] }));""")
+        self.assertEqual(out["ran"], [])
+        self.assertEqual(out["bad"], "end_turn")
+        self.assertTrue(out["badResult"]["is_error"])
+        self.assertEqual(json.loads(out["badResult"]["content"]), {"INVALID_JSON": '{"duzey": iller'})
+        self.assertTrue(out["missingResult"]["is_error"])  # valid JSON that misses a required field
+        self.assertIn("duzey", out["missingResult"]["content"])
+        self.assertEqual(out["cut"]["stop"], "max_tokens")
+        # the cut-off call is still answered, so the conversation stays valid for the next question
+        self.assertEqual(out["cut"]["last"]["content"][0]["tool_use_id"], "t3")
+        self.assertTrue(out["cut"]["last"]["content"][0]["is_error"])
+        self.assertEqual(out["haiku"], [None, None])  # no server-side fallback on Haiku
+
+    def test_refusal_and_fallback_echo(self):
+        out = self.run_claude("""
+            const messages = [{ role: "user", content: "x" }];
+            const res = await runTurn({ key: "K", model: "claude-opus-5-5", system: "S", tools, messages,
+              fetchImpl: fakeFetch([[start(), ...end("refusal")]]), runTool: async () => ({ content: "{}" }) });
+            const fb = { type: "fallback", from: { model: "a" }, to: { model: "b" } };
+            console.log(JSON.stringify({ stop: res.stop, echo: echoContent([{ type: "thinking", thinking: "", signature: "S" }, { type: "text", text: "yarım" },
+              { type: "tool_use", id: "t", name: "n", input: {} }, fb, { type: "thinking", thinking: "", signature: "S2" }, { type: "text", text: "tam" },
+              { type: "tool_use", id: "u", name: "n", input: {} }]), plain: echoContent([{ type: "text", text: "a" }]).content,
+              models: MODELS.map((m) => m.id), body: requestBody({ model: "claude-sonnet-5-5", system: "S", tools, messages: [] }).fallbacks }));""")
+        self.assertEqual(out["stop"], "refusal")
+        self.assertEqual([b["type"] for b in out["echo"]["content"]], ["text", "fallback", "thinking", "text", "tool_use"])
+        self.assertEqual([c["id"] for c in out["echo"]["calls"]], ["u"])  # a call made before the model switch is not run
+        self.assertEqual(out["plain"], [{"type": "text", "text": "a"}])
+        self.assertEqual(out["models"], ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"])
+        self.assertEqual(out["body"], "default")
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantMarkdownTest(unittest.TestCase):
+    def test_markdown_is_escaped_and_small(self):
+        out = js_json(f"""
+            import {{ renderMarkdown as md }} from "{js_url("ext/assistant/markdown.js")}";
+            console.log(JSON.stringify([md("**Kalın** ve <script>alert(1)</script> & `kod`"), md("- bir\\n- iki\\n\\n1. üç\\n2. dört"),
+              md("| İl | Nüfus |\\n|---|---:|\\n| Rize | 350 bin |"), md("ilk satır\\nikinci satır\\n\\nyeni paragraf"),
+              md("## Başlık\\nmetin"), md("[bağlantı](javascript:alert(1)) [site](https://turco.land/)"), md(""), md("*eğik* ve **kalın**, 3 * 4 * 5")]));""")
+        self.assertEqual(out[0], "<p><b>Kalın</b> ve &lt;script&gt;alert(1)&lt;/script&gt; &amp; <code>kod</code></p>")
+        self.assertEqual(out[1], "<ul><li>bir</li><li>iki</li></ul><ol><li>üç</li><li>dört</li></ol>")
+        self.assertEqual(out[2], '<div class="ai-table"><table><thead><tr><th>İl</th><th class="num">Nüfus</th></tr></thead>'
+                                 '<tbody><tr><td>Rize</td><td class="num">350 bin</td></tr></tbody></table></div>')
+        self.assertEqual(out[3], "<p>ilk satır<br>ikinci satır</p><p>yeni paragraf</p>")
+        self.assertEqual(out[4], "<h4>Başlık</h4><p>metin</p>")
+        self.assertNotIn("<a", out[5])  # links stay text: nothing the model writes becomes clickable
+        self.assertIn("javascript:alert(1)", out[5])
+        self.assertEqual(out[6], "")
+        self.assertEqual(out[7], "<p><i>eğik</i> ve <b>kalın</b>, 3 * 4 * 5</p>")  # a lone asterisk is just an asterisk
+
+
 if __name__ == "__main__":
     unittest.main()

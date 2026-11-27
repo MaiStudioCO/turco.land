@@ -2,7 +2,7 @@
 
 Bu dosya `uv run python -m pipeline metin` ile üretilir; elle düzenlemeyin. Bir metni değiştirmek için yanındaki kaynağa gidin: `tr.js:anahtar` → `web/js/i18n/tr.js`; `dosya.json:yol` → o dosyayı üreten `pipeline/build/` ya da `pipeline/sources/` modülü; `dosya.js:satır` → o satır; `index.html:…` → `web/index.html`. Terimler `docs/SOZLUK.md`'dedir.
 
-Toplam 2392 metin.
+Toplam 2523 metin.
 
 ## Sayfa (index.html)
 
@@ -953,6 +953,67 @@ Toplam 2392 metin.
 - `tr.js:quiz.clash.shareWon`: kazandım
 - `tr.js:quiz.clash.shareLost`: kaybettim
 - `tr.js:quiz.clash.shareDraw`: berabere
+
+## Asistan
+
+- `tr.js:ai.button`: Asistan
+- `tr.js:ai.buttonTitle`: Asistan: verileri kendi sorularınızla sorun (kendi Claude anahtarınızla)
+- `tr.js:ai.title`: Asistan
+- `tr.js:ai.new`: Yeni sohbet başlat
+- `tr.js:ai.newShort`: Yeni sohbet
+- `tr.js:ai.settings`: Anahtar
+- `tr.js:ai.settingsTitle`: API anahtarı ve model
+- `tr.js:ai.closeAria`: Asistanı kapat (Esc)
+- `tr.js:ai.logAria`: Sohbet
+- `tr.js:ai.placeholder`: Türkiye hakkında bir soru sorun
+- `tr.js:ai.send`: Gönder
+- `tr.js:ai.stop`: Durdur
+- `tr.js:ai.foot`: Yanıtları Claude yazar; sayılar haritadaki verilerden okunur. Önemli bir sayıyı Almanak'tan doğrulayın.
+- `tr.js:ai.intro`: İller, şehirler ve ilçeler hakkında aklınıza geleni sorun. Asistan sayıları haritadaki verilerden okur ve illeri haritada gösterir.
+- `tr.js:ai.suggest.1`: En kalabalık beş il hangileri?
+- `tr.js:ai.suggest.2`: Orman oranı en yüksek iller hangileri? Haritada göster.
+- `tr.js:ai.suggest.3`: Rize ile Şanlıurfa'yı karşılaştır.
+- `tr.js:ai.suggest.4`: 1999'dan bugüne en büyük depremler hangileri?
+- `tr.js:ai.thinking`: Düşünüyor
+- `tr.js:ai.stopped`: Durduruldu.
+- `tr.js:ai.stop.refusal`: Model bu isteği yanıtlamadı.
+- `tr.js:ai.stop.length`: Yanıt uzunluk sınırına takıldı ve yarıda kaldı.
+- `tr.js:ai.stop.steps`: Bu soru çok fazla adım gerektirdi; soruyu daraltmayı deneyin.
+- `tr.js:ai.usage`: {input} girdi, {output} çıktı jetonu
+- `tr.js:ai.retry`: Yeniden dene
+- `tr.js:ai.tool.table.iller`: İller tablosu
+- `tr.js:ai.tool.table.sehirler`: Şehirler tablosu
+- `tr.js:ai.tool.table.ilceler`: İlçeler tablosu
+- `tr.js:ai.tool.profile`: İl profili: {il}
+- `tr.js:ai.tool.quakes`: Depremler
+- `tr.js:ai.tool.places`: Haritadaki yerler
+- `tr.js:ai.tool.migration`: Göç akışları
+- `tr.js:ai.tool.map`: Harita
+- `tr.js:ai.err.network`: Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.
+- `tr.js:ai.err.key`: Anahtar kabul edilmedi. Anahtarı kontrol edip yeniden kaydedin.
+- `tr.js:ai.err.permission`: Bu anahtarın bu modeli kullanma izni yok.
+- `tr.js:ai.err.model`: Seçili model bu anahtarla kullanılamıyor.
+- `tr.js:ai.err.rate`: Hız sınırına takıldınız. Biraz bekleyip yeniden deneyin.
+- `tr.js:ai.err.busy`: Claude şu anda çok yoğun. Biraz sonra yeniden deneyin.
+- `tr.js:ai.err.dropped`: Bağlantı yanıtın ortasında koptu.
+- `tr.js:ai.err.credit`: Anthropic hesabınızda kredi kalmamış görünüyor.
+- `tr.js:ai.err.request`: İstek kabul edilmedi.
+- `tr.js:ai.setup.title`: Kendi Claude anahtarınızla sorun
+- `tr.js:ai.setup.intro`: Asistan, yanıtları Anthropic'in Claude modeliyle üretir. Bunun için kendi API anahtarınız gerekir; kullanım ücreti doğrudan Anthropic hesabınıza yansır.
+- `tr.js:ai.setup.local`: Anahtarınız yalnızca bu tarayıcıda saklanır ve yalnızca api.anthropic.com adresine gönderilir. turco.land'in sunucusu yoktur; anahtarınızı göremez.
+- `tr.js:ai.setup.sent`: Sorularınız ve yanıt için okunan veriler Anthropic'e gider.
+- `tr.js:ai.setup.limit`: Harcama sınırı olan, yalnızca bunun için açılmış bir anahtar kullanmanızı öneririz.
+- `tr.js:ai.setup.keyLabel`: Anthropic API anahtarı
+- `tr.js:ai.setup.keySaved`: Kayıtlı anahtar kullanılıyor
+- `tr.js:ai.setup.keep`: Bu tarayıcıda hatırla. İşaretlemezseniz sekmeyi kapatınca silinir.
+- `tr.js:ai.setup.model`: Model
+- `tr.js:ai.setup.save`: Kaydet
+- `tr.js:ai.setup.forget`: Anahtarı sil
+- `tr.js:ai.setup.where`: Anahtar nereden alınır?
+- `tr.js:ai.setup.empty`: Önce bir anahtar girin.
+- `tr.js:ai.model.opus`: en yetenekli
+- `tr.js:ai.model.sonnet`: hızlı ve dengeli
+- `tr.js:ai.model.haiku`: en hızlı, en ucuz
 
 ## Mercekler
 
@@ -2290,6 +2351,79 @@ Toplam 2392 metin.
 - `ext/advisors/views/explorer.js:137`: içerir
 - `ext/advisors/views/explorer.js:239`: ) ? esc(f.label.replace(/ \(çalışan\)$/,
 - `ext/advisors/views/land.js:54`: Türkiye
+- `ext/assistant/claude.js:150`: Yanıt yarıda kesildi; bu araç çalıştırılmadı.
+- `ext/assistant/claude.js:179`: Girdi hatalı: ${problems.join("; ")}.
+- `ext/assistant/schema.js:12`: ${at}: nesne olmalı
+- `ext/assistant/schema.js:26`: ${at}: liste olmalı
+- `ext/assistant/schema.js:27`: ${at}: en çok ${schema.maxItems} öğe
+- `ext/assistant/schema.js:31`: ${at}: metin olmalı
+- `ext/assistant/schema.js:32`: ${at}: true ya da false olmalı
+- `ext/assistant/schema.js:33`: ${at}: sayı olmalı
+- `ext/assistant/schema.js:34`: ${at}: tam sayı olmalı
+- `ext/assistant/schema.js:35`: ${at}: ${type.join(" ya da ")} olmalı
+- `ext/assistant/schema.js:36`: ${at}: şunlardan biri olmalı: ${schema.enum.join(", ")}
+- `ext/assistant/schema.js:38`: ${at}: en çok ${schema.maximum}
+- `ext/assistant/tools.js:22`: oran, 0–1 arası (0,102 = %10,2)
+- `ext/assistant/tools.js:35`: İl, şehir ya da ilçe tablosunu sorgular: istenen göstergeleri getirir, sıralar, süzer ve eşleşen bütün satırlar için toplam, basit ortalama, en küçük ve en büyük değeri hesaplar. Sıralama, karşılaştırma, \"en çok / en az\", toplam ve ortalama sorularında bunu kullan; sayıları kendin toplama.
+- `ext/assistant/tools.js:37`: Hangi tablo: iller (81 il), sehirler (141 şehir) ya da ilceler (973 ilçe).
+- `ext/assistant/tools.js:38`: Getirilecek göstergelerin anahtarları (sistem iletisindeki listeden), örneğin [\"population\", \"gdp_pc\"].
+- `ext/assistant/tools.js:39`: Sıralanacak göstergenin anahtarı. Verilmezse satırlar ada göre gelir.
+- `ext/assistant/tools.js:40`: Büyükten küçüğe sırala (varsayılan true).
+- `ext/assistant/tools.js:41`: En çok kaç satır dönsün (varsayılan 10). Özet her zaman eşleşen bütün satırları kapsar.
+- `ext/assistant/tools.js:42`: Yalnızca bu ilin satırları (ad ya da plaka). Şehir ve ilçe tablolarında bir ilin içine bakmak için.
+- `ext/assistant/tools.js:44`: Satır süzgeçleri; hepsi birden sağlanmalı.
+- `ext/assistant/tools.js:48`: Gösterge anahtarı ya da ad için \"name\".
+- `ext/assistant/tools.js:49`: Karşılaştırma; \"icerir\" yalnızca metinler içindir.
+- `ext/assistant/tools.js:50`: Karşılaştırılacak değer. Oranlar 0–1 arasıdır.
+- `ext/assistant/tools.js:56`: Bir ilin bütün göstergelerini 81 il içindeki sırasıyla, GSYH'nin ve sigortalı çalışanların faaliyet kollarına dağılımını, üniversitelerini, arazi örtüsünü, santrallerini, limanlarını, havalimanlarını, simge yerlerini, en büyük ilçelerini, deprem özetini ve en büyük göç akışlarını getirir. Tek bir il hakkındaki sorularda ve iki ili ayrıntılı karşılaştırırken kullan.
+- `ext/assistant/tools.js:57`: İlin adı ya da plaka kodu, örneğin \"Rize\" ya da \"53\".
+- `ext/assistant/tools.js:59`: 1900'den bugüne 4 ve üzeri büyüklükteki depremleri arar (USGS kataloğu). Büyüklüğe ya da tarihe göre sıralı döner.
+- `ext/assistant/tools.js:61`: Yalnızca bu ile yazılan depremler (ad ya da plaka).
+- `ext/assistant/tools.js:62`: En az bu büyüklükte (örneğin 6).
+- `ext/assistant/tools.js:63`: Bu yıldan itibaren.
+- `ext/assistant/tools.js:64`: Bu yıla kadar (dâhil).
+- `ext/assistant/tools.js:65`: buyukluk (varsayılan) ya da tarih (en yeni önce).
+- `ext/assistant/tools.js:66`: En çok kaç deprem dönsün (varsayılan 10).
+- `ext/assistant/tools.js:69`: Haritadaki yerleri listeler: UNESCO Dünya Mirası alanları, millî parklar, en büyük üniversiteler, büyük santraller, limanlar ya da havalimanları. Büyükten küçüğe sıralı döner.
+- `ext/assistant/tools.js:72`: Yalnızca bu ildekiler (ad ya da plaka).
+- `ext/assistant/tools.js:73`: En çok kaç yer dönsün (varsayılan 20).
+- `ext/assistant/tools.js:76`: İller arasındaki en büyük göç akışlarını getirir (TÜİK, iki yönde taşınan kişi sayısı; en büyük 40 il çifti).
+- `ext/assistant/tools.js:77`: Yalnızca bu ilin yer aldığı akışlar (ad ya da plaka).
+- `ext/assistant/tools.js:77`: En çok kaç akış dönsün (varsayılan 10).
+- `ext/assistant/tools.js:79`: Ziyaretçinin haritasında illeri işaretler ve onlara yaklaşır; istenirse haritayı bir mercekle boyar. Yanıtın belirli illerle ilgili olduğunda kullan.
+- `ext/assistant/tools.js:81`: İşaretlenecek iller (ad ya da plaka). Boş liste işaretleri kaldırır.
+- `ext/assistant/tools.js:82`: Haritayı boyayacak merceğin kimliği (sistem iletisindeki listeden) ya da merceği kapatmak için \"yok\".
+- `ext/assistant/tools.js:103`: "${ref}" adında bir il bulunamadı. İl adını ya da plaka kodunu (01–81) kullan.
+- `ext/assistant/tools.js:115`: Bu tabloda şu göstergeler yok: ${unknown.join(", ")}. Var olanlar: ${known()}.
+- `ext/assistant/tools.js:128`: bir metin alanı: yalnızca
+- `ext/assistant/tools.js:133`: "${f.alan}" için sayı gerekir; "${f.deger}" bir sayı değil.
+- `ext/assistant/tools.js:164`: basit_ortalama satırların düz ortalamasıdır; nüfus ağırlıklı değildir.
+- `ext/assistant/tools.js:195`: sira: 81 il içinde büyükten küçüğe (1 = en yüksek değer)
+- `ext/assistant/tools.js:201`: UNESCO Dünya Mirası
+- `ext/assistant/tools.js:201`: Üniversite
+- `ext/assistant/tools.js:300`: "${input.mercek}" adında bir mercek yok. Var olanlar: ${(ctx.lenses || []).map((l) => l.id).join(", ")}.
+- `ext/assistant/tools.js:306`: Harita şu anda güncellenemedi.
+- `ext/assistant/tools.js:313`: "${name}" adında bir araç yok.
+- `ext/assistant/tools.js:315`: Girdi hatalı: ${problems.join("; ")}.
+- `ext/assistant/tools.js:319`: Veri okunamadı (${err?.message || err}).
+- `ext/assistant/tools.js:333`: Sen turco.land'in veri asistanısın. turco.land, Türkiye'yi gerçek kamu verileriyle bir strateji oyunu haritası gibi gösteren bir sitedir; ziyaretçi sana Türkiye'nin illeri, şehirleri ve ilçeleri hakkında soru sorar.
+- `ext/assistant/tools.js:335`: Nasıl çalışırsın
+- `ext/assistant/tools.js:336`: - Sayıları araçlardan al; ezberden sayı verme. Sıralama, toplam ve ortalama için tablo_sorgula'nın sıraladığı satırları ve \"ozet\" alanını kullan, kendin toplama.
+- `ext/assistant/tools.js:337`: - Bir şey verilerde yoksa bunu açıkça söyle ve eldeki en yakın göstergeyi öner. Verilerde olmayanlar: gelir, kira, konut fiyatı ve işsizlik; seçim ve siyaset, askerî konular, etnik köken, dil ve din.
+- `ext/assistant/tools.js:338`: - Yanıtın belirli illerle ilgiliyse haritada_goster ile onları haritada işaretle; soru bir merceğin gösterdiği konuysa merceği de aç.
+- `ext/assistant/tools.js:339`: - Türkçe yaz ve sayıları Türkçe biçimde ver: 1.234,5, %12,3, ₺1,2 milyar. Kısa ve net ol; işe yarıyorsa küçük bir tablo ya da madde listesi kullan, başlık kullanma.
+- `ext/assistant/tools.js:340`: - Araçlardan oranlar 0–1 arası gelir (0,102 = %10,2), net göç hızı binde (‰) olarak gelir, para değerleri Türk lirasıdır (cari fiyatlarla).
+- `ext/assistant/tools.js:341`: - Verinin dönemini ve kaynağını yanıtta bir kez belirt. \"Sigortalı çalışan\" yalnızca SGK 4/1-a kapsamındakilerdir; toplam istihdam değildir.
+- `ext/assistant/tools.js:343`: tablo_sorgula için tablolar ve gösterge anahtarları
+- `ext/assistant/tools.js:345`: - sehirler (141 şehir: il merkezleri ve nüfusu 100 bini aşan bazı ilçe merkezleri; il merkezlerinin sayıları il genelidir): ${fieldList("metros")}
+- `ext/assistant/tools.js:346`: - ilceler (973 ilçe): ${fieldList("counties")}
+- `ext/assistant/tools.js:348`: Öteki araçlar
+- `ext/assistant/tools.js:349`: - il_profili: bir ilin her şeyi (sıralar, faaliyet kolları, üniversiteler, santraller, limanlar, havalimanları, simge yerler, ilçeler, depremler, göç).
+- `ext/assistant/tools.js:350`: - depremler: 1900'den bugüne 4 ve üzeri büyüklükteki depremler (USGS).
+- `ext/assistant/tools.js:352`: - goc_akislari: iller arası en büyük göç akışları.
+- `ext/assistant/tools.js:355`: Türkiye geneli
+- `ext/assistant/tools.js:356`: - Nüfus ${int(n.population)}; sigortalı çalışan ${int(n.employed)}; GSYH ${money(n.gdp)} (${n.gdp_year}); kişi başına GSYH ₺${int(n.gdp_per_capita)}.
+- `ext/assistant/tools.js:357`: - Dönem ve kaynak: ${nation.vintage}; ${nation.gdp_vintage}. Nüfus ve göç TÜİK'ten, çalışan sayıları SGK'den, arazi örtüsü ESA WorldCover'dan gelir.
 - `ext/cityView/citizens.js:19`: çalışan
 - `ext/cityView/citizens.js:19`: çalışandan
 - `ext/cityView/citizens.js:20`: kişi

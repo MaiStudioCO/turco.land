@@ -87,6 +87,7 @@ TR_SECTIONS = [
     ("Danışman: Deprem", ("dep",)),
     ("Danışman: Veri kâşifi", ("ex",)),
     ("Oyunlar", ("quiz",)),
+    ("Asistan", ("ai",)),
     ("Mercekler", ("lens",)),
 ]
 # web/data file → (section, the top-level keys whose text is shown to readers).
