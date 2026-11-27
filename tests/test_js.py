@@ -370,5 +370,132 @@ class AdvisorDataTest(unittest.TestCase):
         self.assertEqual(out["sameSub"], [])  # "İstanbul İstanbul": a city's province suffix only when it differs
 
 
+QUIZ_SETUP = """
+    import * as Q from "{model}";
+    import fs from "node:fs";
+    const rd = (n) => JSON.parse(fs.readFileSync(`../data/${{n}}.json`, "utf8"));
+    const provs = Q.provinces(rd("states"), rd("cities"), rd("nation"));
+    const by = (id) => provs.find((p) => p.id === id);
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class QuizTest(unittest.TestCase):
+    """The games' rules (ext/quiz/model.js): question making, distance hints, the daily il, share text."""
+
+    def run_quiz(self, body: str):
+        return js_json(QUIZ_SETUP.format(model=js_url("ext/quiz/model.js")) + body)
+
+    def test_provinces_have_every_stat(self):
+        out = self.run_quiz("""
+            console.log(JSON.stringify({ n: provs.length, stats: Q.STATS.map((s) => s.id),
+              missing: provs.flatMap((p) => Q.STATS.filter((s) => !Number.isFinite(p.v[s.id])).map((s) => p.name + ":" + s.id)),
+              noPlace: provs.filter((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y)).map((p) => p.name),
+              istRank: by("34").rank.population, ank: [by("06").name, by("06").idx] }));""")
+        self.assertEqual(out["n"], 81)
+        self.assertGreaterEqual(len(out["stats"]), 8)
+        self.assertEqual(out["missing"], [])
+        self.assertEqual(out["noPlace"], [])
+        self.assertEqual(out["istRank"], 1)
+        self.assertEqual(out["ank"], ["Ankara", 5])
+
+    def test_rng_repeats_for_a_seed(self):
+        out = self.run_quiz("""
+            const a = Q.rng(7), b = Q.rng(7), c = Q.rng(8);
+            const xs = [a(), a(), a()], ys = [b(), b(), b()], zs = [c(), c(), c()];
+            console.log(JSON.stringify({ same: String(xs) === String(ys), other: String(xs) !== String(zs),
+              unit: xs.every((x) => x >= 0 && x < 1) }));""")
+        self.assertEqual(out, {"same": True, "other": True, "unit": True})
+
+    def test_duel_answer_is_the_larger_value(self):
+        out = self.run_quiz("""
+            const rand = Q.rng(42);
+            let bad = [], gaps = { early: [], late: [] }, repeats = 0, prev = null;
+            for (let k = 0; k < 400; k++) {
+              const round = k % 20;
+              const q = Q.duelQuestion(provs, round, rand, prev);
+              const va = q.a.v[q.stat.id], vb = q.b.v[q.stat.id];
+              if (q.a === q.b || va === vb || q.answer !== (va > vb ? q.a.id : q.b.id)) bad.push([q.stat.id, q.a.name, q.b.name]);
+              if (prev && q.stat.id === prev) repeats++;
+              prev = q.stat.id;
+              (round < 3 ? gaps.early : round >= 15 ? gaps.late : []).push(Math.abs(q.a.rank[q.stat.id] - q.b.rank[q.stat.id]));
+            }
+            const avg = (a) => a.reduce((p, q) => p + q, 0) / a.length;
+            const again = Q.duelQuestion(provs, 0, Q.rng(5)), same = Q.duelQuestion(provs, 0, Q.rng(5));
+            console.log(JSON.stringify({ bad, repeats, early: avg(gaps.early), late: avg(gaps.late),
+              minEarly: Math.min(...gaps.early), det: again.a.id === same.a.id && again.b.id === same.b.id && again.stat.id === same.stat.id }));""")
+        self.assertEqual(out["bad"], [])
+        self.assertEqual(out["repeats"], 0)  # never the same gösterge twice in a row
+        self.assertGreater(out["early"], out["late"] * 2)  # questions get harder: the two iller move closer in rank
+        self.assertGreaterEqual(out["minEarly"], 20)
+        self.assertTrue(out["det"])
+
+    def test_distance_and_direction(self):
+        out = self.run_quiz("""
+            const f = (from, to) => Q.feedback(by(to), by(from));
+            console.log(JSON.stringify({ ankIst: f("06", "34"), hakEdirne: f("30", "22"), sinHat: f("57", "31"),
+              self: f("06", "06"), dirs: Q.DIRS.map((d) => d.arrow).join("") }));""")
+        self.assertTrue(325 <= out["ankIst"]["km"] <= 375, out["ankIst"])  # kuş uçuşu about 350 km
+        self.assertEqual(out["ankIst"]["dir"], "nw")  # İstanbul lies north-west of Ankara
+        self.assertEqual(out["hakEdirne"]["dir"], "w")
+        self.assertGreater(out["hakEdirne"]["km"], 1400)
+        self.assertEqual(out["sinHat"]["dir"], "s")  # Hatay lies south of Sinop
+        self.assertEqual(out["self"], {"km": 0, "dir": None, "heat": 0, "hit": True})
+        self.assertEqual(out["dirs"], "↑↗→↘↓↙←↖")
+        self.assertEqual([out[k]["heat"] for k in ("ankIst", "hakEdirne")], [2, 3])
+
+    def test_daily_il(self):
+        out = self.run_quiz("""
+            const day = (k) => new Date(Date.UTC(2026, 10, 27 + k)).toISOString().slice(0, 10);
+            const run = Array.from({ length: 81 }, (_, k) => Q.dailyIndex(day(k), 81));
+            console.log(JSON.stringify({ same: Q.dailyIndex("2026-11-27", 81) === Q.dailyIndex("2026-11-27", 81),
+              distinct: new Set(run).size, inRange: run.every((i) => Number.isInteger(i) && i >= 0 && i < 81),
+              sorted: String(run) === String([...run].sort((a, b) => a - b)),
+              late: Q.todayTR(new Date("2026-11-27T22:30:00Z")), early: Q.todayTR(new Date("2026-11-27T20:59:00Z")),
+              no: [Q.dayNumber("2026-11-27"), Q.dayNumber("2026-11-28")] }));""")
+        self.assertTrue(out["same"])
+        self.assertEqual(out["distinct"], 81)  # no il comes twice within 81 days
+        self.assertTrue(out["inRange"])
+        self.assertFalse(out["sorted"])  # and not in plate order
+        self.assertEqual([out["late"], out["early"]], ["2026-11-28", "2026-11-27"])  # the day turns at midnight in Türkiye
+        self.assertEqual(out["no"][1] - out["no"][0], 1)
+
+    def test_clues_do_not_name_the_il(self):
+        out = self.run_quiz("""
+            const all = provs.map((p) => ({ name: p.name, clues: Q.clues(p) }));
+            const text = (c) => c.title + " " + c.rows.map((r) => r.join(" ")).join(" ");
+            console.log(JSON.stringify({ counts: [...new Set(all.map((a) => a.clues.length))],
+              leaks: all.filter((a) => a.clues.slice(0, -1).some((c) => text(c).includes(a.name))).map((a) => a.name),
+              holes: all.filter((a) => a.clues.some((c) => /undefined|NaN|null|–/.test(text(c)))).map((a) => a.name),
+              ankara: Q.clues(by("06")), last: all.map((a) => [a.name, text(a.clues.at(-1))]).filter(([n, s]) => !s.includes(n[0])).map(([n]) => n) }));""")
+        self.assertEqual(out["counts"], [5])
+        self.assertEqual(out["leaks"], [])
+        self.assertEqual(out["holes"], [])
+        self.assertEqual(out["last"], [])  # the last clue gives the first letter
+        self.assertEqual(out["ankara"][0]["rows"][0], ["Orman", "%10"])
+        self.assertIn(["Ortanca yaş", "36,4"], out["ankara"][1]["rows"])
+        self.assertIn(["Nüfus", "5,9 mn (81 il içinde 2.)"], [r for c in out["ankara"] for r in c["rows"]])
+
+    def test_share_text(self):
+        out = self.run_quiz("""
+            const g = (id) => Q.feedback(by("06"), by(id));
+            console.log(JSON.stringify([
+              Q.mysteryShare({ date: "2026-11-27", guesses: [g("30"), g("34"), g("71"), g("06")], won: true, max: 6 }),
+              Q.mysteryShare({ date: "2026-11-27", guesses: [g("30"), g("30"), g("30"), g("30"), g("30"), g("30")], won: false, max: 6 }),
+              Q.scoreShare("duel", 12), Q.scoreShare("find", 24, 30)]));""")
+        self.assertEqual(out[0], "turco.land · Günün ili 27.11.2026\n4/6 🟥🟧🟨🟩\nhttps://turco.land/#oyun=gunun-ili")
+        self.assertEqual(out[1], "turco.land · Günün ili 27.11.2026\nX/6 🟥🟥🟥🟥🟥🟥\nhttps://turco.land/#oyun=gunun-ili")
+        self.assertEqual(out[2], "turco.land · Hangisi daha büyük?\n12 doğru\nhttps://turco.land/#oyun=hangisi")
+        self.assertEqual(out[3], "turco.land · Haritada bul\n24/30 puan\nhttps://turco.land/#oyun=haritada-bul")
+
+    def test_find_rounds(self):
+        out = self.run_quiz("""
+            const a = Q.findRounds(provs, 10, Q.rng(3)), b = Q.findRounds(provs, 10, Q.rng(3)), c = Q.findRounds(provs, 10, Q.rng(4));
+            console.log(JSON.stringify({ n: a.length, distinct: new Set(a.map((p) => p.id)).size,
+              same: String(a.map((p) => p.id)) === String(b.map((p) => p.id)), other: String(a.map((p) => p.id)) !== String(c.map((p) => p.id)),
+              points: [0, 1, 2, 3].map((k) => Q.findPoints(k)) }));""")
+        self.assertEqual(out, {"n": 10, "distinct": 10, "same": True, "other": True, "points": [3, 2, 1, 0]})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -105,5 +105,13 @@ class FaviconTest(unittest.TestCase):
         for name in ["favicon.svg", "favicon.ico", *self.PNGS]:
             self.assertIn(name, names)
 
+
+class GamesTest(unittest.TestCase):
+    def test_games_ship_and_are_registered(self):
+        rels = {f.relative_to(WEB).as_posix() for f in site_files()}
+        for rel in ("js/ext/quiz/index.js", "js/ext/quiz/model.js", "css/quiz.css"):
+            self.assertIn(rel, rels)
+        self.assertIn('"./quiz/index.js"', (WEB / "js" / "ext" / "index.js").read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()

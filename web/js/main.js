@@ -62,6 +62,7 @@ async function main() {
     cities, lens: null, band: null, hoverCell: -1, selectedCity: null, selectedState: null, showResources: !!w.resources,
     highlight: null, // {cells?, cities?, states?, resources?, dimOthers?, color?} (render/overlays.js)
     resourceFilter: null, // {types?: Set<typeId>, minValue?: number}
+    blind: null, // app.setBlindMap(): "figures" = no city banners or tooltips; "names" = also no il labels or extension layers
   };
   const states = Array.isArray(statesData) ? statesData : null;
   const lensById = new Map(lensFile.lenses.map((l) => [l.id, l]));
@@ -121,7 +122,7 @@ async function main() {
   }).join(";");
   const cacheKey = () =>
     `${state.lens?.id ?? "terrain"}|${state.band ? state.band.join(",") : ""}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}` +
-    `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
+    `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${state.blind === "names" ? "blind" : layersSig()}`;
 
   // lead: [-1|0|1, -1|0|1], the direction a pan ran off the cache; the new cache reaches further that way (and less
   // the other way, same size), so a steady pan re-renders less often.
@@ -143,7 +144,7 @@ async function main() {
     const hitsOut = {};
     drawStatic(cctx, vp, w, {
       lens: state.lens, showResources: state.showResources, resourceFilter: state.resourceFilter, selectedCity: state.selectedCity, hits: hitsOut,
-      layers: staticLayers, app,
+      layers: state.blind === "names" ? [] : staticLayers, labels: state.blind !== "names", app,
     });
     cache.hits = { resources: hitsOut.resources || [] };
     cache.vp = vp;
@@ -246,7 +247,7 @@ async function main() {
     // Plates of cities beside an open dock stay clear of it (desktop docks only; phones use a bottom sheet).
     const d = isMobile() ? null : dockState();
     state.bannerBounds = d && d.open ? { x0: d.l, x1: cam.w - d.r } : null;
-    hits = drawBanners(ctx, cam, w, state, nation.yields, nation);
+    hits = state.blind ? [] : drawBanners(ctx, cam, w, state, nation.yields, nation);
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     minimap.draw();
@@ -874,7 +875,7 @@ async function main() {
   // The topmost registered static layer item under a screen point (css px): {layer, item} or null. Layers are asked
   // from the highest z down, only when drawn at the current zoom, with the pointer in world km.
   function hitLayer(mx, my) {
-    if (!staticLayers.length) return null;
+    if (!staticLayers.length || state.blind) return null;
     const Rpx = w.grid.R * cam.scale;
     let xy = null;
     for (let k = staticLayers.length - 1; k >= 0; k--) {
@@ -939,7 +940,8 @@ async function main() {
         layerError(lh.layer, "tooltip", err);
       }
     }
-    if (city) showCityTooltip(mx, my, city);
+    if (state.blind) hideTooltip(); // a tooltip would name the il under the pointer
+    else if (city) showCityTooltip(mx, my, city);
     else if (tip != null && tip !== "") showHtmlTooltip(mx, my, tip);
     else if (cell >= 0) showCellTooltip(mx, my, w, cell, state.lens, state.showResources);
     else hideTooltip();
@@ -1206,6 +1208,15 @@ async function main() {
       return h ? { layer: h.layer.id, item: h.item } : null;
     },
     setHighlight(h) { state.highlight = h || null; requestDraw(); },
+    // A map that gives less away, for the games: "figures" hides the city banners (they carry populations) and the
+    // hover tooltips; "names" also hides the il labels and the extension layers; null / false shows everything.
+    setBlindMap(level) {
+      const next = level === "names" || level === "figures" ? level : null;
+      if (state.blind === next) return;
+      state.blind = next;
+      hideTooltip();
+      requestDraw();
+    },
     highlightBounds: (h = state.highlight) => highlightBounds(w, h),
     setResourceFilter(f) { state.resourceFilter = f || null; requestDraw(); },
     setShowResources(on) {

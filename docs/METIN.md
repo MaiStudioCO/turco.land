@@ -2250,7 +2250,7 @@ Toplam 2261 metin.
 - `ext/quakes/index.js:78`: AFAD, son günlerdeki depremler
 - `ext/quakes/index.js:78`: USGS kataloğu
 - `ext/quakes/index.js:85`: 1900'den bugüne 4 ve üzeri büyüklükteki depremler (USGS) ve son günlerin depremleri (AFAD)
-- `main.js:785`: ).replace(/ı/g,
+- `main.js:786`: ).replace(/ı/g,
 - `render/art/improvements.js:487`: Göç
 - `render/art/improvements.js:492`: Birden çok tür
 - `render/art/improvements.js:493`: Boru hattı
