@@ -7,8 +7,9 @@ yerler altıgenlerin üzerindedir. Merceklerle haritayı bir sayıya göre boyay
 semtlerine ve sakinlerine bakabilir, Danışmanlar ile verileri dilimleyebilirsiniz. Her sayı, uygulamadaki
 **Almanak**'ta yayımlayan kuruma kadar izlenebilir. **Oyunlar** bölümünde aynı verilerle oynanan dört küçük oyun
 vardır: Günün ili, Hangisi daha büyük?, Haritada bul ve bir kart oyunu olan İl kapışması. **Asistan**, verilerle
-ilgili soruları Claude ile yanıtlar: ziyaretçi kendi Anthropic API anahtarını girer, anahtar tarayıcıda kalır ve
-yalnızca api.anthropic.com adresine gönderilir (sitenin sunucusu yoktur).
+ilgili soruları bir yapay zekâ modeliyle yanıtlar: ziyaretçi Anthropic Claude, OpenAI ya da Google Gemini için kendi
+API anahtarını girer; anahtar tarayıcıda kalır ve yalnızca seçilen sağlayıcının adresine gönderilir (sitenin sunucusu
+yoktur).
 
 Durağan bir sitedir: düz ES modülleri ve Canvas 2D; çerçeve, npm ya da derleme adımı yoktur. Veriler yalnızca
 Python standart kütüphanesini kullanan küçük bir boru hattıyla, API anahtarı gerektirmeyen kamu kaynaklarından

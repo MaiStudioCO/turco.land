@@ -47,7 +47,8 @@ const TOOLS = [
           properties: {
             alan: str("Gösterge anahtarı ya da ad için \"name\"."),
             islem: str("Karşılaştırma; \"icerir\" yalnızca metinler içindir.", { enum: OPS }),
-            deger: { type: ["number", "string"], description: "Karşılaştırılacak değer. Oranlar 0–1 arasıdır." },
+            // No type on purpose: a number for a gösterge, text for a name. (Not every provider takes a union of types.)
+            deger: { description: "Karşılaştırılacak değer: göstergeler için sayı, ad için metin. Oranlar 0–1 arasıdır." },
           },
         },
       },

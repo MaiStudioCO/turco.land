@@ -115,18 +115,27 @@ class GamesTest(unittest.TestCase):
 
     def test_assistant_ships_and_is_registered(self):
         rels = {f.relative_to(WEB).as_posix() for f in site_files()}
-        for name in ("index", "tools", "claude", "markdown", "schema"):
+        for name in ("index", "tools", "claude", "openai", "gemini", "providers", "http", "loop", "markdown", "schema"):
             self.assertIn(f"js/ext/assistant/{name}.js", rels)
         self.assertIn("css/assistant.css", rels)
         self.assertIn('"./assistant/index.js"', (WEB / "js" / "ext" / "index.js").read_text(encoding="utf-8"))
 
-    def test_assistant_talks_to_one_host_only(self):
-        """The visitor's API key may leave the browser for api.anthropic.com and nowhere else."""
+    def test_assistant_talks_to_the_providers_only(self):
+        """A visitor's API key may leave the browser for its own provider's API and nowhere else."""
         js = WEB / "js" / "ext" / "assistant"
         urls = sorted({u for f in js.glob("*.js") for u in re.findall(r"https?://[^\s\"'`)]+", f.read_text(encoding="utf-8"))})
-        self.assertEqual(urls, ["https://api.anthropic.com/v1/messages", "https://platform.claude.com/settings/keys"])
-        client = (js / "claude.js").read_text(encoding="utf-8")
-        self.assertEqual(client.count("fetchImpl("), 1)  # one place sends the key
+        self.assertEqual(urls, ["https://aistudio.google.com/apikey", "https://api.anthropic.com/v1/messages",
+                                "https://api.openai.com/v1/responses", "https://generativelanguage.googleapis.com/v1beta/models/",
+                                "https://platform.claude.com/settings/keys", "https://platform.openai.com/api-keys"])
+        # one place in each client sends the key, to that client's own API; no key ever goes into an address
+        for name, header in (("claude", '"x-api-key": key'), ("openai", "authorization: `Bearer ${key}`"), ("gemini", '"x-goog-api-key": key')):
+            client = (js / f"{name}.js").read_text(encoding="utf-8")
+            self.assertEqual(client.count("fetchImpl("), 1, name)
+            self.assertIn(header, client, name)
+            self.assertNotIn("key=", client, name)  # never as a query parameter
+            self.assertEqual(client.count("${key}"), 1 if name == "openai" else 0, name)  # only inside the Bearer header
+        for name in ("index", "tools", "providers", "http", "loop", "markdown", "schema"):
+            self.assertNotIn("fetch(", (js / f"{name}.js").read_text(encoding="utf-8"), name)
         for f in js.glob("*.js"):
             self.assertNotIn("console.log", f.read_text(encoding="utf-8"), f.name)
 

@@ -850,5 +850,198 @@ class AssistantMarkdownTest(unittest.TestCase):
         self.assertEqual(out[7], "<p><i>eğik</i> ve <b>kalın</b>, 3 * 4 * 5</p>")  # a lone asterisk is just an asterisk
 
 
+PROVIDER_SETUP = """
+    import * as P from "{mod}";
+    import {{ ApiError }} from "{http}";
+    const sse = (events) => events.map((e) => `data: ${{JSON.stringify(e)}}\\n\\n`).join("");
+    const calls = [];
+    // answers each request with the next scripted reply, sent in ragged chunks
+    const fakeFetch = (replies) => async (url, init) => {{
+      calls.push({{ url, headers: init.headers, body: JSON.parse(init.body) }});
+      const r = replies.shift();
+      if (r.status) return new Response(JSON.stringify(r.json), {{ status: r.status, headers: {{ "content-type": "application/json" }} }});
+      const text = sse(r), cut = Math.floor(text.length / 2), enc = new TextEncoder();
+      const body = new ReadableStream({{ start(c) {{ c.enqueue(enc.encode(text.slice(0, cut))); c.enqueue(enc.encode(text.slice(cut))); c.close(); }} }});
+      return new Response(body, {{ status: 200, headers: {{ "content-type": "text/event-stream" }} }});
+    }};
+    const tools = [{{ name: "tablo_sorgula", description: "Tablo", eager_input_streaming: true,
+      input_schema: {{ type: "object", properties: {{ duzey: {{ type: "string", enum: ["iller", "ilceler"], description: "d" }}, limit: {{ type: "integer", minimum: 1, maximum: 100 }},
+        filtreler: {{ type: "array", maxItems: 6, items: {{ type: "object", additionalProperties: false, required: ["deger"], properties: {{ deger: {{ description: "sayı ya da metin" }} }} }} }} }},
+        required: ["duzey"], additionalProperties: false }} }}];
+    const turn = async (model, replies, extra = {{}}) => {{
+      const messages = [P.userMessage("En kalabalık il?")], seen = [], ran = [];
+      const res = await P.runTurn({{ key: "KEY123", model, system: "SYS", tools, messages, fetchImpl: fakeFetch(replies),
+        runTool: async (name, input) => {{ ran.push([name, input]); return {{ content: '{{"ok":1}}' }}; }},
+        onEvent: (e) => seen.push(e.type === "text" ? "text:" + e.text : "tool:" + e.name + ":" + e.phase), ...extra }});
+      return {{ res, messages, seen, ran }};
+    }};
+    const failure = async (model, reply) => {{ try {{ await turn(model, [reply]); return "no error"; }}
+      catch (e) {{ return [e instanceof ApiError, e.status, e.reason]; }} }};
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantOpenAITest(unittest.TestCase):
+    """The OpenAI client (ext/assistant/openai.js): the Responses API, stateless, streamed, with function calls."""
+
+    def run_js(self, body: str):
+        return js_json(PROVIDER_SETUP.format(mod=js_url("ext/assistant/openai.js"), http=js_url("ext/assistant/http.js")) + body)
+
+    def test_turn_with_a_function_call(self):
+        out = self.run_js("""
+            const reasoning = { type: "reasoning", id: "rs_1", summary: [], encrypted_content: "ENC" };
+            const said = { type: "message", id: "msg_1", role: "assistant", status: "completed", content: [{ type: "output_text", text: "Bakıyorum.", annotations: [] }] };
+            const fc = { type: "function_call", id: "fc_1", call_id: "call_1", name: "tablo_sorgula", arguments: '{"duzey":"iller"}', status: "completed" };
+            const answer = { type: "message", id: "msg_2", role: "assistant", status: "completed", content: [{ type: "output_text", text: "İstanbul.", annotations: [] }] };
+            const usage = (i, c, o) => ({ input_tokens: i, input_tokens_details: { cached_tokens: c }, output_tokens: o });
+            const replies = [
+              [{ type: "response.created", response: { id: "r1" } },
+               { type: "response.output_item.added", output_index: 0, item: { type: "reasoning", id: "rs_1" } }, { type: "response.output_item.done", output_index: 0, item: reasoning },
+               { type: "response.output_item.added", output_index: 1, item: { type: "message", id: "msg_1", role: "assistant", content: [] } },
+               { type: "response.output_text.delta", output_index: 1, content_index: 0, delta: "Bakı" }, { type: "response.output_text.delta", output_index: 1, content_index: 0, delta: "yorum." },
+               { type: "response.output_item.done", output_index: 1, item: said },
+               { type: "response.output_item.added", output_index: 2, item: { type: "function_call", id: "fc_1", call_id: "call_1", name: "tablo_sorgula", arguments: "" } },
+               { type: "response.function_call_arguments.delta", output_index: 2, delta: '{"duzey":' }, { type: "response.output_item.done", output_index: 2, item: fc },
+               { type: "response.completed", response: { id: "r1", model: "gpt-6.2-sol", status: "completed", output: [reasoning, said, fc], usage: usage(100, 60, 30) } }],
+              // the last event of this reply carries no output list: the items seen on the way are used instead
+              [{ type: "response.output_text.delta", output_index: 0, content_index: 0, delta: "İstanbul." }, { type: "response.output_item.done", output_index: 0, item: answer },
+               { type: "response.completed", response: { id: "r2", model: "gpt-6.2-sol", status: "completed", usage: usage(150, 100, 12) } }]];
+            const t = await turn("gpt-6.2-sol", replies);
+            console.log(JSON.stringify({ ...t, n: calls.length, url: calls[0].url, headers: calls[0].headers, body0: calls[0].body, input1: calls[1].body.input,
+              expect: [reasoning, said, fc, answer] }));""")
+        self.assertEqual(out["url"], "https://api.openai.com/v1/responses")
+        h = {k.lower(): v for k, v in out["headers"].items()}
+        self.assertEqual(h["authorization"], "Bearer KEY123")
+        b = out["body0"]
+        self.assertEqual([b["model"], b["stream"], b["store"]], ["gpt-6.2-sol", True, False])
+        self.assertEqual(b["input"], [{"role": "developer", "content": "SYS"}, {"role": "user", "content": "En kalabalık il?"}])
+        self.assertEqual(b["tools"][0], {"type": "function", "name": "tablo_sorgula", "description": "Tablo", "strict": False,
+                                         "parameters": out["body0"]["tools"][0]["parameters"]})
+        self.assertEqual(b["tools"][0]["parameters"]["required"], ["duzey"])
+        for absent in ("temperature", "instructions", "previous_response_id"):
+            self.assertNotIn(absent, b)
+        reasoning, said, fc, answer = out["expect"]
+        # every output item goes back in order, reasoning included, then the function's output under the same call_id
+        self.assertEqual(out["input1"], [{"role": "developer", "content": "SYS"}, {"role": "user", "content": "En kalabalık il?"}, reasoning, said, fc,
+                                         {"type": "function_call_output", "call_id": "call_1", "output": '{"ok":1}'}])
+        self.assertEqual(out["messages"][-1], answer)
+        self.assertEqual(out["ran"], [["tablo_sorgula", {"duzey": "iller"}]])
+        self.assertEqual(out["seen"], ["text:Bakı", "text:yorum.", "tool:tablo_sorgula:start", "tool:tablo_sorgula:done", "text:İstanbul."])
+        self.assertEqual(out["res"]["stop"], "end_turn")
+        self.assertEqual(out["res"]["usage"], {"input": 90, "cache_read": 160, "cache_write": 0, "output": 42})
+
+    def test_stops_and_errors(self):
+        out = self.run_js("""
+            const fc = (args) => ({ type: "function_call", id: "fc_1", call_id: "call_9", name: "tablo_sorgula", arguments: args, status: "completed" });
+            const cut = await turn("gpt-6.2-sol", [[{ type: "response.incomplete", response: { status: "incomplete", incomplete_details: { reason: "max_output_tokens" }, output: [fc('{"duzey":"iller"}')] } }]]);
+            const filtered = await turn("gpt-6.2-sol", [[{ type: "response.incomplete", response: { status: "incomplete", incomplete_details: { reason: "content_filter" }, output: [] } }]]);
+            const refused = await turn("gpt-6.2-sol", [[{ type: "response.completed", response: { status: "completed", output: [{ type: "message", role: "assistant", content: [{ type: "refusal", refusal: "Hayır" }] }] } }]]);
+            const broken = await turn("gpt-6.2-sol", [[{ type: "response.completed", response: { status: "completed", output: [fc('{"duzey": iller')] } }],
+              [{ type: "response.completed", response: { status: "completed", output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: "ok" }] }] } }]]);
+            console.log(JSON.stringify({ cut: [cut.res.stop, cut.ran, cut.messages.at(-1)], filtered: filtered.res.stop, refused: refused.res.stop,
+              broken: [broken.res.stop, broken.ran, broken.messages[2]],
+              errors: [await failure("gpt-6.2-sol", { status: 401, json: { error: { message: "Incorrect API key provided", type: "invalid_request_error", code: "invalid_api_key" } } }),
+                await failure("gpt-6.2-sol", { status: 429, json: { error: { message: "You exceeded your current quota", type: "insufficient_quota", code: "insufficient_quota" } } }),
+                await failure("gpt-6.2-sol", { status: 429, json: { error: { message: "Rate limit reached", type: "rate_limit_error", code: "rate_limit_exceeded" } } }),
+                await failure("gpt-6.2-sol", { status: 404, json: { error: { message: "The model does not exist", code: "model_not_found" } } }),
+                await failure("gpt-6.2-sol", [{ type: "error", code: "server_is_overloaded", message: "busy" }]),
+                await failure("gpt-6.2-sol", [{ type: "response.failed", response: { status: "failed", error: { code: "server_error", message: "boom" } } }]),
+                await failure("gpt-6.2-sol", [{ type: "response.output_text.delta", delta: "yarım" }])] }));""")
+        self.assertEqual(out["cut"][:2], ["max_tokens", []])
+        self.assertEqual(out["cut"][2]["call_id"], "call_9")  # the cut-off call is answered, not run
+        self.assertEqual([out["filtered"], out["refused"]], ["refusal", "refusal"])
+        self.assertEqual(out["broken"][:2], ["end_turn", []])
+        self.assertEqual(json.loads(out["broken"][2]["output"]), {"INVALID_JSON": '{"duzey": iller'})
+        self.assertEqual([e[2] for e in out["errors"]], ["auth", "credit", "rate_limit", "not_found", "overloaded", "request", "dropped"])
+        self.assertEqual(out["errors"][0][:2], [True, 401])
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantGeminiTest(unittest.TestCase):
+    """The Gemini client (ext/assistant/gemini.js): streamGenerateContent with function declarations."""
+
+    def run_js(self, body: str):
+        return js_json(PROVIDER_SETUP.format(mod=js_url("ext/assistant/gemini.js"), http=js_url("ext/assistant/http.js")) + body)
+
+    def test_turn_with_a_function_call(self):
+        out = self.run_js("""
+            const call = { functionCall: { name: "tablo_sorgula", args: { duzey: "iller" }, id: "fc1" }, thoughtSignature: "SIG" };
+            const chunk = (parts, more = {}) => ({ candidates: [{ content: { role: "model", parts }, ...more.candidate }], ...more.top });
+            const replies = [
+              [chunk([{ text: "Bakı" }]), chunk([{ text: "yorum." }]),
+               chunk([call], { candidate: { finishReason: "STOP" }, top: { modelVersion: "gemini-3.8-flash", usageMetadata: { promptTokenCount: 100, cachedContentTokenCount: 40, candidatesTokenCount: 20, thoughtsTokenCount: 5 } } })],
+              [chunk([{ text: "İstanbul." }], { candidate: { finishReason: "STOP" }, top: { usageMetadata: { promptTokenCount: 130, candidatesTokenCount: 10 } } })]];
+            const t = await turn("gemini-3.8-flash", replies);
+            console.log(JSON.stringify({ ...t, n: calls.length, url: calls[0].url, headers: calls[0].headers, body0: calls[0].body, contents1: calls[1].body.contents, call }));""")
+        self.assertEqual(out["url"], "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:streamGenerateContent?alt=sse")
+        self.assertNotIn("KEY123", out["url"])  # the key travels in a header, never in the address
+        h = {k.lower(): v for k, v in out["headers"].items()}
+        self.assertEqual(h["x-goog-api-key"], "KEY123")
+        b = out["body0"]
+        self.assertEqual(b["systemInstruction"], {"parts": [{"text": "SYS"}]})
+        self.assertEqual(b["contents"], [{"role": "user", "parts": [{"text": "En kalabalık il?"}]}])
+        self.assertNotIn("temperature", json.dumps(b))
+        decl = b["tools"][0]["functionDeclarations"][0]
+        self.assertEqual([decl["name"], decl["description"]], ["tablo_sorgula", "Tablo"])
+        # the schema in the subset Gemini documents: upper-case types, nothing it may not know, a type for every property
+        self.assertEqual(decl["parameters"], {"type": "OBJECT", "required": ["duzey"], "properties": {
+            "duzey": {"type": "STRING", "enum": ["iller", "ilceler"], "description": "d"},
+            "limit": {"type": "INTEGER"},
+            "filtreler": {"type": "ARRAY", "items": {"type": "OBJECT", "required": ["deger"], "properties": {"deger": {"type": "STRING", "description": "sayı ya da metin"}}}}}})
+        # the model's parts go back as they came, the signature on its own part; only plain text pieces are joined
+        self.assertEqual(out["contents1"], [
+            {"role": "user", "parts": [{"text": "En kalabalık il?"}]},
+            {"role": "model", "parts": [{"text": "Bakıyorum."}, out["call"]]},
+            {"role": "user", "parts": [{"functionResponse": {"name": "tablo_sorgula", "id": "fc1", "response": {"ok": 1}}}]}])
+        self.assertEqual(out["messages"][-1], {"role": "model", "parts": [{"text": "İstanbul."}]})
+        self.assertEqual(out["ran"], [["tablo_sorgula", {"duzey": "iller"}]])
+        self.assertEqual(out["seen"], ["text:Bakı", "text:yorum.", "tool:tablo_sorgula:start", "tool:tablo_sorgula:done", "text:İstanbul."])
+        self.assertEqual(out["res"]["stop"], "end_turn")
+        self.assertEqual(out["res"]["usage"], {"input": 190, "cache_read": 40, "cache_write": 0, "output": 35})
+
+    def test_stops_and_errors(self):
+        out = self.run_js("""
+            const stop = async (chunk) => (await turn("gemini-3.8-flash", [[chunk]])).res.stop;
+            const bad = await turn("gemini-3.8-flash", [[{ candidates: [{ content: { role: "model", parts: [{ functionCall: { name: "tablo_sorgula", args: {} } }] }, finishReason: "STOP" }] }],
+              [{ candidates: [{ content: { role: "model", parts: [{ text: "ok" }] }, finishReason: "STOP" }] }]]);
+            console.log(JSON.stringify({
+              stops: [await stop({ candidates: [{ content: { role: "model", parts: [{ text: "yarım" }] }, finishReason: "MAX_TOKENS" }] }),
+                await stop({ candidates: [{ finishReason: "SAFETY" }] }), await stop({ promptFeedback: { blockReason: "PROHIBITED_CONTENT" } }),
+                await stop({ candidates: [{ finishReason: "MALFORMED_FUNCTION_CALL" }] })],
+              bad: [bad.res.stop, bad.ran, bad.messages[2]],
+              url: (await turn("models/özel model", [[{ candidates: [{ content: { role: "model", parts: [{ text: "ok" }] }, finishReason: "STOP" }] }]]), calls.at(-1).url),
+              errors: [await failure("gemini-3.8-flash", { status: 400, json: { error: { code: 400, message: "API key not valid. Please pass a valid API key.", status: "INVALID_ARGUMENT", details: [{ reason: "API_KEY_INVALID" }] } } }),
+                await failure("gemini-3.8-flash", { status: 429, json: { error: { code: 429, message: "Quota exceeded", status: "RESOURCE_EXHAUSTED" } } }),
+                await failure("gemini-3.8-flash", { status: 503, json: [{ error: { code: 503, message: "overloaded", status: "UNAVAILABLE" } }] }),
+                await failure("gemini-3.8-flash", { status: 404, json: { error: { code: 404, message: "model not found", status: "NOT_FOUND" } } }),
+                await failure("gemini-3.8-flash", { status: 400, json: { error: { code: 400, message: "bad field", status: "INVALID_ARGUMENT" } } }),
+                await failure("gemini-3.8-flash", [{ candidates: [{ content: { role: "model", parts: [{ text: "yarım" }] } }] }])] }));""")
+        self.assertEqual(out["stops"], ["max_tokens", "refusal", "refusal", "failed"])
+        self.assertEqual(out["bad"][:2], ["end_turn", []])  # an input that misses a required field is answered as an error, not run
+        self.assertIn("duzey", json.dumps(out["bad"][2]["parts"][0]["functionResponse"]["response"], ensure_ascii=False))
+        self.assertNotIn("id", out["bad"][2]["parts"][0]["functionResponse"])  # no id came with the call, none goes back
+        self.assertIn("/models/%C3%B6zel%20model:streamGenerateContent", out["url"])  # a typed model name cannot bend the address
+        self.assertEqual([e[2] for e in out["errors"]], ["auth", "rate_limit", "overloaded", "not_found", "request", "dropped"])
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AssistantProvidersTest(unittest.TestCase):
+    def test_provider_list(self):
+        out = js_json(f"""
+            import {{ PROVIDERS, providerById }} from "{js_url("ext/assistant/providers.js")}";
+            console.log(JSON.stringify({{ list: PROVIDERS.map((p) => [p.id, p.host, p.keysUrl, p.models.map((m) => m.id), typeof p.runTurn, typeof p.userMessage,
+              p.models.every((m) => m.id && m.name)]), fallback: providerById("yok").id,
+              users: PROVIDERS.map((p) => p.userMessage("soru")) }}));""")
+        self.assertEqual([p[0] for p in out["list"]], ["anthropic", "openai", "gemini"])
+        self.assertEqual([p[1] for p in out["list"]], ["api.anthropic.com", "api.openai.com", "generativelanguage.googleapis.com"])
+        self.assertEqual(out["list"][0][3], ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"])
+        for p in out["list"]:
+            self.assertTrue(p[2].startswith("https://"))
+            self.assertEqual(len(p[3]), 3)
+            self.assertEqual(p[4:], ["function", "function", True])
+        self.assertEqual(out["fallback"], "anthropic")
+        self.assertEqual(out["users"], [{"role": "user", "content": "soru"}, {"role": "user", "content": "soru"}, {"role": "user", "parts": [{"text": "soru"}]}])
+
+
 if __name__ == "__main__":
     unittest.main()

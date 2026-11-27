@@ -1,9 +1,10 @@
-// Asistan: ask anything about the site's data, answered by Claude with the visitor's own Anthropic API key.
+// Asistan: ask anything about the site's data, answered by an AI model with the visitor's own API key: Anthropic
+// Claude, OpenAI or Google Gemini (providers.js).
 //
-// The site has no server, so the browser talks to api.anthropic.com directly (claude.js). The model does not get
-// the data files; it gets tools (tools.js) that look things up in the data already loaded here, and one tool that
-// marks iller on the map. The key stays in this browser: in sessionStorage, or in localStorage if the visitor asks
-// to keep it.
+// The site has no server, so the browser talks to the chosen provider directly. The model does not get the data
+// files; it gets tools (tools.js) that look things up in the data already loaded here, and one tool that marks
+// iller on the map. A key stays in this browser: in sessionStorage, or in localStorage if the visitor asks to keep
+// it, one key per provider.
 //
 //   app mode "assistant"; URL hash #asistan=1; top-bar button "Asistan"
 //   app.assistant = {open(), ask(text), state()} for the console and tests
@@ -12,16 +13,20 @@ import { esc, compact } from "../../format.js";
 import { icon } from "../../ui/icon.js";
 import { buildData } from "../advisors/core/data.js";
 import { createToolkit } from "./tools.js";
-import { runTurn, ApiError, MODELS, DEFAULT_MODEL } from "./claude.js";
+import { ApiError } from "./http.js";
+import { PROVIDERS, providerById } from "./providers.js";
 import { renderMarkdown } from "./markdown.js";
 
-const KEY = "turco.ai.key";
-const MODEL = "turco.ai.model";
+// Storage names. The first version knew only Anthropic and used the bare names; they are still read for it.
+const KEY = (id) => `turco.ai.key.${id}`;
+const MODEL = (id) => `turco.ai.model.${id}`;
+const OLD = { key: "turco.ai.key", model: "turco.ai.model", owner: "anthropic" };
+const PROVIDER = "turco.ai.provider";
+const CUSTOM = "__custom"; // the model picker's "another model" choice
 const DOCK_W = 420;
-const KEYS_URL = "https://platform.claude.com/settings/keys";
 const SUGGEST = ["ai.suggest.1", "ai.suggest.2", "ai.suggest.3", "ai.suggest.4"];
 const TABLE_LABEL = { iller: "ai.tool.table.iller", sehirler: "ai.tool.table.sehirler", ilceler: "ai.tool.table.ilceler" };
-const MODEL_NOTE = { "claude-opus-5-5": "ai.model.opus", "claude-sonnet-5-5": "ai.model.sonnet", "claude-haiku-5-5": "ai.model.haiku" };
+const MODEL_NOTE = ["ai.model.best", "ai.model.balanced", "ai.model.fast"]; // each provider lists its models in this order
 
 const store = (kind) => {
   try {
@@ -30,21 +35,30 @@ const store = (kind) => {
     return null; // storage is off: the key lives for this page only
   }
 };
-function readKey() {
+const get = (kind, name) => {
+  try { return store(kind)?.getItem(name) || ""; } catch { return ""; }
+};
+function readKey(id) {
+  const names = id === OLD.owner ? [KEY(id), OLD.key] : [KEY(id)];
   for (const kind of ["sessionStorage", "localStorage"]) {
-    try {
-      const v = store(kind)?.getItem(KEY);
+    for (const name of names) {
+      const v = get(kind, name);
       if (v) return { key: v, kept: kind === "localStorage" };
-    } catch { /* try the next one */ }
+    }
   }
   return { key: "", kept: false };
 }
-function writeKey(key, keep) {
+function writeKey(id, key, keep) {
   for (const kind of ["sessionStorage", "localStorage"]) {
-    try { store(kind)?.removeItem(KEY); } catch { /* nothing to clear */ }
+    for (const name of id === OLD.owner ? [KEY(id), OLD.key] : [KEY(id)]) {
+      try { store(kind)?.removeItem(name); } catch { /* nothing to clear */ }
+    }
   }
   if (!key) return;
-  try { store(keep ? "localStorage" : "sessionStorage")?.setItem(KEY, key); } catch { /* kept in memory below */ }
+  try { store(keep ? "localStorage" : "sessionStorage")?.setItem(KEY(id), key); } catch { /* kept in memory by the caller */ }
+}
+function readModel(p) {
+  return get("localStorage", MODEL(p.id)) || (p.id === OLD.owner ? get("localStorage", OLD.model) : "") || p.models[0].id;
 }
 
 function injectCss() {
@@ -60,16 +74,16 @@ export function install(app) {
   if (!Array.isArray(app.data.states) || !app.data.states.length) return;
   injectCss();
 
-  let key = readKey().key; // also the in-memory copy when storage is unavailable
-  let model = DEFAULT_MODEL;
-  try {
-    const saved = store("localStorage")?.getItem(MODEL);
-    if (MODELS.some((m) => m.id === saved)) model = saved;
-  } catch { /* the default */ }
+  // Per provider: its key (also the in-memory copy when storage is unavailable) and its chosen model.
+  const keys = Object.fromEntries(PROVIDERS.map((p) => [p.id, readKey(p.id).key]));
+  const models = Object.fromEntries(PROVIDERS.map((p) => [p.id, readModel(p)]));
+  // The provider in use: the saved one, else the first that has a key, else the first.
+  let prov = providerById(get("localStorage", PROVIDER) || PROVIDERS.find((p) => keys[p.id])?.id);
+  let editing = prov.id; // the provider the setup form is showing
 
   let root = null, log = null, input = null;
   let kit = null, kitP = null;
-  let messages = []; // the conversation as the API sees it; only ever appended to
+  let messages = []; // the conversation in the active provider's own format; only ever appended to
   let view = []; // what the panel shows: {role: "user", text} | {role: "bot", text, tools, state, usage, stop, error}
   let busy = false, ctl = null, setupOpen = false, marked = false;
 
@@ -119,19 +133,15 @@ export function install(app) {
     : name === "depremler" ? t("ai.tool.quakes") : name === "yerler" ? t("ai.tool.places")
     : name === "goc_akislari" ? t("ai.tool.migration") : t("ai.tool.map"));
 
+  const REASON = {
+    auth: "ai.err.key", permission: "ai.err.permission", not_found: "ai.err.model", rate_limit: "ai.err.rate", credit: "ai.err.credit",
+    overloaded: "ai.err.busy", dropped: "ai.err.dropped", request: "ai.err.request",
+  };
   function describe(err) {
     if (!(err instanceof ApiError)) return { text: t("ai.err.network"), detail: "" };
-    const detail = err.message && err.message !== err.kind ? err.message : "";
-    const text = err.status === 401 ? t("ai.err.key")
-      : err.status === 403 ? t("ai.err.permission")
-      : err.status === 404 ? t("ai.err.model")
-      : err.status === 429 ? t("ai.err.rate")
-      : err.kind === "overloaded_error" || err.status >= 500 ? t("ai.err.busy")
-      : err.kind === "stream_incomplete" ? t("ai.err.dropped")
-      : /credit balance/i.test(detail) ? t("ai.err.credit")
-      : t("ai.err.request");
-    return { text, detail };
+    return { text: t(REASON[err.reason] || REASON.request), detail: err.message && err.message !== err.kind ? err.message : "" };
   }
+  const modelName = (p, id) => p.models.find((m) => m.id === id)?.name || id;
 
   function itemHtml(item) {
     if (item.role === "user") return `<div class="ai-bubble">${esc(item.text).replace(/\n/g, "<br>")}</div>`;
@@ -139,7 +149,7 @@ export function install(app) {
     const body = item.text ? `<div class="ai-bubble ai-md">${renderMarkdown(item.text)}</div>` : "";
     const wait = item.state === "busy" && !item.text ? `<div class="ai-wait" role="status">${esc(t("ai.thinking"))}<i></i><i></i><i></i></div>` : "";
     const note = item.state === "stopped" ? t("ai.stopped")
-      : item.stop === "refusal" ? t("ai.stop.refusal") : item.stop === "max_tokens" ? t("ai.stop.length") : item.stop === "max_steps" ? t("ai.stop.steps") : "";
+      : item.stop === "refusal" ? t("ai.stop.refusal") : item.stop === "max_tokens" ? t("ai.stop.length") : item.stop === "max_steps" ? t("ai.stop.steps") : item.stop === "failed" ? t("ai.stop.failed") : "";
     const usage = item.usage && item.state === "done"
       ? t("ai.usage", { input: compact(item.usage.input + item.usage.cache_read + item.usage.cache_write), output: compact(item.usage.output) }) : "";
     const meta = note || usage ? `<div class="ai-meta">${note ? `<span class="ai-note">${esc(note)}</span>` : ""}${usage ? `<span>${esc(usage)}</span>` : ""}</div>` : "";
@@ -179,22 +189,30 @@ export function install(app) {
       <div class="ai-suggest">${SUGGEST.map((k) => `<button type="button" data-act="suggest">${esc(t(k))}</button>`).join("")}</div></div>`;
   }
   function setupHtml() {
-    const saved = readKey();
+    const p = providerById(editing);
+    const saved = readKey(p.id), has = !!keys[p.id];
+    const listed = p.models.some((m) => m.id === models[p.id]);
     return `<div class="ai-setup"><h3>${esc(t("ai.setup.title"))}</h3><p>${esc(t("ai.setup.intro"))}</p>
-      <ul><li>${esc(t("ai.setup.local"))}</li><li>${esc(t("ai.setup.sent"))}</li><li>${esc(t("ai.setup.limit"))}</li></ul>
-      <label class="ai-field"><span>${esc(t("ai.setup.keyLabel"))}</span>
-        <input type="password" class="ai-key" autocomplete="off" spellcheck="false" placeholder="${key ? esc(t("ai.setup.keySaved")) : "sk-ant-…"}"></label>
+      <label class="ai-field"><span>${esc(t("ai.setup.provider"))}</span>
+        <select class="ai-provider">${PROVIDERS.map((x) => `<option value="${x.id}"${x.id === p.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+      <ul><li>${esc(t("ai.setup.local", { host: p.host }))}</li><li>${esc(t("ai.setup.sent", { provider: p.name }))}</li><li>${esc(t("ai.setup.limit"))}</li></ul>
+      <label class="ai-field"><span>${esc(t("ai.setup.keyLabel", { provider: p.name }))}</span>
+        <input type="password" class="ai-key" autocomplete="off" spellcheck="false" placeholder="${esc(has ? t("ai.setup.keySaved") : p.placeholder)}"></label>
       <label class="ai-check"><input type="checkbox" class="ai-keep"${saved.kept ? " checked" : ""}> <span>${esc(t("ai.setup.keep"))}</span></label>
       <label class="ai-field"><span>${esc(t("ai.setup.model"))}</span>
-        <select class="ai-model">${MODELS.map((m) => `<option value="${m.id}"${m.id === model ? " selected" : ""}>${esc(`${m.name}: ${t(MODEL_NOTE[m.id])}`)}</option>`).join("")}</select></label>
-      <p class="ai-setup-msg" role="status"></p>
+        <select class="ai-model">${p.models.map((m, k) => `<option value="${esc(m.id)}"${m.id === models[p.id] ? " selected" : ""}>${esc(`${m.name}: ${t(MODEL_NOTE[k] || MODEL_NOTE[1])}`)}</option>`).join("")}
+          <option value="${CUSTOM}"${listed ? "" : " selected"}>${esc(t("ai.setup.otherModel"))}</option></select></label>
+      <label class="ai-field ai-custom"${listed ? " hidden" : ""}><span>${esc(t("ai.setup.modelId"))}</span>
+        <input type="text" class="ai-model-id" autocomplete="off" spellcheck="false" value="${listed ? "" : esc(models[p.id])}"></label>
+      <p class="ai-setup-msg" role="status">${p.id !== prov.id && view.length ? esc(t("ai.setup.switch")) : ""}</p>
       <div class="ai-actions"><button type="button" class="btn" data-act="save">${esc(t("ai.setup.save"))}</button>
-        ${key ? `<button type="button" class="ai-link" data-act="forget">${esc(t("ai.setup.forget"))}</button>` : ""}
-        <a class="ai-link" href="${KEYS_URL}" target="_blank" rel="noopener noreferrer">${esc(t("ai.setup.where"))}</a></div></div>`;
+        ${has ? `<button type="button" class="ai-link" data-act="forget">${esc(t("ai.setup.forget"))}</button>` : ""}
+        <a class="ai-link" href="${p.keysUrl}" target="_blank" rel="noopener noreferrer">${esc(t("ai.setup.where"))}</a></div></div>`;
   }
   function renderAll() {
     if (!root) return;
-    const showSetup = setupOpen || !key;
+    const showSetup = setupOpen || !keys[prov.id];
+    if (!showSetup) editing = prov.id;
     root.innerHTML = `<header class="ai-head"><h2>${esc(t("ai.title"))}</h2>
         <button type="button" class="ai-hbtn" data-act="new" title="${esc(t("ai.new"))}" aria-label="${esc(t("ai.new"))}">${esc(t("ai.newShort"))}</button>
         <button type="button" class="ai-hbtn" data-act="setup" aria-pressed="${showSetup}" title="${esc(t("ai.settingsTitle"))}">${esc(t("ai.settings"))}</button>
@@ -203,7 +221,7 @@ export function install(app) {
       <div class="ai-log" role="log" aria-label="${esc(t("ai.logAria"))}"${showSetup ? " hidden" : ""}></div>
       <form class="ai-form"${showSetup ? " hidden" : ""}><textarea class="ai-input" rows="1" placeholder="${esc(t("ai.placeholder"))}" aria-label="${esc(t("ai.placeholder"))}"></textarea>
         <button type="submit" class="btn ai-send">${esc(t("ai.send"))}</button></form>
-      <p class="ai-foot"${showSetup ? " hidden" : ""}>${esc(t("ai.foot"))}</p>`;
+      <p class="ai-foot"${showSetup ? " hidden" : ""}><b class="ai-which" title="${esc(prov.name)}">${esc(modelName(prov, models[prov.id]))}</b> ${esc(t("ai.foot"))}</p>`;
     log = root.querySelector(".ai-log");
     input = root.querySelector(".ai-input");
     if (!view.length) log.innerHTML = emptyHtml();
@@ -239,8 +257,8 @@ export function install(app) {
     paint(item);
     try {
       const k = await ensureKit();
-      const res = await runTurn({
-        key, model, system: k.system(), tools: k.tools, messages, runTool: k.run, signal: ctl.signal,
+      const res = await prov.runTurn({
+        key: keys[prov.id], model: models[prov.id], system: k.system(), tools: k.tools, messages, runTool: k.run, signal: ctl.signal,
         onEvent(ev) {
           if (ev.type === "text") item.text += ev.text;
           else if (ev.phase === "start") {
@@ -262,8 +280,9 @@ export function install(app) {
         if (!(err instanceof ApiError)) console.error(err);
         item.state = "error";
         item.error = describe(err);
-        if (err instanceof ApiError && err.status === 401) {
+        if (err instanceof ApiError && err.reason === "auth") {
           setupOpen = true;
+          editing = prov.id;
           busy = false;
           renderAll();
           const msg = root?.querySelector(".ai-setup-msg");
@@ -282,9 +301,9 @@ export function install(app) {
   function ask(text) {
     const q = String(text || "").trim();
     if (!q || busy) return false;
-    if (!key) { setupOpen = true; renderAll(); return false; }
+    if (!keys[prov.id]) { setupOpen = true; renderAll(); return false; }
     add({ role: "user", text: q });
-    messages.push({ role: "user", content: q });
+    messages.push(prov.userMessage(q));
     const item = { role: "bot", text: "", tools: [], state: "busy", usage: null, stop: null, error: null };
     add(item);
     turn(item);
@@ -305,26 +324,42 @@ export function install(app) {
     const a = b.dataset.act;
     if (a === "close") return app.setMode(null);
     if (a === "new") return reset();
-    if (a === "setup") { setupOpen = !setupOpen || !key; return renderAll(); }
+    if (a === "setup") { setupOpen = !setupOpen || !keys[prov.id]; editing = prov.id; return renderAll(); }
     if (a === "suggest") return ask(b.textContent);
     if (a === "retry") { const last = view.at(-1); return last?.role === "bot" && !busy ? turn(last) : null; }
     if (a === "forget") {
-      key = "";
-      writeKey("", false);
+      keys[editing] = "";
+      writeKey(editing, "", false);
       setupOpen = true;
       return renderAll();
     }
     if (a === "save") {
+      const p = providerById(editing);
       const typed = root.querySelector(".ai-key").value.trim();
-      const keep = root.querySelector(".ai-keep").checked;
       const msg = root.querySelector(".ai-setup-msg");
-      if (!typed && !key) { msg.textContent = t("ai.setup.empty"); return; }
-      if (typed) key = typed;
-      writeKey(key, keep);
-      model = root.querySelector(".ai-model").value;
-      try { store("localStorage")?.setItem(MODEL, model); } catch { /* this visit only */ }
+      if (!typed && !keys[p.id]) { msg.textContent = t("ai.setup.empty"); return; }
+      const picked = root.querySelector(".ai-model").value;
+      const model = picked === CUSTOM ? root.querySelector(".ai-model-id").value.trim() : picked;
+      if (!model) { msg.textContent = t("ai.setup.noModel"); return; }
+      if (typed) keys[p.id] = typed;
+      writeKey(p.id, keys[p.id], root.querySelector(".ai-keep").checked);
+      models[p.id] = model;
+      try {
+        store("localStorage")?.setItem(MODEL(p.id), model);
+        store("localStorage")?.setItem(PROVIDER, p.id);
+      } catch { /* this visit only */ }
       setupOpen = false;
+      // Each provider keeps the conversation in its own format, so a change of provider starts a new one.
+      if (p.id !== prov.id) { prov = p; return reset(); }
       renderAll();
+    }
+  }
+  function onChange(e) {
+    if (e.target.matches?.(".ai-provider")) { editing = e.target.value; renderAll(); }
+    else if (e.target.matches?.(".ai-model")) {
+      const box = root.querySelector(".ai-custom");
+      box.hidden = e.target.value !== CUSTOM;
+      if (!box.hidden) box.querySelector("input").focus();
     }
   }
   function onSubmit(e) {
@@ -347,6 +382,7 @@ export function install(app) {
       root.className = "ai-root";
       root.addEventListener("click", onClick);
       root.addEventListener("submit", onSubmit);
+      root.addEventListener("change", onChange);
       root.addEventListener("keydown", onKey);
       root.addEventListener("input", (e) => { if (e.target === input) grow(); });
       dock.appendChild(root);
@@ -376,7 +412,7 @@ export function install(app) {
   app.assistant = {
     open: () => (app.mode === "assistant" ? true : app.setMode("assistant", {})),
     ask: (text) => { if (app.mode !== "assistant") app.setMode("assistant", {}); return ask(text); },
-    state: () => ({ busy, model, hasKey: !!key, messages, view: view.map(({ el, ...rest }) => rest) }),
+    state: () => ({ busy, provider: prov.id, model: models[prov.id], hasKey: !!keys[prov.id], messages, view: view.map(({ el, ...rest }) => rest) }),
     ensureKit,
   };
 }

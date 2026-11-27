@@ -11,7 +11,10 @@
 //     onEvent: {type: "text", text} as the answer streams; {type: "tool", phase: "start" | "done", name, input, error?}.
 //     stop: "end_turn" | "max_tokens" | "refusal" | "max_steps" | …  usage: tokens summed over the turn's requests.
 //     Throws ApiError for anything the API refuses (bad key, rate limit, overload) and whatever fetch throws.
-import { checkInput } from "./schema.js";
+import { ApiError, sseEvents, errorBody, newUsage } from "./http.js";
+import { runCalls, parseInput, NOT_RUN } from "./loop.js";
+
+export { ApiError };
 
 const URL = "https://api.anthropic.com/v1/messages";
 const VERSION = "2026-10-21";
@@ -27,15 +30,7 @@ export const MODELS = [
 ];
 export const DEFAULT_MODEL = MODELS[0].id;
 
-export class ApiError extends Error {
-  constructor(status, kind, message, requestId = null) {
-    super(message || kind || String(status));
-    this.name = "ApiError";
-    this.status = status;
-    this.kind = kind || "error";
-    this.requestId = requestId;
-  }
-}
+export const userMessage = (text) => ({ role: "user", content: text });
 
 /** The request body for one step of a turn. Thinking is left to the model (it cannot be turned off on these models). */
 export function requestBody({ model, system, tools, messages }) {
@@ -64,40 +59,16 @@ function headers(key, model) {
   };
 }
 
-/** Server-sent events from a fetch response body: yields each event's parsed `data`. */
-async function* events(body) {
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let buf = "";
-  try {
-    for (;;) {
-      const { value, done } = await reader.read();
-      buf += decoder.decode(value || new Uint8Array(), { stream: !done });
-      let cut;
-      while ((cut = buf.search(/\r?\n\r?\n/)) >= 0) {
-        const raw = buf.slice(0, cut);
-        buf = buf.slice(cut).replace(/^\r?\n\r?\n/, "");
-        const data = raw.split(/\r?\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trimStart()).join("\n");
-        if (data) yield JSON.parse(data);
-      }
-      if (done) return;
-    }
-  } finally {
-    reader.releaseLock?.();
-  }
-}
-
 /** One request: the reply assembled from its stream → {message, broken: Map<tool_use id, raw input text>}. */
 async function streamOnce({ key, body, signal, fetchImpl, onEvent }) {
   const res = await fetchImpl(URL, { method: "POST", headers: headers(key, body.model), body: JSON.stringify(body), signal });
   if (!res.ok) {
-    let json = null;
-    try { json = await res.json(); } catch { /* not JSON: the status alone will do */ }
+    const json = await errorBody(res);
     throw new ApiError(res.status, json?.error?.type, json?.error?.message, json?.request_id || res.headers?.get?.("request-id"));
   }
   let message = null, finished = false;
   const blocks = [], partial = new Map(), broken = new Map();
-  for await (const ev of events(res.body)) {
+  for await (const ev of sseEvents(res.body)) {
     if (ev.type === "message_start") message = { ...ev.message, content: [] };
     else if (ev.type === "content_block_start") {
       blocks[ev.index] = { ...ev.content_block };
@@ -114,16 +85,11 @@ async function streamOnce({ key, body, signal, fetchImpl, onEvent }) {
     } else if (ev.type === "content_block_stop") {
       const b = blocks[ev.index];
       if (b?.type === "tool_use") {
-        const raw = partial.get(ev.index) || "";
         // Inputs stream as the model writes them, unchecked by the API: one that does not parse is answered as an
         // error, never run.
-        try {
-          b.input = raw.trim() ? JSON.parse(raw) : {};
-          if (!b.input || typeof b.input !== "object" || Array.isArray(b.input)) throw new Error("not an object"); // copy-ok: caught just below
-        } catch {
-          b.input = {};
-          broken.set(b.id, raw);
-        }
+        const parsed = parseInput(partial.get(ev.index));
+        b.input = parsed.input;
+        if (parsed.broken != null) broken.set(b.id, parsed.broken);
       }
     } else if (ev.type === "message_delta") {
       Object.assign(message, ev.delta);
@@ -147,11 +113,8 @@ export function echoContent(content) {
   return { content: kept, calls: kept.filter((b) => b.type === "tool_use") };
 }
 
-const NOT_RUN = JSON.stringify({ hata: "Yanıt yarıda kesildi; bu araç çalıştırılmadı." });
-
 export async function runTurn({ key, model, system, tools, messages, runTool, onEvent, signal, fetchImpl = fetch, maxSteps = MAX_STEPS }) {
-  const usage = { input: 0, cache_read: 0, cache_write: 0, output: 0 };
-  const schemas = new Map(tools.map((x) => [x.name, x.input_schema]));
+  const usage = newUsage();
   let served = model;
   for (let step = 0; step < maxSteps; step++) {
     const { message, broken } = await streamOnce({ key, body: requestBody({ model, system, tools, messages }), signal, fetchImpl, onEvent });
@@ -170,24 +133,8 @@ export async function runTurn({ key, model, system, tools, messages, runTool, on
       if (calls.length) messages.push({ role: "user", content: calls.map((c) => result(c, { content: NOT_RUN, is_error: true })) });
       return { stop: message.stop_reason, usage, model: served, details: message.stop_details || null };
     }
-    const results = await Promise.all(calls.map(async (call) => {
-      onEvent?.({ type: "tool", phase: "start", name: call.name, input: call.input });
-      let r;
-      if (broken.has(call.id)) r = { content: JSON.stringify({ INVALID_JSON: broken.get(call.id) }), is_error: true };
-      else {
-        const problems = schemas.has(call.name) ? checkInput(schemas.get(call.name), call.input) : [];
-        if (problems.length) r = { content: JSON.stringify({ hata: `Girdi hatalı: ${problems.join("; ")}.` }), is_error: true };
-        else {
-          try {
-            r = await runTool(call.name, call.input);
-          } catch (err) {
-            r = { content: JSON.stringify({ hata: String(err?.message || err) }), is_error: true };
-          }
-        }
-      }
-      onEvent?.({ type: "tool", phase: "done", name: call.name, input: call.input, error: !!r.is_error });
-      return result(call, r);
-    }));
+    const done = await runCalls({ calls: calls.map((c) => ({ id: c.id, name: c.name, input: c.input, broken: broken.get(c.id) })), tools, runTool, onEvent });
+    const results = done.map((r) => result(r.call, r));
     // Every result of this step in one message, in the order the calls were made.
     messages.push({ role: "user", content: results });
   }

@@ -49,7 +49,8 @@ CLEAN = ["i18n/tr.js", "ext/layers/seas.js", "ext/quakes/index.js",
          "ext/quiz/index.js", "ext/quiz/model.js",
          # the assistant
          "ext/assistant/index.js", "ext/assistant/tools.js", "ext/assistant/claude.js", "ext/assistant/markdown.js",
-         "ext/assistant/schema.js"]
+         "ext/assistant/schema.js", "ext/assistant/http.js", "ext/assistant/loop.js", "ext/assistant/openai.js",
+         "ext/assistant/gemini.js", "ext/assistant/providers.js"]
 EXEMPT = ["icons.js", "hex.js", "camera.js", "color.js"]
 
 SKIP_KEYS = {"id", "icon", "color", "emoji", "geoid", "source", "sources", "abbr", "fips", "cbsa", "state", "type",
